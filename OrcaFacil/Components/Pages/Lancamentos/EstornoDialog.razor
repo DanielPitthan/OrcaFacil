@@ -11,32 +11,20 @@
         {
             <p class="of-apoio">Não há outra categoria de despesa para os itens.</p>
         }
-        else if (_listaCompleta)
-        {
-            <div class="of-cats">
-                <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="FecharLista">Principais</MudButton>
-                <MudList T="Categoria" Dense="true">
-                    @foreach (var categoria in Categorias)
-                    {
-                        <MudListItem T="Categoria" OnClick="@(() => EscolherCategoria(categoria.Id))">
-                            <span class="of-cat-opcao">@categoria.Icone @categoria.Nome</span>
-                        </MudListItem>
-                    }
-                </MudList>
-            </div>
-        }
         else
         {
-            <div class="of-cats">
-                <MudChipSet T="int" SelectedValue="_categoriaId" SelectedValueChanged="EscolherCategoria"
-                            SelectionMode="SelectionMode.SingleSelection" CheckMark="false">
-                    @foreach (var categoria in CategoriasVisiveis)
+            <div class="of-cat-select">
+                <MudSelect T="int" Value="_categoriaId" ValueChanged="EscolherCategoria"
+                           Label="Categoria" Variant="Variant.Outlined" Dense="true"
+                           AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopCenter"
+                           MaxHeight="280">
+                    @foreach (var categoria in Categorias)
                     {
-                        <MudChip T="int" Value="@categoria.Id" Variant="Variant.Outlined" Color="Color.Primary"
-                                 Text="@($"{categoria.Icone} {categoria.Nome}")" />
+                        <MudSelectItem T="int" Value="@categoria.Id">
+                            <span class="of-cat-opcao">@categoria.Icone @categoria.Nome</span>
+                        </MudSelectItem>
                     }
-                </MudChipSet>
-                <MudButton Variant="Variant.Text" Color="Color.Primary" Class="of-todas" OnClick="AbrirLista">Todas…</MudButton>
+                </MudSelect>
             </div>
         }
 

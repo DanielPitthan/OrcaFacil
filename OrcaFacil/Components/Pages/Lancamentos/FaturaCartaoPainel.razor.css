@@ -46,38 +46,22 @@
     cursor: pointer;
 }
 
-.of-cats {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    min-width: 0;
-    margin: -4px;
-}
-
-.of-cats ::deep .mud-chip,
-.of-cats ::deep .mud-button-root,
-.of-cats ::deep .mud-list {
-    margin: 4px;
-    max-width: calc(100% - 8px);
-}
-
 .of-secao-bloco ::deep .mud-switch {
     min-height: var(--of-touch);
 }
 
-.of-cats ::deep .mud-chip {
-    border-radius: var(--of-radius-pill);
-    min-height: var(--of-touch);
-    background: var(--of-chip-bg);
+.of-cat-select {
+    min-width: 0;
 }
 
-.of-cats ::deep .mud-list {
-    width: 100%;
-    background: transparent;
+.of-cat-select ::deep .mud-input-control {
+    background: var(--of-input-bg);
+    border-radius: var(--of-radius-control);
 }
 
-.of-todas {
-    min-height: var(--of-touch);
+.of-cat-select ::deep .mud-input-outlined-border {
+    border-radius: var(--of-radius-control);
+    border-color: var(--of-border);
 }
 
 .of-cat-opcao {
@@ -86,37 +70,48 @@
 
 .of-steppers {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: stretch;
+    min-width: 0;
 }
 
 .of-stepper + .of-stepper {
-    margin-top: 8px;
+    margin-top: 0;
+    margin-left: 8px;
 }
 
 .of-stepper {
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--of-row-height);
-    padding: 4px 4px 4px 12px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding: 6px 6px 4px;
     border: 1px solid var(--of-border);
     border-radius: var(--of-radius-control);
     background: var(--of-input-bg);
 }
 
 .of-stepper-rotulo {
-    margin-right: 12px;
+    margin: 0 4px 2px;
     color: var(--of-text-secondary);
-    font-size: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .of-stepper-controles {
     display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
 .of-stepper-controles > * + * {
-    margin-left: 4px;
+    margin-left: 2px;
 }
 
 .of-stepper-valor {
@@ -127,6 +122,6 @@
 }
 
 .of-stepper ::deep .mud-icon-button {
-    width: var(--of-touch);
-    height: var(--of-touch);
+    width: 36px;
+    height: 36px;
 }

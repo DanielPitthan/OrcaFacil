@@ -23,13 +23,27 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: var(--of-teclado, 0px);
+    bottom: 0;
     z-index: 1000;
     display: flex;
     box-sizing: border-box;
     padding: 12px var(--of-space-page) calc(12px + env(safe-area-inset-bottom, 0px));
     background: var(--of-surface);
     border-top: 1px solid var(--of-border);
+}
+
+/* Com o teclado aberto a barra fica no fim da página e não flutua em cima do campo. */
+:global(html.of-teclado-aberto) .of-action:not(.of-action-contida) .of-action-spacer {
+    display: none;
+}
+
+:global(html.of-teclado-aberto) .of-action:not(.of-action-contida) .of-action-bar {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: 1;
+    margin-top: 16px;
 }
 
 .of-action-bar ::deep .of-action-botao {

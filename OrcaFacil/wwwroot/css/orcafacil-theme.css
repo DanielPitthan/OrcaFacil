@@ -123,6 +123,20 @@ html.of-teclado-aberto .mud-drawer.of-sheet.mud-drawer-temporary.mud-drawer--ope
     max-height: calc(100dvh - var(--of-teclado, 0px) - 8px) !important;
 }
 
+/* Quando o teclado sobe, a StickyActionBar deixa de flutuar sobre o campo em foco. */
+html.of-teclado-aberto .of-action:not(.of-action-contida) .of-action-spacer {
+    display: none !important;
+}
+
+html.of-teclado-aberto .of-action:not(.of-action-contida) .of-action-bar {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 1 !important;
+    margin-top: 16px;
+}
+
 html, body {
     height: 100%;
     overscroll-behavior: none;

@@ -131,32 +131,20 @@
     {
         <p class="of-apoio">Não há outra categoria de despesa para os itens.</p>
     }
-    else if (_listaCompleta)
-    {
-        <div class="of-cats">
-            <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="FecharLista">Principais</MudButton>
-            <MudList T="Categoria" Dense="true">
-                @foreach (var categoria in CategoriasItem)
-                {
-                    <MudListItem T="Categoria" OnClick="@(() => EscolherCategoria(categoria.Id))">
-                        <span class="of-cat-opcao">@categoria.Icone @categoria.Nome</span>
-                    </MudListItem>
-                }
-            </MudList>
-        </div>
-    }
     else
     {
-        <div class="of-cats">
-            <MudChipSet T="int" SelectedValue="_itemCategoriaId" SelectedValueChanged="EscolherCategoria"
-                        SelectionMode="SelectionMode.SingleSelection" CheckMark="false">
-                @foreach (var categoria in CategoriasVisiveis)
+        <div class="of-cat-select">
+            <MudSelect T="int" Value="_itemCategoriaId" ValueChanged="EscolherCategoria"
+                       Label="Categoria" Variant="Variant.Outlined" Dense="true"
+                       AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopCenter"
+                       MaxHeight="280">
+                @foreach (var categoria in CategoriasItem)
                 {
-                    <MudChip T="int" Value="@categoria.Id" Variant="Variant.Outlined" Color="Color.Primary"
-                             Text="@($"{categoria.Icone} {categoria.Nome}")" />
+                    <MudSelectItem T="int" Value="@categoria.Id">
+                        <span class="of-cat-opcao">@categoria.Icone @categoria.Nome</span>
+                    </MudSelectItem>
                 }
-            </MudChipSet>
-            <MudButton Variant="Variant.Text" Color="Color.Primary" Class="of-todas" OnClick="AbrirLista">Todas…</MudButton>
+            </MudSelect>
         </div>
     }
 
@@ -171,17 +159,6 @@
     {
         <div class="of-steppers">
             <div class="of-stepper">
-                <span class="of-stepper-rotulo">Parcelas</span>
-                <div class="of-stepper-controles">
-                    <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="Diminuir parcelas"
-                                   Disabled="@(_itemTotalParcelas.GetValueOrDefault() <= FaturaCartaoEditor.ParcelasMinimas)"
-                                   OnClick="@(() => AlterarTotal(-1))" />
-                    <span class="of-stepper-valor of-moeda">@_itemTotalParcelas</span>
-                    <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="Aumentar parcelas"
-                                   OnClick="@(() => AlterarTotal(1))" />
-                </div>
-            </div>
-            <div class="of-stepper">
                 <span class="of-stepper-rotulo">Parcela atual</span>
                 <div class="of-stepper-controles">
                     <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="Diminuir parcela atual"
@@ -191,6 +168,17 @@
                     <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="Aumentar parcela atual"
                                    Disabled="@(_itemParcelaAtual.GetValueOrDefault() >= _itemTotalParcelas.GetValueOrDefault())"
                                    OnClick="@(() => AlterarParcela(1))" />
+                </div>
+            </div>
+            <div class="of-stepper">
+                <span class="of-stepper-rotulo">Parcelas</span>
+                <div class="of-stepper-controles">
+                    <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="Diminuir parcelas"
+                                   Disabled="@(_itemTotalParcelas.GetValueOrDefault() <= FaturaCartaoEditor.ParcelasMinimas)"
+                                   OnClick="@(() => AlterarTotal(-1))" />
+                    <span class="of-stepper-valor of-moeda">@_itemTotalParcelas</span>
+                    <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="Aumentar parcelas"
+                                   OnClick="@(() => AlterarTotal(1))" />
                 </div>
             </div>
         </div>
