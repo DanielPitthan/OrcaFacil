@@ -49,7 +49,7 @@ public class CestaLeituraFonteTests
     {
         var raiz = EncontrarRaiz();
         var pagina = File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Pages", "Cesta", "CestaPage.razor"));
-        var enviar = ExtrairBloco(pagina, "Task EnviarJpegAsync(");
+        var enviar = ExtrairBloco(pagina, "Task EnviarJpegsAsync(");
         var recusa = enviar.IndexOf("MensagensLeituraComprovante.FormatoNaoConvertido()", StringComparison.Ordinal);
         var chamada = enviar.IndexOf("Cliente.LerComprovanteAsync(", StringComparison.Ordinal);
 
@@ -65,6 +65,7 @@ public class CestaLeituraFonteTests
         Assert.Contains("efetiva.Modelo", configurada, StringComparison.Ordinal);
         Assert.Contains("Configuracao.MaxTokensInteligencia", enviar, StringComparison.Ordinal);
         Assert.Contains("PreparoFotoComprovante.EscolherMediaType(jpeg)", enviar, StringComparison.Ordinal);
+        Assert.Contains("MesclarLeiturasComprovante.Mesclar(", enviar, StringComparison.Ordinal);
         Assert.True(recusa >= 0);
         Assert.True(chamada > recusa);
         Assert.DoesNotContain("dashscope", pagina, StringComparison.OrdinalIgnoreCase);
@@ -82,10 +83,13 @@ public class CestaLeituraFonteTests
         Assert.Contains("PedidoMensagem.NormalizarMaxTokens", configuracao, StringComparison.Ordinal);
         Assert.Contains("PedidoMensagem.MaxTokensNaFaixa(value)", configuracao, StringComparison.Ordinal);
 
+        var capturarUma = ExtrairBloco(pagina, "Task<byte[]?> CapturarUmaAsync(");
         var capturar = ExtrairBloco(pagina, "Task CapturarEEnviarAsync(");
-        var acima = capturar.IndexOf("MensagensLeituraComprovante.FotoAcimaDoTeto()", StringComparison.Ordinal);
-        var envio = capturar.IndexOf("EnviarJpegAsync(", StringComparison.Ordinal);
-        Assert.True(acima >= 0 && acima < envio);
+        var acima = capturarUma.IndexOf("MensagensLeituraComprovante.FotoAcimaDoTeto()", StringComparison.Ordinal);
+        var envio = capturar.IndexOf("EnviarJpegsAsync(", StringComparison.Ordinal);
+        Assert.True(acima >= 0);
+        Assert.True(envio >= 0);
+        Assert.Contains("PerguntarContinuarAsync(", capturar, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -106,7 +110,7 @@ public class CestaLeituraFonteTests
 
         var pagina = File.ReadAllText(Path.Combine(
             EncontrarRaiz(), "OrcaFacil", "Components", "Pages", "Cesta", "CestaPage.razor"));
-        var enviar = ExtrairBloco(pagina, "Task EnviarJpegAsync(");
+        var enviar = ExtrairBloco(pagina, "Task EnviarJpegsAsync(");
         var branca = enviar.IndexOf("string.IsNullOrWhiteSpace(chave)", StringComparison.Ordinal);
         var frase = enviar.IndexOf("ResultadoMensagem.TextoChaveNaoInformada", StringComparison.Ordinal);
         var generica = enviar.IndexOf("MensagensLeituraComprovante.SemConfiguracao()", StringComparison.Ordinal);

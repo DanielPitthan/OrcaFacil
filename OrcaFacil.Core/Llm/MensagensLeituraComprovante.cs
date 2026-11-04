@@ -46,6 +46,11 @@ public static class MensagensLeituraComprovante
 {
     public const string TextoCarregando = "Lendo o comprovante…";
 
+    public static string TextoCarregandoFoto(int atual, int total) =>
+        total <= 1
+            ? TextoCarregando
+            : $"Lendo a foto {atual} de {total}…";
+
     public const string TextoSemUrlModeloOuChave =
         "Falta a URL, o modelo ou a chave. Abra a aba Inteligência artificial.";
 
@@ -119,11 +124,11 @@ public static class MensagensLeituraComprovante
         return indice;
     }
 
-    public static ExibicaoLeituraComprovante Carregando() =>
+    public static ExibicaoLeituraComprovante Carregando(int atual = 1, int total = 1) =>
         new()
         {
             Situacao = SituacaoLeituraComprovante.Carregando,
-            Mensagem = TextoCarregando
+            Mensagem = TextoCarregandoFoto(atual, total)
         };
 
     public static ExibicaoLeituraComprovante SemConfiguracao() =>

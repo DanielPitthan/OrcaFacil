@@ -53,6 +53,12 @@ public static class PedidoMensagem
     private const string InstrucaoUsuario =
         "Leia o comprovante da imagem e registre os dados com a ferramenta.";
 
+    private const string InstrucaoTrecho =
+        "Esta é a foto {0} de {1} do mesmo comprovante (papel comprido). " +
+        "Extraia todos os itens visíveis nesta foto. Loja, data e total_cupom só se " +
+        "estiverem visíveis nesta imagem. legivel fica verdadeiro quando houver ao " +
+        "menos um item legível nesta foto.";
+
     private const string Esquema = """
         {
           "type": "object",
@@ -156,7 +162,9 @@ public static class PedidoMensagem
         string imagemBase64,
         int maxTokens = MaxTokens,
         ModoThinking thinking = ModoThinking.NaoEnviar,
-        string? catalogo = null)
+        string? catalogo = null,
+        int? fotoAtual = null,
+        int? totalFotos = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(modelo);
         ArgumentException.ThrowIfNullOrWhiteSpace(tipoMidia);
@@ -192,7 +200,7 @@ public static class PedidoMensagem
                         new JsonObject
                         {
                             ["type"] = "text",
-                            ["text"] = TextoUsuario(catalogo)
+                            ["text"] = TextoUsuario(catalogo, fotoAtual, totalFotos)
                         }
                     }
                 }
@@ -223,12 +231,34 @@ public static class PedidoMensagem
     }
 
     /// <summary>Catálogo em linhas <c>id|nome</c>, depois da instrução. Vazio não entra no texto.</summary>
-    private static string TextoUsuario(string? catalogo)
+    private static string TextoUsuario(string? catalogo, int? fotoAtual = null, int? totalFotos = null)
     {
+        var instrucao = InstrucaoDe(fotoAtual, totalFotos);
         if (string.IsNullOrWhiteSpace(catalogo))
-            return InstrucaoUsuario;
+            return instrucao;
 
-        return InstrucaoUsuario + "\n\nCatálogo (id|nome):\n" + catalogo.Trim();
+        return instrucao + "\n\nCatálogo (id|nome):\n" + catalogo.Trim();
+    }
+
+    /// <summary>
+    /// Com mais de uma foto, cada chamada descreve o trecho. Uma foto só mantém a frase curta.
+    /// </summary>
+    internal static string InstrucaoDe(int? fotoAtual, int? totalFotos)
+    {
+        if (fotoAtual is int atual &&
+            totalFotos is int total &&
+            total > 1 &&
+            atual >= 1 &&
+            atual <= total)
+        {
+            return string.Format(
+                System.Globalization.CultureInfo.InvariantCulture,
+                InstrucaoTrecho,
+                atual,
+                total);
+        }
+
+        return InstrucaoUsuario;
     }
 
     /// <summary>

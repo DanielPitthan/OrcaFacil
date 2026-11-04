@@ -3,6 +3,12 @@
     align-items: flex-start;
     min-width: 0;
     margin-bottom: 8px;
+    /* Espaço para o MudBadge Overlap não sair da tela à direita. */
+    padding-right: 10px;
+}
+
+.of-filtros ::deep .mud-badge-wrapper {
+    flex: 0 0 auto;
 }
 
 .of-filtros-chips {

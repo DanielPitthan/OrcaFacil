@@ -787,13 +787,15 @@ public class CasamentoComprovanteTests
 
         var leitura = ExtrairBloco(
             File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Pages", "Cesta", "CestaPage.razor")),
-            "Task EnviarJpegAsync(");
+            "Task EnviarJpegsAsync(");
         Assert.Contains("ProdutosCatalogoLeituraAsync", leitura, StringComparison.Ordinal);
         Assert.Contains("CatalogoPedidoComprovante.Texto(produtosCatalogo)", leitura, StringComparison.Ordinal);
-        Assert.Contains("Normalizar(resultado.Comprovante, produtosCatalogo)", leitura, StringComparison.Ordinal);
+        Assert.Contains("MesclarLeiturasComprovante.Mesclar(", leitura, StringComparison.Ordinal);
+        Assert.Contains("Normalizar(mesclado, produtosCatalogo)", leitura, StringComparison.Ordinal);
         Assert.DoesNotContain("Normalizar(resultado.Comprovante, _produtos)", leitura, StringComparison.Ordinal);
+        Assert.DoesNotContain("Normalizar(mesclado, _produtos)", leitura, StringComparison.Ordinal);
         var textoCatalogo = leitura.IndexOf("CatalogoPedidoComprovante.Texto(produtosCatalogo)", StringComparison.Ordinal);
-        var normalizar = leitura.IndexOf("Normalizar(resultado.Comprovante, produtosCatalogo)", StringComparison.Ordinal);
+        var normalizar = leitura.IndexOf("Normalizar(mesclado, produtosCatalogo)", StringComparison.Ordinal);
         Assert.True(textoCatalogo >= 0 && normalizar > textoCatalogo);
         Assert.DoesNotContain("ProdutosCatalogoLeituraAsync", leitura[textoCatalogo..normalizar], StringComparison.Ordinal);
     }

@@ -121,7 +121,9 @@ public sealed class ClienteMensagens : IDisposable
         string? imagemBase64,
         CancellationToken cancellationToken = default,
         int maxTokens = PedidoMensagem.MaxTokens,
-        string? catalogo = null)
+        string? catalogo = null,
+        int? fotoAtual = null,
+        int? totalFotos = null)
     {
         var preparo = PrepararChamada(urlBase, chave);
         if (preparo.Falha is not null)
@@ -143,7 +145,9 @@ public sealed class ClienteMensagens : IDisposable
             imagemBase64,
             maxTokens,
             PerfilProvedor.DaUrl(urlBase, _permiteHttp).Thinking,
-            catalogo);
+            catalogo,
+            fotoAtual,
+            totalFotos);
         return EnviarAsync(
             preparo.Uri,
             preparo.Chave,

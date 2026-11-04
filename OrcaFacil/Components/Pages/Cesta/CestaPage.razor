@@ -326,7 +326,7 @@
     private bool _descartada;
     private int _geracao;
     private int _aba;
-    private byte[]? _jpeg;
+    private List<byte[]> _jpegs = [];
     private ExibicaoLeituraComprovante? _exibicao;
     private ComprovanteNormalizado? _comprovante;
     private PreviaComprovante? _previa;
@@ -342,7 +342,7 @@
     public void Dispose()
     {
         _descartada = true;
-        _jpeg = null;
+        _jpegs.Clear();
         _comprovante = null;
         _previa = null;
         _pagina.Cancel();
@@ -383,7 +383,7 @@
             if (_descartada)
                 return;
 
-            _jpeg = null;
+            _jpegs.Clear();
             _comprovante = null;
             _exibicao = impedimento;
             return;
@@ -431,11 +431,11 @@
         StateHasChanged();
         try
         {
-            if (_jpeg is { Length: > 0 } jpeg && jpeg.Length <= ClienteMensagens.TamanhoMaximoImagem)
-                await EnviarJpegAsync(jpeg);
+            if (_jpegs.Count > 0 && _jpegs.All(jpeg => jpeg.Length > 0 && jpeg.Length <= ClienteMensagens.TamanhoMaximoImagem))
+                await EnviarJpegsAsync(_jpegs);
             else
             {
-                _jpeg = null;
+                _jpegs.Clear();
                 await FluxoLeituraAsync();
             }
         }
@@ -486,6 +486,76 @@
     private async Task CapturarEEnviarAsync(OrigemFotoComprovante origem)
     {
         var geracao = ++_geracao;
+        var fotos = new List<byte[]>();
+        var origemAtual = origem;
+        try
+        {
+            while (fotos.Count < MesclarLeiturasComprovante.MaximoFotos)
+            {
+                var jpeg = await CapturarUmaAsync(origemAtual, geracao, fotos.Count);
+                if (Cancelada(geracao))
+                    return;
+
+                if (jpeg is null)
+                {
+                    if (fotos.Count == 0)
+                        return;
+
+                    break;
+                }
+
+                fotos.Add(jpeg);
+                if (fotos.Count >= MesclarLeiturasComprovante.MaximoFotos)
+                    break;
+
+                var continua = await PerguntarContinuarAsync(fotos.Count);
+                if (Cancelada(geracao))
+                    return;
+
+                if (continua is null)
+                    return;
+
+                if (continua == ContinuarFotosComprovante.AnalisarAgora)
+                    break;
+
+                var proxima = await EscolherOrigemAsync();
+                if (Cancelada(geracao))
+                    return;
+
+                if (proxima is null)
+                    break;
+
+                origemAtual = proxima.Value;
+            }
+
+            if (fotos.Count == 0 || Cancelada(geracao))
+                return;
+
+            _jpegs = fotos;
+            await EnviarJpegsAsync(fotos, geracao);
+        }
+        catch (OperationCanceledException)
+        {
+            // Sair da página não é erro e não apaga a chave.
+        }
+    }
+
+    private async Task<ContinuarFotosComprovante?> PerguntarContinuarAsync(int quantidade)
+    {
+        var parametros = new DialogParameters<ContinuarFotosComprovanteDialog>
+        {
+            { x => x.Quantidade, quantidade }
+        };
+        var dialog = await DialogService.ShowAsync<ContinuarFotosComprovanteDialog>(
+            "Mais fotos?",
+            parametros,
+            Opcoes(MaxWidth.ExtraSmall));
+        var resultado = await dialog.Result;
+        return resultado is { Canceled: false, Data: ContinuarFotosComprovante escolha } ? escolha : null;
+    }
+
+    private async Task<byte[]?> CapturarUmaAsync(OrigemFotoComprovante origem, int geracao, int jaCapturadas)
+    {
         try
         {
             var foto = await Fotos.PrepararComprovanteAsync(
@@ -495,77 +565,88 @@
                     if (Cancelada(geracao))
                         return;
 
-                    _jpeg = null;
+                    if (jaCapturadas == 0)
+                        _jpegs.Clear();
+
                     _comprovante = null;
                     _exibicao = MensagensLeituraComprovante.Carregando();
                     await InvokeAsync(StateHasChanged);
                 },
                 _pagina.Token);
             if (foto.Cancelada || Cancelada(geracao))
-                return;
+                return null;
 
             if (foto.FormatoRecusado)
             {
-                _jpeg = null;
+                if (jaCapturadas == 0)
+                    _jpegs.Clear();
                 _exibicao = MensagensLeituraComprovante.FormatoNaoConvertido();
-                return;
+                return null;
             }
 
             if (foto.AcimaDoTeto)
             {
-                _jpeg = null;
+                if (jaCapturadas == 0)
+                    _jpegs.Clear();
                 _exibicao = MensagensLeituraComprovante.FotoAcimaDoTeto();
-                return;
+                return null;
             }
 
             var jpeg = foto.Jpeg;
             if (foto.PedirOutraFoto || jpeg is null || jpeg.Length == 0 || jpeg.Length > ClienteMensagens.TamanhoMaximoImagem)
             {
-                _jpeg = null;
+                if (jaCapturadas == 0)
+                    _jpegs.Clear();
                 _exibicao = foto.PedirOutraFoto
                     ? MensagensLeituraComprovante.FotoGrandeDemais()
                     : MensagensLeituraComprovante.FotoInvalida();
-                return;
+                return null;
             }
 
-            _jpeg = jpeg;
-            await EnviarJpegAsync(jpeg, geracao);
+            return jpeg;
         }
         catch (OperationCanceledException)
         {
-            // Sair da página não é erro e não apaga a chave.
+            throw;
         }
         catch (Exception ex) when (ex is InvalidOperationException or PermissionException or FeatureNotSupportedException)
         {
-            _jpeg = null;
+            if (jaCapturadas == 0)
+                _jpegs.Clear();
             if (Cancelada(geracao))
-                return;
+                return null;
 
             if (ex.Message is "Este dispositivo não suporta captura de fotos." or "Permissão de câmera negada.")
                 Snackbar.Add(ex.Message, Severity.Warning);
             else
                 _exibicao = MensagensLeituraComprovante.FotoInvalida();
+            return null;
         }
         catch (Exception)
         {
-            _jpeg = null;
+            if (jaCapturadas == 0)
+                _jpegs.Clear();
             if (!Cancelada(geracao))
                 _exibicao = MensagensLeituraComprovante.FotoInvalida();
+            return null;
         }
     }
 
-    private async Task EnviarJpegAsync(byte[] jpeg, int? geracao = null)
+    private async Task EnviarJpegsAsync(IReadOnlyList<byte[]> jpegs, int? geracao = null)
     {
         geracao ??= ++_geracao;
         var atual = geracao.Value;
-        if (jpeg.Length > ClienteMensagens.TamanhoMaximoImagem)
+        if (jpegs.Count == 0)
+            return;
+
+        if (jpegs.Any(jpeg => jpeg.Length > ClienteMensagens.TamanhoMaximoImagem))
         {
-            _jpeg = null;
+            _jpegs.Clear();
             _exibicao = MensagensLeituraComprovante.FotoGrandeDemais();
             return;
         }
 
-        _exibicao = MensagensLeituraComprovante.Carregando();
+        _exibicao = MensagensLeituraComprovante.Carregando(1, jpegs.Count);
         _comprovante = null;
         _previa = null;
         StateHasChanged();
@@ -596,41 +677,64 @@
                 return;
             }
 
-            var media = PreparoFotoComprovante.EscolherMediaType(jpeg);
-            if (media is null)
-            {
-                _jpeg = null;
-                _exibicao = MensagensLeituraComprovante.FormatoNaoConvertido();
-                return;
-            }
-
             var produtosCatalogo = await CestaService.ProdutosCatalogoLeituraAsync(_pagina.Token);
             if (Cancelada(atual))
                 return;
 
             var catalogo = CatalogoPedidoComprovante.Texto(produtosCatalogo);
+            var lidos = new List<ComprovanteLido>(jpegs.Count);
+            ResultadoMensagem? ultimo = null;
 
-            var resultado = await Cliente.LerComprovanteAsync(
-                efetiva.Url,
-                chave,
-                efetiva.Modelo,
-                media,
-                Convert.ToBase64String(jpeg),
-                _pagina.Token,
-                Configuracao.MaxTokensInteligencia,
-                catalogo);
-            if (Cancelada(atual))
-                return;
+            for (var i = 0; i < jpegs.Count; i++)
+            {
+                var jpeg = jpegs[i];
+                var media = PreparoFotoComprovante.EscolherMediaType(jpeg);
+                if (media is null)
+                {
+                    _jpegs.Clear();
+                    _exibicao = MensagensLeituraComprovante.FormatoNaoConvertido();
+                    return;
+                }
 
-            var normalizado = resultado.Comprovante is null
-                ? null
-                : NormalizadorComprovante.Normalizar(resultado.Comprovante, produtosCatalogo);
-            var exibicao = MensagensLeituraComprovante.De(resultado, normalizado);
+                _exibicao = MensagensLeituraComprovante.Carregando(i + 1, jpegs.Count);
+                StateHasChanged();
+
+                var resultado = await Cliente.LerComprovanteAsync(
+                    efetiva.Url,
+                    chave,
+                    efetiva.Modelo,
+                    media,
+                    Convert.ToBase64String(jpeg),
+                    _pagina.Token,
+                    Configuracao.MaxTokensInteligencia,
+                    catalogo,
+                    fotoAtual: i + 1,
+                    totalFotos: jpegs.Count);
+                if (Cancelada(atual))
+                    return;
+
+                ultimo = resultado;
+                if (resultado.Comprovante is null || !resultado.Sucesso)
+                {
+                    _exibicao = MensagensLeituraComprovante.De(resultado, null);
+                    _comprovante = null;
+                    _previa = null;
+                    return;
+                }
+
+                lidos.Add(resultado.Comprovante);
+            }
+
+            var mesclado = MesclarLeiturasComprovante.Mesclar(lidos);
+            var normalizado = NormalizadorComprovante.Normalizar(mesclado, produtosCatalogo);
+            var exibicao = MensagensLeituraComprovante.De(
+                ultimo ?? ResultadoMensagem.Ok(mesclado),
+                normalizado);
             _exibicao = exibicao;
             _comprovante = exibicao.Situacao == SituacaoLeituraComprovante.Pronta ? normalizado : null;
             _previa = null;
             if (_comprovante is not null)
-                _jpeg = null;
+                _jpegs.Clear();
         }
         catch (OperationCanceledException)
         {
