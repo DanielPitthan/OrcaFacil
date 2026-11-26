@@ -392,9 +392,9 @@ public class BackupEspelhoAgoraTests
         Assert.Contains("AddSingleton<IProvedorSenhaEspelho, ProvedorSenhaEspelhoMemoria>", comentarioLimpo, StringComparison.Ordinal);
         Assert.DoesNotContain("ProvedorSenhaEspelhoMemoria", maui, StringComparison.Ordinal);
         Assert.Contains("RegraSenhaEspelho.Esquecimento", tela, StringComparison.Ordinal);
-        Assert.Contains("Fazer backup agora", tela, StringComparison.Ordinal);
-        Assert.Contains("Escolher pasta", tela, StringComparison.Ordinal);
-        Assert.Contains("se perde ao fechar o app", tela, StringComparison.Ordinal);
+        Assert.Contains("T[\"Armaz.BackupAgora\"]", tela, StringComparison.Ordinal);
+        Assert.Contains("@T[\"Armaz.EscolherPasta\"]", tela, StringComparison.Ordinal);
+        Assert.Contains("@T[\"Armaz.SenhaDetalhe\"]", tela, StringComparison.Ordinal);
         Assert.Contains("new-password", tela, StringComparison.Ordinal);
         Assert.Contains("data-lpignore", tela, StringComparison.Ordinal);
         Assert.Contains("data-1p-ignore", tela, StringComparison.Ordinal);

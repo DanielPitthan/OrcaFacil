@@ -1,3 +1,5 @@
+using OrcaFacil.Core.Idioma;
+
 namespace OrcaFacil.Core.Cesta;
 
 /// <summary>
@@ -7,13 +9,13 @@ namespace OrcaFacil.Core.Cesta;
 /// </summary>
 public static class ConfirmacaoCadastroProduto
 {
-    public const string MensagemNome = "Informe o nome do produto.";
+    public static string MensagemNome => Textos.Obter("Erro.InformeNomeProduto");
 
-    public const string MensagemCategoria = "Selecione a categoria do produto.";
+    public static string MensagemCategoria => Textos.Obter("Erro.SelecioneCategoriaProduto");
 
-    public const string MensagemNomeLongo = "O nome pode ter no máximo 80 caracteres.";
+    public static string MensagemNomeLongo => Textos.Obter("Erro.NomeMaximo80");
 
-    public const string MensagemFalha = "Não foi possível cadastrar o produto.";
+    public static string MensagemFalha => Textos.Obter("Erro.CadastroProdutoFalha");
 
     public static string NomeParaSalvar(string? nomeModelo, string? textoCampo)
     {

@@ -1,3 +1,5 @@
+@inject IStringLocalizer<Textos> T
+
 @if (Dados is { Count: > 0 })
 {
     <MudChart T="double" ChartType="ChartType.Donut" ChartSeries="@_series" ChartLabels="@_rotulos" Width="100%" Height="260px" />
@@ -15,7 +17,7 @@
 }
 else
 {
-    <EmptyState Icon="@Icons.Material.Filled.PieChart" Mensagem="Sem despesas neste período" />
+    <EmptyState Icon="@Icons.Material.Filled.PieChart" Mensagem="@T["Comp.SemDespesasPeriodo"]" />
 }
 
 @code {
@@ -29,7 +31,7 @@ else
         _rotulos = Dados.Select(d => $"{d.CategoriaIcone} {d.CategoriaNome}").ToArray();
         _series = new List<ChartSeries<double>>
         {
-            new() { Name = "Despesas", Data = Dados.Select(d => (double)d.Total).ToArray() }
+            new() { Name = T["Comp.Despesas"].Value, Data = Dados.Select(d => (double)d.Total).ToArray() }
         };
     }
 }

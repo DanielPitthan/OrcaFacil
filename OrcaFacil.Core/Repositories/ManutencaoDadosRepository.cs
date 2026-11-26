@@ -24,9 +24,6 @@ public class ManutencaoDadosRepository : IManutencaoDadosRepository
             ["Categorias"] = await context.Categorias.CountAsync(),
             ["Fechamentos de mês"] = await context.FechamentosPeriodo.CountAsync(),
             ["Logs"] = await context.LogsEvento.CountAsync(),
-            ["Ativos"] = await context.AtivosFinanceiros.CountAsync(),
-            ["Operações de ativos"] = await context.OperacoesAtivo.CountAsync(),
-            ["Proventos"] = await context.Proventos.CountAsync(),
             ["Produtos da cesta"] = await context.ProdutosCesta.CountAsync(),
             ["Locais de compra"] = await context.LocaisCompra.CountAsync(),
             ["Compras da cesta"] = await context.ComprasCesta.CountAsync()
@@ -59,14 +56,10 @@ public class ManutencaoDadosRepository : IManutencaoDadosRepository
 
             if (tudo)
             {
-                await context.IrrfInformados.ExecuteDeleteAsync();
                 await context.ItensCompraCesta.ExecuteDeleteAsync();
                 await context.ComprasCesta.ExecuteDeleteAsync();
                 await context.ProdutosCesta.ExecuteDeleteAsync();
                 await context.LocaisCompra.ExecuteDeleteAsync();
-                await context.Proventos.ExecuteDeleteAsync();
-                await context.OperacoesAtivo.ExecuteDeleteAsync();
-                await context.AtivosFinanceiros.ExecuteDeleteAsync();
                 await context.LogsEvento.ExecuteDeleteAsync();
                 await context.Categorias.ExecuteDeleteAsync();
                 await context.MembrosFamilia.ExecuteDeleteAsync();

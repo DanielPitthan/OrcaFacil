@@ -1,24 +1,25 @@
 @* KPIs do mês + gráfico de linhas com a evolução acumulada de receitas, despesas, pagas e saldo. *@
+@inject IStringLocalizer<Textos> T
 
 <div class="pro-kpi-row mb-1">
     <div class="pro-kpi" style="--pro-kpi-cor:@CorReceitas">
-        <div class="pro-kpi-titulo">Receitas</div>
+        <div class="pro-kpi-titulo">@T["Comp.Receitas"]</div>
         <div class="pro-kpi-valor">@Resumo.TotalReceitas.ToString("C")</div>
     </div>
     <div class="pro-kpi" style="--pro-kpi-cor:@CorDespesas">
-        <div class="pro-kpi-titulo">Despesas</div>
+        <div class="pro-kpi-titulo">@T["Comp.Despesas"]</div>
         <div class="pro-kpi-valor">@Resumo.TotalDespesas.ToString("C")</div>
     </div>
     <div class="pro-kpi" style="--pro-kpi-cor:@CorPagas">
-        <div class="pro-kpi-titulo">Pagas</div>
+        <div class="pro-kpi-titulo">@T["Comp.Pagas"]</div>
         <div class="pro-kpi-valor">@Resumo.TotalDespesasPagas.ToString("C")</div>
     </div>
     <div class="pro-kpi" style="--pro-kpi-cor:var(--mud-palette-warning)">
-        <div class="pro-kpi-titulo">A pagar</div>
+        <div class="pro-kpi-titulo">@T["Comp.APagar"]</div>
         <div class="pro-kpi-valor">@Resumo.TotalDespesasAPagar.ToString("C")</div>
     </div>
     <div class="pro-kpi" style="--pro-kpi-cor:@CorSaldo">
-        <div class="pro-kpi-titulo">@(Resumo.Saldo >= 0 ? "Sobra" : "Déficit")</div>
+        <div class="pro-kpi-titulo">@(Resumo.Saldo >= 0 ? T["Comp.Sobra"].Value : T["Comp.Deficit"].Value)</div>
         <div class="pro-kpi-valor" style="color:@CorSaldo">@Resumo.Saldo.ToString("C")</div>
     </div>
 </div>
@@ -26,11 +27,11 @@
 <div class="d-flex justify-space-between align-center">
     <MudText Typo="Typo.caption" Color="Color.Secondary">
         @(Resumo.TotalReceitas > 0
-            ? $"{PercentualComprometido:0.#}% da receita comprometida · {PercentualPago:0.#}% das despesas pagas"
-            : "Sem receitas lançadas no mês")
+            ? T["Grafico.ResumoComprometido", PercentualComprometido.ToString("0.#"), PercentualPago.ToString("0.#")].Value
+            : T["Grafico.SemReceitasMes"].Value)
     </MudText>
     <MudIconButton Size="Size.Small" Icon="@(_expandido ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ShowChart)"
-                   aria-label="@(_expandido ? "Recolher gráfico" : "Mostrar gráfico")" OnClick="@(() => _expandido = !_expandido)" />
+                   aria-label="@(_expandido ? T["Grafico.RecolherGrafico"].Value : T["Grafico.MostrarGrafico"].Value)" OnClick="@(() => _expandido = !_expandido)" />
 </div>
 
 @if (_expandido)
@@ -50,7 +51,7 @@
     }
     else
     {
-        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block my-2">Sem lançamentos para montar o gráfico.</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block my-2">@T["Grafico.SemLancamentosGrafico"]</MudText>
     }
 }
 
@@ -93,10 +94,10 @@
 
         _series = new List<ChartSeries<double>>
         {
-            new() { Name = "Receitas", Data = Dados.Dias.Select(d => (double)d.ReceitasAcumuladas).ToArray() },
-            new() { Name = "Despesas", Data = Dados.Dias.Select(d => (double)d.DespesasAcumuladas).ToArray() },
-            new() { Name = "Pagas", Data = Dados.Dias.Select(d => (double)d.DespesasPagasAcumuladas).ToArray() },
-            new() { Name = "Saldo", Data = Dados.Dias.Select(d => (double)d.Saldo).ToArray() }
+            new() { Name = T["Comp.Receitas"].Value, Data = Dados.Dias.Select(d => (double)d.ReceitasAcumuladas).ToArray() },
+            new() { Name = T["Comp.Despesas"].Value, Data = Dados.Dias.Select(d => (double)d.DespesasAcumuladas).ToArray() },
+            new() { Name = T["Comp.Pagas"].Value, Data = Dados.Dias.Select(d => (double)d.DespesasPagasAcumuladas).ToArray() },
+            new() { Name = T["Comp.Saldo"].Value, Data = Dados.Dias.Select(d => (double)d.Saldo).ToArray() }
         };
     }
 }

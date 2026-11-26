@@ -98,13 +98,18 @@ public class ClienteMensagensTests
         Assert.Equal(Timeout.InfiniteTimeSpan, cliente.TimeoutDoTransporte);
     }
 
+    public static IEnumerable<object[]> CasosStatusHttp =>
+    [
+        [401, TipoResultadoMensagem.NaoAutorizado, ResultadoMensagem.TextoNaoAutorizado],
+        [403, TipoResultadoMensagem.SemPermissao, ResultadoMensagem.TextoSemPermissao],
+        [429, TipoResultadoMensagem.Limite, ResultadoMensagem.TextoLimite],
+        [529, TipoResultadoMensagem.Sobrecarga, ResultadoMensagem.TextoSobrecarga],
+        [504, TipoResultadoMensagem.Timeout, ResultadoMensagem.TextoTimeout],
+        [400, TipoResultadoMensagem.PedidoInvalido, ResultadoMensagem.TextoPedidoInvalido]
+    ];
+
     [Theory]
-    [InlineData(401, TipoResultadoMensagem.NaoAutorizado, ResultadoMensagem.TextoNaoAutorizado)]
-    [InlineData(403, TipoResultadoMensagem.SemPermissao, ResultadoMensagem.TextoSemPermissao)]
-    [InlineData(429, TipoResultadoMensagem.Limite, ResultadoMensagem.TextoLimite)]
-    [InlineData(529, TipoResultadoMensagem.Sobrecarga, ResultadoMensagem.TextoSobrecarga)]
-    [InlineData(504, TipoResultadoMensagem.Timeout, ResultadoMensagem.TextoTimeout)]
-    [InlineData(400, TipoResultadoMensagem.PedidoInvalido, ResultadoMensagem.TextoPedidoInvalido)]
+    [MemberData(nameof(CasosStatusHttp))]
     public async Task TraduzStatusHttp(int status, TipoResultadoMensagem tipo, string mensagem)
     {
         var captura = new CapturaHandler(_ => Resposta((HttpStatusCode)status, "corpo-secreto " + Chave + " " + Imagem));

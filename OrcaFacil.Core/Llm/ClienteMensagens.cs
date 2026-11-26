@@ -205,23 +205,23 @@ public sealed class ClienteMensagens : IDisposable
         return texto;
     }
 
-    private static bool FraseFixa(string texto) => texto is
-        ResultadoMensagem.TextoConexaoOk or
-        ResultadoMensagem.TextoNaoAutorizado or
-        ResultadoMensagem.TextoSemPermissao or
-        ResultadoMensagem.TextoLimite or
-        ResultadoMensagem.TextoSobrecarga or
-        ResultadoMensagem.TextoTimeout or
-        ResultadoMensagem.TextoPedidoInvalido or
-        ResultadoMensagem.TextoChaveNaoInformada or
-        ResultadoMensagem.TextoUrlNaoInformada or
-        ResultadoMensagem.TextoModeloNaoInformado or
-        ResultadoMensagem.TextoUrlInvalida or
-        ResultadoMensagem.TextoRespostaInvalida or
-        ResultadoMensagem.TextoRespostaCortada or
-        ResultadoMensagem.TextoSemRede or
-        ResultadoMensagem.TextoFalha or
-        ResultadoMensagem.TextoModeloSemVisao;
+    private static bool FraseFixa(string texto)
+        => texto == ResultadoMensagem.TextoConexaoOk
+        || texto == ResultadoMensagem.TextoNaoAutorizado
+        || texto == ResultadoMensagem.TextoSemPermissao
+        || texto == ResultadoMensagem.TextoLimite
+        || texto == ResultadoMensagem.TextoSobrecarga
+        || texto == ResultadoMensagem.TextoTimeout
+        || texto == ResultadoMensagem.TextoPedidoInvalido
+        || texto == ResultadoMensagem.TextoChaveNaoInformada
+        || texto == ResultadoMensagem.TextoUrlNaoInformada
+        || texto == ResultadoMensagem.TextoModeloNaoInformado
+        || texto == ResultadoMensagem.TextoUrlInvalida
+        || texto == ResultadoMensagem.TextoRespostaInvalida
+        || texto == ResultadoMensagem.TextoRespostaCortada
+        || texto == ResultadoMensagem.TextoSemRede
+        || texto == ResultadoMensagem.TextoFalha
+        || texto == ResultadoMensagem.TextoModeloSemVisao;
 
     /// <summary>
     /// Falhas locais do teste, antes da rede. Cada uma tem frase própria,

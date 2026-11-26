@@ -1,11 +1,13 @@
+@inject IStringLocalizer<Textos> T
+
 @if (Barra.Count == 0)
 {
-    <EmptyState Icon="@Icons.Material.Outlined.PieChart" Mensagem="Sem despesas neste período" />
+    <EmptyState Icon="@Icons.Material.Outlined.PieChart" Mensagem="@T["Comp.SemDespesasPeriodo"]" />
 }
 else
 {
     <div class="of-categorias">
-        <div class="of-pilha" role="img" aria-label="@RotuloAcessivel">
+        <div class="of-pilha" role="img" aria-label="@(RotuloAcessivel ?? T["Comp.DespesasPorCategoria"])">
             @foreach (var fatia in Barra)
             {
                 <span class="of-pilha-fatia @Classe(fatia)" style="width:@Largura(fatia.LarguraPilha)"></span>
@@ -68,7 +70,7 @@ else
     [Parameter] public IReadOnlyList<FatiaCategoria> Ocultas { get; set; } = [];
     [Parameter] public IReadOnlyList<FatiaCategoria> Barra { get; set; } = [];
     [Parameter] public FatiaCategoria? Outras { get; set; }
-    [Parameter] public string RotuloAcessivel { get; set; } = "Despesas por categoria";
+    [Parameter] public string? RotuloAcessivel { get; set; }
 
     private bool _abertas;
 

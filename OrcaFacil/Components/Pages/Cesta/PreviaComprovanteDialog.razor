@@ -1,14 +1,15 @@
 @using OrcaFacil.Core.Llm
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
 <MudDialog Gutters="false" TitleClass="of-cesta-titulo" ContentClass="of-cesta-conteudo" ActionsClass="of-cesta-acoes of-previa-acoes">
     <TitleContent>
         <div class="of-previa-cabeca">
             <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Color="Color.Inherit" Edge="Edge.Start"
-                           aria-label="Voltar" OnClick="Cancelar" />
+                           aria-label="@T["Cesta.Voltar"]" OnClick="Cancelar" />
             <div class="of-appbar-titulos">
-                <span class="of-appbar-titulo">Prévia do comprovante</span>
+                <span class="of-appbar-titulo">@T["Cesta.PreviaDoComprovante"]</span>
                 <span class="of-appbar-sub">@Previa.TextoLocal</span>
             </div>
         </div>
@@ -17,7 +18,7 @@
         <div class="of-previa">
             <div class="of-previa-miolo">
                 <div class="of-previa-bloco">
-                    <FormSection Titulo="Leitura">
+                    <FormSection Titulo="@T["Cesta.Leitura"]">
                         <p class="of-previa-contagem @(Previa.NaoIdentificados > 0 ? "of-previa-erro" : "of-previa-apoio")">
                             @Previa.TextoNaoIdentificados
                         </p>
@@ -29,24 +30,24 @@
                         @if (Previa.TotalDivergente && Previa.TotalCupom is decimal cupom)
                         {
                             <div class="of-previa-totais">
-                                <span>Total do cupom @cupom.ToString("C")</span>
-                                <span>Soma das linhas @Previa.SomaLinhas.ToString("C")</span>
+                                <span>@T["Cesta.TotalDoCupom", cupom.ToString("C")]</span>
+                                <span>@T["Cesta.SomaDasLinhas", Previa.SomaLinhas.ToString("C")]</span>
                             </div>
                         }
-                        <p class="of-previa-apoio">Pagamento, benefício e cartão ficam na compra.</p>
+                        <p class="of-previa-apoio">@T["Cesta.PagamentoNaCompra"]</p>
                     </FormSection>
                 </div>
 
                 <div class="of-previa-bloco">
-                    <FormSection Titulo="Itens">
+                    <FormSection Titulo="@T["Cesta.Itens"]">
                         <button type="button" class="of-previa-marcar" @onclick="MarcarTodos"
-                                aria-label="Marcar todos os itens não pendentes">Marcar todos</button>
+                                aria-label="@T["Cesta.MarcarTodosNaoPendentes"]">@T["Cesta.MarcarTodos"]</button>
                         <ItemList TItem="LinhaPreviaComprovante" Itens="@Previa.Linhas" Contagem="@Contagem"
                                   SomaFormatada="@Previa.SomaLinhas.ToString("C")"
                                   Titulo="Titulo" Subtitulo="Subtitulo" Valor="Valor" Icone="Icone"
                                   ChaveItem="Chave" EmErro="EmErro" MostrarAdicionar="@Previa.PodeCadastrarTudo"
-                                  TextoAdicionar="Cadastrar tudo" OnAdicionar="CadastrarTudoAsync"
-                                  TextoVazio="Nenhum item na leitura."
+                                  TextoAdicionar="@T["Cesta.CadastrarTudo"]" OnAdicionar="CadastrarTudoAsync"
+                                  TextoVazio="@T["Cesta.NenhumItemNaLeitura"]"
                                   ExigeMarcacao="ExigeMarcacao" Marcado="EstaMarcado" OnAlternarMarcacao="AlternarMarcacao"
                                   AriaMarcacao="AriaMarcacao" Marcador="Marcador" Destacado="Destacado"
                                   ConfirmadoVisual="ConfirmadoVisual" ComplementoAriaMenu="ComplementoAria"
@@ -63,7 +64,7 @@
         </div>
     </DialogContent>
     <DialogActions>
-        <StickyActionBar Contido="true" TextoCancelar="Cancelar" TextoPrimario="Confirmar"
+        <StickyActionBar Contido="true" TextoCancelar="@T["Comum.Cancelar"]" TextoPrimario="@T["Cesta.Confirmar"]"
                          OnCancelar="Cancelar" OnPrimario="Confirmar" TipoPrimario="ButtonType.Button"
                          PrimarioDesabilitado="@(!Previa.PodeConfirmar)"
                          AriaDescribedBy="@(Previa.MensagemBloqueio is null ? null : "previa-motivo-bloqueio")" />
@@ -71,21 +72,21 @@
 </MudDialog>
 
 <ItemSheet TItem="LinhaPreviaComprovante" @bind-Aberto="_sheetAberto" Item="_editando" AcimaDeDialogo="true"
-           Titulo="@(_editando?.Titulo ?? "Item")" RotuloValor="Preço"
+           Titulo="@(_editando?.Titulo ?? T["Cesta.Item"].Value)" RotuloValor="@T["Cesta.Preco"]"
            Valor="_preco" ValorChanged="AlterarPreco" Erro="@_erroItem"
-           MostrarOutro="false" MostrarCancelar="true" TextoConfirmar="Salvar" TextoCancelar="Cancelar"
+           MostrarOutro="false" MostrarCancelar="true" TextoConfirmar="@T["Comum.Salvar"]" TextoCancelar="@T["Comum.Cancelar"]"
            OnConfirmar="ConfirmarSheet">
     @if (_editando?.PodeCadastrar == true)
     {
-        <MudButton Class="of-cadastrar" Variant="Variant.Outlined" Color="Color.Default" OnClick="CadastrarAsync">Cadastrar</MudButton>
+        <MudButton Class="of-cadastrar" Variant="Variant.Outlined" Color="Color.Default" OnClick="CadastrarAsync">@T["Cesta.Cadastrar"]</MudButton>
     }
     @if (_editando?.PodeDesfazerNovo == true)
     {
-        <MudButton Class="of-cadastrar" Variant="Variant.Outlined" Color="Color.Default" OnClick="DesfazerNovo">Desfazer</MudButton>
+        <MudButton Class="of-cadastrar" Variant="Variant.Outlined" Color="Color.Default" OnClick="DesfazerNovo">@T["Cesta.Desfazer"]</MudButton>
     }
     @if (!Opcoes().Any())
     {
-        <p class="of-previa-apoio">Nenhum produto cadastrado.</p>
+        <p class="of-previa-apoio">@T["Cesta.NenhumProdutoCadastradoFrase"]</p>
     }
     else
     {
@@ -144,7 +145,7 @@
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
             return;
         }
 
@@ -199,7 +200,7 @@
 
         if (_preco <= 0)
         {
-            _erroItem = "Informe o preço do item.";
+            _erroItem = T["Cesta.InformePrecoItem"].Value;
             return;
         }
 
@@ -212,14 +213,14 @@
 
         if (_produtoId <= 0)
         {
-            _erroItem = "Selecione o produto.";
+            _erroItem = T["Cesta.SelecioneOProduto"].Value;
             return;
         }
 
         var produto = _catalogo.FirstOrDefault(p => p.Id == _produtoId);
         if (produto is null)
         {
-            _erroItem = "Selecione o produto.";
+            _erroItem = T["Cesta.SelecioneOProduto"].Value;
             return;
         }
 
@@ -242,7 +243,7 @@
             var linha = _editando;
             if (Categorias.Count == 0)
             {
-                Snackbar.Add("Cadastre uma categoria de despesa antes do produto.", Severity.Info);
+                Snackbar.Add(T["Cesta.CadastreCategoriaAntesProduto"].Value, Severity.Info);
                 return;
             }
 
@@ -259,7 +260,7 @@
                 { x => x.Modelo, modelo },
                 { x => x.Categorias, Categorias }
             };
-            var dialog = await DialogService.ShowAsync<ProdutoCestaDialog>("Novo produto", parametros, OpcoesProduto());
+            var dialog = await DialogService.ShowAsync<ProdutoCestaDialog>(T["Cesta.NovoProduto"].Value, parametros, OpcoesProduto());
             var resultado = await dialog.Result;
             if (resultado is not { Canceled: false, Data: ProdutoCestaFormModel salvo })
             {
@@ -278,7 +279,7 @@
             {
                 Previa.CancelarCadastro();
                 Snackbar.Add(
-                    string.IsNullOrWhiteSpace(ex.Message) ? ConfirmacaoCadastroProduto.MensagemFalha : ex.Message,
+                    string.IsNullOrWhiteSpace(ex.Message) ? ConfirmacaoCadastroProduto.MensagemFalha : Textos.TraduzirExcecao(ex.Message),
                     Severity.Warning);
                 _editando = linha;
                 _sheetAberto = true;
@@ -304,7 +305,7 @@
         {
             if (Categorias.Count == 0)
             {
-                Snackbar.Add("Cadastre uma categoria de despesa antes do produto.", Severity.Info);
+                Snackbar.Add(T["Cesta.CadastreCategoriaAntesProduto"].Value, Severity.Info);
                 return;
             }
 
@@ -317,7 +318,7 @@
                     { x => x.Categorias, Categorias },
                     { x => x.SomenteCategoria, true }
                 };
-                var dialog = await DialogService.ShowAsync<ProdutoCestaDialog>("Categoria dos novos", parametros, OpcoesProduto());
+                var dialog = await DialogService.ShowAsync<ProdutoCestaDialog>(T["Cesta.CategoriaDosNovos"].Value, parametros, OpcoesProduto());
                 var resultado = await dialog.Result;
                 if (resultado is not { Canceled: false, Data: ProdutoCestaFormModel salvo })
                     return;
@@ -377,10 +378,12 @@
         Previa.AlternarMarcacao(linha);
     }
 
-    private static string AriaMarcacao(LinhaPreviaComprovante linha)
+    private string AriaMarcacao(LinhaPreviaComprovante linha)
     {
-        var acao = linha.Marcado ? "Desmarcar" : "Marcar";
-        return linha.Pendente ? $"{acao} {linha.Nome}, pendente" : $"{acao} {linha.Nome}";
+        if (linha.Pendente)
+            return (linha.Marcado ? T["Cesta.AriaDesmarcarPendente", linha.Nome] : T["Cesta.AriaMarcarPendente", linha.Nome]).Value;
+
+        return (linha.Marcado ? T["Cesta.AriaDesmarcar", linha.Nome] : T["Cesta.AriaMarcar", linha.Nome]).Value;
     }
 
     private static string? Marcador(LinhaPreviaComprovante linha) => linha.MarcadorCasamento;
@@ -391,15 +394,15 @@
     private static bool ConfirmadoVisual(LinhaPreviaComprovante linha) =>
         linha.ProdutoCestaId is > 0 && (linha.Marcado || linha.CasamentoConfirmado);
 
-    private static string? ComplementoAria(LinhaPreviaComprovante linha)
+    private string? ComplementoAria(LinhaPreviaComprovante linha)
     {
         if (linha.ProdutoCestaId is not > 0)
             return null;
 
         if (linha.Marcado || linha.CasamentoConfirmado)
-            return linha.Pendente ? "pendente, confirmado" : "confirmado";
+            return linha.Pendente ? T["Cesta.ComplementoPendenteConfirmado"].Value : T["Cesta.ComplementoConfirmado"].Value;
 
-        return linha.Pendente ? "pendente, não confirmado" : "não confirmado";
+        return linha.Pendente ? T["Cesta.ComplementoPendenteNaoConfirmado"].Value : T["Cesta.ComplementoNaoConfirmado"].Value;
     }
 
     private static string Subtitulo(LinhaPreviaComprovante linha) => linha.Subtitulo;

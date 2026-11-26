@@ -1,9 +1,10 @@
 @using OrcaFacil.Core.Llm
+@inject IStringLocalizer<Textos> T
 
 @if (Previa.Linhas.Any(ConfirmacaoParProduto.PodeAjustar))
 {
     <div class="of-par-bloco">
-        <p class="of-par-secao">Trocar ou desfazer o produto.</p>
+        <p class="of-par-secao">@T["Cesta.TrocarOuDesfazer"]</p>
         @foreach (var linha in Previa.Linhas)
         {
             if (!ConfirmacaoParProduto.PodeAjustar(linha))

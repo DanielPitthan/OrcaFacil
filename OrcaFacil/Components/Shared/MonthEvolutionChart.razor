@@ -1,12 +1,13 @@
 @using System.Globalization
 @using MudBlazor.Charts
 @inject IConfiguracaoService Configuracao
+@inject IStringLocalizer<Textos> T
 
 <section class="of-evolucao @(Dados.ExibirMarcadorHoje ? "of-evolucao-hoje" : null)"
          style="@EstiloHoje">
     <button type="button" class="of-evolucao-topo" aria-expanded="@_expandido" aria-controls="evolucao-mes"
             @onclick="Alternar">
-        <span>Evolução do mês</span>
+        <span>@T["Comp.EvolucaoDoMes"]</span>
         <MudIcon Icon="@(_expandido ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)"
                  aria-hidden="true" />
     </button>
@@ -21,29 +22,29 @@
                 </div>
                 @if (Dados.ExibirMarcadorHoje)
                 {
-                    <div class="of-hoje" aria-hidden="true"><span>Hoje</span></div>
+                    <div class="of-hoje" aria-hidden="true"><span>@T["Comp.Hoje"]</span></div>
                 }
             </div>
 
-            <div class="of-legenda" role="group" aria-label="Séries do gráfico">
+            <div class="of-legenda" role="group" aria-label="@T["Comp.SeriesDoGrafico"]">
                 <button type="button" class="of-legenda-chip @(_receitas ? "of-legenda-ativa" : null)"
                         aria-pressed="@_receitas" @onclick="@(() => AlternarSerie(SerieGrafico.Receitas))">
-                    <span class="of-legenda-ponto of-ponto-receita" aria-hidden="true"></span>Receitas
+                    <span class="of-legenda-ponto of-ponto-receita" aria-hidden="true"></span>@T["Comp.Receitas"]
                 </button>
                 <button type="button" class="of-legenda-chip @(_despesas ? "of-legenda-ativa" : null)"
                         aria-pressed="@_despesas" @onclick="@(() => AlternarSerie(SerieGrafico.Despesas))">
-                    <span class="of-legenda-ponto of-ponto-despesa" aria-hidden="true"></span>Despesas
+                    <span class="of-legenda-ponto of-ponto-despesa" aria-hidden="true"></span>@T["Comp.Despesas"]
                 </button>
                 <button type="button" class="of-legenda-chip @(_saldo ? "of-legenda-ativa" : null)"
                         aria-pressed="@_saldo" @onclick="@(() => AlternarSerie(SerieGrafico.Saldo))">
-                    <span class="of-legenda-ponto of-ponto-saldo" aria-hidden="true"></span>Saldo
+                    <span class="of-legenda-ponto of-ponto-saldo" aria-hidden="true"></span>@T["Comp.Saldo"]
                 </button>
             </div>
 
             <p class="of-evolucao-totais">@Dados.TextoTotaisFinais</p>
             @if (Dados.ExibirPrevisto)
             {
-                <p class="of-evolucao-nota">Tracejado = lançamentos previstos após hoje</p>
+                <p class="of-evolucao-nota">@T["Comp.TracejadoPrevistos"]</p>
             }
         </div>
     }
@@ -57,6 +58,7 @@
     private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
 
     [Parameter, EditorRequired] public PainelLancamentosMes Dados { get; set; } = null!;
+    [Parameter] public bool OcultarValores { get; set; }
 
     private bool _expandido = true;
     private bool _receitas = true;
@@ -101,12 +103,12 @@
         _rotulos = Dados.RotulosEixoX.ToArray();
         _series =
         [
-            Serie("Receitas realizadas", Dados.ReceitasRealizadas, _receitas),
-            Serie("Receitas previstas", Dados.ReceitasPrevistas, _receitas && Dados.ExibirPrevisto),
-            Serie("Despesas realizadas", Dados.DespesasRealizadas, _despesas),
-            Serie("Despesas previstas", Dados.DespesasPrevistas, _despesas && Dados.ExibirPrevisto),
-            Serie("Saldo realizado", Dados.SaldosRealizados, _saldo),
-            Serie("Saldo previsto", Dados.SaldosPrevistos, _saldo && Dados.ExibirPrevisto)
+            Serie(T["Grafico.ReceitasRealizadas"].Value, Dados.ReceitasRealizadas, _receitas),
+            Serie(T["Grafico.ReceitasPrevistas"].Value, Dados.ReceitasPrevistas, _receitas && Dados.ExibirPrevisto),
+            Serie(T["Grafico.DespesasRealizadas"].Value, Dados.DespesasRealizadas, _despesas),
+            Serie(T["Grafico.DespesasPrevistas"].Value, Dados.DespesasPrevistas, _despesas && Dados.ExibirPrevisto),
+            Serie(T["Grafico.SaldoRealizado"].Value, Dados.SaldosRealizados, _saldo),
+            Serie(T["Grafico.SaldoPrevisto"].Value, Dados.SaldosPrevistos, _saldo && Dados.ExibirPrevisto)
         ];
 
         _opcoes = new LineChartOptions
@@ -161,8 +163,11 @@
             Data = valores.Select(valor => (double)valor).ToArray()
         };
 
-    private static string FormatarEixo(double valor)
+    private string FormatarEixo(double valor)
     {
+        if (OcultarValores)
+            return "••";
+
         if (Math.Abs(valor) >= 1000)
             return (valor / 1000d).ToString("0.#", PtBr) + "k";
 

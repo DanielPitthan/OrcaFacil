@@ -1,17 +1,19 @@
+@inject IStringLocalizer<Textos> T
+
+<div data-tour="nav">
 <MudNavMenu>
-    <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Newspaper">Início</MudNavLink>
-    <MudNavLink Href="/dashboard" Icon="@Icons.Material.Filled.Dashboard">Dashboard</MudNavLink>
-    <MudNavLink Href="/lancamentos" Icon="@Icons.Material.Filled.List">Lançamentos</MudNavLink>
-    <MudNavLink Href="/cesta" Icon="@Icons.Material.Filled.ShoppingCart">Cesta Básica</MudNavLink>
-    <MudNavLink Href="/cartoes" Icon="@Icons.Material.Filled.CreditCard">Cartões</MudNavLink>
-    <MudNavLink Href="/categorias" Icon="@Icons.Material.Filled.Category">Categorias</MudNavLink>
-    <MudNavLink Href="/orcamento" Icon="@Icons.Material.Filled.PieChart">Orçamento Mensal</MudNavLink>
-    <MudNavLink Href="/metas" Icon="@Icons.Material.Filled.Flag">Metas de Economia</MudNavLink>
-    <MudNavLink Href="/ativos" Icon="@Icons.Material.Filled.ShowChart">Ativos</MudNavLink>
-    <MudNavLink Href="/relatorios" Icon="@Icons.Material.Filled.Assessment">Relatórios</MudNavLink>
+    <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">@T["Menu.Inicio"]</MudNavLink>
+    <MudNavLink Href="/lancamentos" Icon="@Icons.Material.Filled.List">@T["Menu.Lancamentos"]</MudNavLink>
+    <MudNavLink Href="/cesta" Icon="@Icons.Material.Filled.ShoppingCart">@T["Menu.Cesta"]</MudNavLink>
+    <MudNavLink Href="/cartoes" Icon="@Icons.Material.Filled.CreditCard">@T["Menu.Cartoes"]</MudNavLink>
+    <MudNavLink Href="/categorias" Icon="@Icons.Material.Filled.Category">@T["Menu.Categorias"]</MudNavLink>
+    <MudNavLink Href="/orcamento" Icon="@Icons.Material.Filled.PieChart">@T["Menu.Orcamento"]</MudNavLink>
+    <MudNavLink Href="/metas" Icon="@Icons.Material.Filled.Flag">@T["Menu.Metas"]</MudNavLink>
+    <MudNavLink Href="/relatorios" Icon="@Icons.Material.Filled.Assessment">@T["Menu.Relatorios"]</MudNavLink>
     <MudDivider Style="flex:none" Class="my-2" />
-    <MudNavLink Href="/perfil" Icon="@Icons.Material.Filled.AccountCircle">Meu Perfil</MudNavLink>
-    <MudNavLink Href="/configuracoes" Icon="@Icons.Material.Filled.Settings">Configurações</MudNavLink>
-    <MudNavLink Href="/logs" Icon="@Icons.Material.Filled.History">Logs</MudNavLink>
-    <MudNavLink Href="/sobre" Icon="@Icons.Material.Filled.Info">Sobre</MudNavLink>
+    <MudNavLink Href="/perfil" Icon="@Icons.Material.Filled.AccountCircle">@T["Menu.Perfil"]</MudNavLink>
+    <MudNavLink Href="/configuracoes" Icon="@Icons.Material.Filled.Settings">@T["Menu.Configuracoes"]</MudNavLink>
+    <MudNavLink Href="/logs" Icon="@Icons.Material.Filled.History">@T["Menu.Logs"]</MudNavLink>
+    <MudNavLink Href="/sobre" Icon="@Icons.Material.Filled.Info">@T["Menu.Sobre"]</MudNavLink>
 </MudNavMenu>
+</div>

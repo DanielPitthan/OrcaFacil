@@ -1,0 +1,58 @@
+.of-tutorial {
+    position: fixed;
+    inset: 0;
+    z-index: 1450;
+}
+
+.of-tutorial-velo {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 32, 0.62);
+}
+
+.of-tutorial-foco {
+    position: fixed;
+    border-radius: 12px;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 32, 0.62);
+    outline: 2px solid var(--mud-palette-primary);
+    pointer-events: none;
+}
+
+.of-tutorial-card {
+    position: fixed;
+    z-index: 1;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+.of-tutorial-progresso {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--mud-palette-text-secondary);
+}
+
+.of-tutorial-titulo {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.of-tutorial-texto {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.of-tutorial-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}

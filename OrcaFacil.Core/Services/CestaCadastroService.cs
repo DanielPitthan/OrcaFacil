@@ -3,6 +3,7 @@ using OrcaFacil.Core.Cesta;
 using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Lancamentos;
 using OrcaFacil.Core.Llm;
 using OrcaFacil.Core.Repositories;
@@ -11,9 +12,9 @@ namespace OrcaFacil.Core.Services;
 
 public class CestaCadastroService
 {
-    public const string MensagemNomeProdutoRepetido = "Já existe um produto com esse nome.";
+    public static string MensagemNomeProdutoRepetido => Textos.Obter("Erro.ProdutoNomeDuplicado");
 
-    public const string MensagemFalhaAoGravar = "Não foi possível gravar a compra.";
+    public static string MensagemFalhaAoGravar => Textos.Obter("Erro.CompraFalhaAoGravar");
 
     private readonly ICestaRepository _cestas;
     private readonly ICartaoRepository? _cartoes;
@@ -219,10 +220,10 @@ public class CestaCadastroService
                 if (porChave.TryGetValue(chave, out var existente) && existente.Id > 0)
                 {
                     if (!existente.Ativo && modelo.Id is null)
-                        throw new InvalidOperationException($"O produto {existente.Nome} está inativo.");
+                        throw new InvalidOperationException(Idioma.Textos.Obter("Erro.ProdutoInativo", existente.Nome));
 
                     if (preco <= 0)
-                        throw new InvalidOperationException($"Informe o preço de {existente.Nome}.");
+                        throw new InvalidOperationException(Idioma.Textos.Obter("Erro.InformePrecoDe", existente.Nome));
 
                     resolvidos.Add(new ItemResolvido
                     {
@@ -236,7 +237,7 @@ public class CestaCadastroService
                 }
 
                 if (preco <= 0)
-                    throw new InvalidOperationException($"Informe o preço de {nome}.");
+                    throw new InvalidOperationException(Idioma.Textos.Obter("Erro.InformePrecoDe", nome));
 
                 porChave[chave] = new ProdutoCesta { Nome = nome, CategoriaId = definicao.CategoriaId };
                 resolvidos.Add(new ItemResolvido
@@ -259,10 +260,10 @@ public class CestaCadastroService
                 throw new InvalidOperationException("Um dos produtos da compra não existe mais.");
 
             if (!produto.Ativo && modelo.Id is null)
-                throw new InvalidOperationException($"O produto {produto.Nome} está inativo.");
+                throw new InvalidOperationException(Idioma.Textos.Obter("Erro.ProdutoInativo", produto.Nome));
 
             if (preco <= 0)
-                throw new InvalidOperationException($"Informe o preço de {produto.Nome}.");
+                throw new InvalidOperationException(Idioma.Textos.Obter("Erro.InformePrecoDe", produto.Nome));
 
             resolvidos.Add(new ItemResolvido
             {
@@ -322,7 +323,10 @@ public class CestaCadastroService
                 var saldoDisponivel = CestaDespesaRegras.Dinheiro(totalRecargas - totalUsado);
 
                 if (beneficio > saldoDisponivel)
-                    throw new InvalidOperationException($"Saldo insuficiente no cartão {cartaoBeneficio.Nome} (disponível: {saldoDisponivel:C}). Recarregue o cartão antes de usar esse valor.");
+                    throw new InvalidOperationException(Idioma.Textos.Obter(
+                        "Erro.SaldoInsuficiente",
+                        cartaoBeneficio.Nome,
+                        saldoDisponivel.ToString("C", Idioma.CulturaMoeda.Atual)));
 
                 cartaoBeneficioId = cbId;
                 tipo = cartaoBeneficio.TipoBeneficio ?? tipo ?? TipoCartaoBeneficio.ValeAlimentacao;

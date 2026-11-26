@@ -1,3 +1,5 @@
+using OrcaFacil.Core.Idioma;
+
 namespace OrcaFacil.Tests.Llm;
 
 public class RedutorFotoFonteTests
@@ -88,8 +90,11 @@ public class RedutorFotoFonteTests
         Assert.DoesNotContain("EscolherMediaType(", copiar, StringComparison.Ordinal);
         Assert.Contains("var buffer", copiar, StringComparison.Ordinal);
         Assert.Contains("TetoBytesAntesDoDecode", copiar, StringComparison.Ordinal);
-        Assert.Contains("Escolha outra.", fonte, StringComparison.Ordinal);
+        // A mensagem do teto do perfil vem do catálogo e é distinta da do fluxo de leitura.
+        Assert.Contains("Foto.AcimaDoTeto", fonte, StringComparison.Ordinal);
+        Assert.Contains("Escolha outra.", Textos.Obter("Foto.AcimaDoTeto", 20), StringComparison.Ordinal);
         Assert.DoesNotContain("TextoFotoAcimaDoTeto", fonte, StringComparison.Ordinal);
+        Assert.DoesNotContain("Leitura.FotoAcimaDoTeto", fonte, StringComparison.Ordinal);
         Assert.DoesNotContain("A leitura não foi enviada.", fonte, StringComparison.Ordinal);
         Assert.Contains("FotoComprovantePronta.FormatoNaoConvertido()", fonte, StringComparison.Ordinal);
         Assert.Contains("EscolherMediaType(jpeg) is null", fonte, StringComparison.Ordinal);

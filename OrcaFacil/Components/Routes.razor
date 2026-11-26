@@ -1,15 +1,23 @@
-﻿@using OrcaFacil.Components.Pages
+@using OrcaFacil.Components.Pages
 @implements IDisposable
 @inject InicializacaoApp Inicializacao
+@inject IPreferenciasSimples Preferencias
 
 @if (DecisaoAbertura.MostrarAplicativo(Inicializacao.LerEstado().Fase))
 {
-    <Router AppAssembly="typeof(MauiProgram).Assembly" NotFoundPage="typeof(Pages.NotFound)">
-        <Found Context="routeData">
-            <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
-            <FocusOnNavigate RouteData="routeData" Selector="h1" />
-        </Found>
-    </Router>
+    if (AberturaInicial.DeveMostrarAssistente(Inicializacao.LerEstado().Fase, Preferencias))
+    {
+        <BoasVindas Concluido="OnAssistenteConcluido" />
+    }
+    else
+    {
+        <Router AppAssembly="typeof(MauiProgram).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+            <Found Context="routeData">
+                <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+                <FocusOnNavigate RouteData="routeData" Selector="h1" />
+            </Found>
+        </Router>
+    }
 }
 else
 {
@@ -34,6 +42,9 @@ else
         {
         }
     }
+
+    // A marca já foi gravada pelo assistente: o próximo render cai no Router.
+    private void OnAssistenteConcluido() => _ = InvokeAsync(StateHasChanged);
 
     public void Dispose() => Inicializacao.AoMudar -= OnMudou;
 }

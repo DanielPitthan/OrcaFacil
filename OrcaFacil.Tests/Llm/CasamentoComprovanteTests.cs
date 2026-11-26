@@ -725,9 +725,9 @@ public class CasamentoComprovanteTests
         var dialog = File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Pages", "Cesta", "PreviaComprovanteDialog.razor"));
         var subtitulo = ExtrairBloco(dialog, "string Subtitulo(LinhaPreviaComprovante linha)");
         Assert.DoesNotContain("MarcadorCasamento", subtitulo, StringComparison.Ordinal);
-        Assert.Contains("aria-label=\"Marcar todos os itens não pendentes\"", dialog, StringComparison.Ordinal);
-        Assert.Contains(">Marcar todos<", dialog, StringComparison.Ordinal);
-        Assert.Contains("pendente, não confirmado", dialog, StringComparison.Ordinal);
+        Assert.Contains("aria-label=\"@T[\"Cesta.MarcarTodosNaoPendentes\"]\"", dialog, StringComparison.Ordinal);
+        Assert.Contains(">@T[\"Cesta.MarcarTodos\"]<", dialog, StringComparison.Ordinal);
+        Assert.Contains("T[\"Cesta.ComplementoPendenteNaoConfirmado\"]", dialog, StringComparison.Ordinal);
         Assert.Contains("AriaMarcacao", dialog, StringComparison.Ordinal);
         var ficha = ExtrairBloco(dialog, "void ConfirmarSheet(");
         var classificar = ficha.IndexOf("Previa.Classificar(", StringComparison.Ordinal);
@@ -781,7 +781,7 @@ public class CasamentoComprovanteTests
         var abrir = ExtrairBloco(
             File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Pages", "Cesta", "CestaPage.razor")),
             "Task AbrirPreviaAsync()");
-        var salvarPagina = abrir.IndexOf("SalvarCompraAsync(\"Nova compra\"", StringComparison.Ordinal);
+        var salvarPagina = abrir.IndexOf("SalvarCompraAsync(T[\"Cesta.NovaCompra\"].Value", StringComparison.Ordinal);
         var barreiraPagina = abrir.IndexOf("CasamentoComprovante.GarantirConfirmacao", StringComparison.Ordinal);
         Assert.True(barreiraPagina >= 0 && barreiraPagina < salvarPagina);
 

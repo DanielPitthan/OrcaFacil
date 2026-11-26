@@ -1,0 +1,249 @@
+@implements IDisposable
+@inject IJSRuntime Js
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Textos> T
+@inject IPreferenciasSimples Preferencias
+@inject TutorialSessao Sessao
+
+@if (_ativo)
+{
+    <div class="of-tutorial" role="dialog" aria-modal="true" aria-labelledby="of-tutorial-titulo">
+        @if (_estiloFoco is null)
+        {
+            <div class="of-tutorial-velo"></div>
+        }
+        else
+        {
+            <div class="of-tutorial-foco" style="@_estiloFoco"></div>
+        }
+        @if (!_aguardando && _passos.Count > 0)
+        {
+            <div class="of-tutorial-card" style="@_estiloCartao">
+                <span class="of-tutorial-progresso">@T["Tutorial.Progresso", _indice + 1, _passos.Count]</span>
+                <h2 id="of-tutorial-titulo" class="of-tutorial-titulo">@T[_passos[_indice].ChaveTitulo]</h2>
+                <p class="of-tutorial-texto">@T[_passos[_indice].ChaveTexto]</p>
+                <div class="of-tutorial-acoes">
+                    @if (_indice > 0)
+                    {
+                        <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="VoltarAsync">@T["Tutorial.Voltar"]</MudButton>
+                    }
+                    @if (_indice < _passos.Count - 1)
+                    {
+                        <MudButton Variant="Variant.Text" OnClick="PularAsync">@T["Tutorial.Pular"]</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="AvancarAsync">@T["Tutorial.Proximo"]</MudButton>
+                    }
+                    else
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ConcluirAsync">@T["Tutorial.Concluir"]</MudButton>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private readonly int _esperaMenuMs = 450;
+    private readonly SemaphoreSlim _porta = new(1, 1);
+    private DotNetObjectReference<TutorialOverlay>? _dotNet;
+    private IReadOnlyList<TutorialPasso> _passos = [];
+    private string? _tela;
+    private int _indice;
+    private int _geracao;
+    private bool _ativo;
+    private bool _aguardando;
+    private string? _estiloFoco;
+    private string _estiloCartao = "";
+
+    /// <summary>Abre o tour da rota atual quando essa tela ainda não foi vista.</summary>
+    public async Task ConsiderarAsync()
+    {
+        await _porta.WaitAsync();
+        try
+        {
+            await ConsiderarDentroAsync();
+        }
+        finally
+        {
+            _porta.Release();
+        }
+    }
+
+    private async Task ConsiderarDentroAsync()
+    {
+        var tela = TutorialCatalogo.TelaDaRota(Navigation.ToBaseRelativePath(Navigation.Uri));
+        if (_ativo && _tela == tela)
+            return;
+
+        if (_ativo)
+            await PararAsync(marcar: false);
+
+        if (tela is null || TutorialProgresso.JaVisto(Preferencias, tela))
+            return;
+
+        var passos = TutorialCatalogo.Passos(tela);
+        if (passos.Count == 0)
+            return;
+
+        _dotNet ??= DotNetObjectReference.Create(this);
+        try
+        {
+            await Js.InvokeVoidAsync("OrcaFacilTutorial.observar", _dotNet);
+        }
+        catch (Exception ex) when (ex is JSDisconnectedException or JSException)
+        {
+            return;
+        }
+
+        _tela = tela;
+        _passos = passos;
+        _indice = 0;
+        _ativo = true;
+        await MostrarPassoAsync(pularAusente: true);
+    }
+
+    [JSInvokable]
+    public async Task Reposicionar()
+    {
+        if (!_ativo || _aguardando || _passos.Count == 0)
+            return;
+
+        var alvo = _passos[_indice].Alvo;
+        if (string.IsNullOrEmpty(alvo))
+            return;
+
+        try
+        {
+            var ret = await Js.InvokeAsync<RetanguloTutorial?>("OrcaFacilTutorial.medir", alvo);
+            if (!_ativo || _aguardando || ret is null)
+                return;
+
+            AplicarRetangulo(ret);
+            StateHasChanged();
+        }
+        catch (Exception ex) when (ex is JSDisconnectedException or JSException)
+        {
+        }
+    }
+
+    private async Task AvancarAsync()
+    {
+        if (_indice >= _passos.Count - 1)
+        {
+            await ConcluirAsync();
+            return;
+        }
+
+        _indice++;
+        await MostrarPassoAsync(pularAusente: true);
+    }
+
+    private async Task VoltarAsync()
+    {
+        if (_indice == 0)
+            return;
+
+        _indice--;
+        await MostrarPassoAsync(pularAusente: false);
+    }
+
+    private Task PularAsync() => PararAsync(marcar: true);
+
+    private Task ConcluirAsync() => PararAsync(marcar: true);
+
+    private async Task MostrarPassoAsync(bool pularAusente)
+    {
+        if (!_ativo || _passos.Count == 0)
+            return;
+
+        var geracao = ++_geracao;
+        var passo = _passos[_indice];
+        _aguardando = true;
+        _estiloFoco = null;
+        await InvokeAsync(StateHasChanged);
+
+        var mudouMenu = await Sessao.DefinirMenuAsync(passo.AbreMenu);
+        if (geracao != _geracao || !_ativo)
+            return;
+
+        if (mudouMenu)
+            await Task.Delay(_esperaMenuMs);
+
+        if (geracao != _geracao || !_ativo)
+            return;
+
+        RetanguloTutorial? ret = null;
+        if (!string.IsNullOrEmpty(passo.Alvo))
+        {
+            try
+            {
+                ret = await Js.InvokeAsync<RetanguloTutorial?>("OrcaFacilTutorial.localizar", passo.Alvo);
+            }
+            catch (Exception ex) when (ex is JSDisconnectedException or JSException)
+            {
+                if (geracao == _geracao)
+                    await PararAsync(marcar: false);
+                return;
+            }
+        }
+
+        if (geracao != _geracao || !_ativo)
+            return;
+
+        if (ret is null && !string.IsNullOrEmpty(passo.Alvo))
+        {
+            if (pularAusente && _indice < _passos.Count - 1)
+            {
+                _indice++;
+                await MostrarPassoAsync(pularAusente: true);
+                return;
+            }
+
+            if (pularAusente)
+            {
+                await PararAsync(marcar: true);
+                return;
+            }
+        }
+
+        _aguardando = false;
+        AplicarRetangulo(ret);
+        StateHasChanged();
+    }
+
+    private void AplicarRetangulo(RetanguloTutorial? ret)
+    {
+        _estiloFoco = TutorialCartao.Foco(ret);
+        _estiloCartao = TutorialCartao.Cartao(ret);
+    }
+
+    private async Task PararAsync(bool marcar)
+    {
+        if (!_ativo)
+            return;
+
+        _geracao++;
+        if (marcar && _tela is not null)
+            TutorialProgresso.MarcarVisto(Preferencias, _tela);
+
+        _ativo = false;
+        _aguardando = false;
+        _estiloFoco = null;
+        try
+        {
+            await Js.InvokeVoidAsync("OrcaFacilTutorial.parar");
+        }
+        catch (Exception ex) when (ex is JSDisconnectedException or JSException)
+        {
+        }
+
+        Sessao.NotificarEncerrado();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        _dotNet?.Dispose();
+        _porta.Dispose();
+    }
+}

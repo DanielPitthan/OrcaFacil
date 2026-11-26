@@ -1,4 +1,5 @@
 using System.Globalization;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Llm;
 
@@ -44,46 +45,45 @@ public readonly record struct AbaConfiguracao(string Consulta, string Titulo);
 /// </summary>
 public static class MensagensLeituraComprovante
 {
-    public const string TextoCarregando = "Lendo o comprovante…";
+    public static string TextoCarregando => Textos.Obter("Leitura.Carregando");
 
     public static string TextoCarregandoFoto(int atual, int total) =>
         total <= 1
             ? TextoCarregando
-            : $"Lendo a foto {atual} de {total}…";
+            : Textos.Obter("Leitura.CarregandoFoto", atual, total);
 
-    public const string TextoSemUrlModeloOuChave =
-        "Falta a URL, o modelo ou a chave. Abra a aba Inteligência artificial.";
+    /// <summary>Frase no idioma da interface; a aba se chama IA (pt) / AI (en, es).</summary>
+    public static string TextoSemUrlModeloOuChave => Textos.Obter("Leitura.SemUrlModeloOuChave");
 
-    public const string TextoIlegivelOuSemItens =
-        "O comprovante está ilegível ou não tem itens.";
+    public static string TextoIlegivelOuSemItens => Textos.Obter("Leitura.IlegivelOuSemItens");
 
-    public const string TextoPreviaASeguir = "A prévia editável vem a seguir.";
+    public static string TextoPreviaASeguir => Textos.Obter("Leitura.PreviaASeguir");
 
-    public const string TextoAvisoPrivacidade =
-        "Aviso, seus dados serão enviados para um provedor externo.";
+    public static string TextoAvisoPrivacidade => Textos.Obter("Leitura.AvisoPrivacidade");
 
-    public const string TextoFotoInvalida = "Não foi possível ler essa foto.";
+    public static string TextoFotoInvalida => Textos.Obter("Leitura.FotoInvalida");
 
-    public const string TextoFotoGrandeDemais = "A foto ficou grande demais. Escolha outra.";
+    public static string TextoFotoGrandeDemais => Textos.Obter("Leitura.FotoGrandeDemais");
 
-    public const string TextoFormatoNaoConvertido =
-        "Não foi possível converter essa foto para JPEG. A leitura não foi enviada.";
+    public static string TextoFormatoNaoConvertido => Textos.Obter("Leitura.FormatoNaoConvertido");
 
     public static string TextoFotoAcimaDoTeto =>
-        $"A foto passa de {PreparoFotoComprovante.TetoBytesAntesDoDecode / (1024 * 1024)} MB. A leitura não foi enviada.";
+        Textos.Obter("Leitura.FotoAcimaDoTeto", PreparoFotoComprovante.TetoBytesAntesDoDecode / (1024 * 1024));
 
     public const string ConsultaAba = "ia";
 
     public const string RotaInteligencia = "/configuracoes?aba=ia";
 
-    private static readonly AbaConfiguracao[] LinhasAbas =
-    [
-        new("notificacoes", "Notificações"),
-        new("armazenamento", "Armazenamento"),
-        new(ConsultaAba, "Inteligência artificial")
-    ];
+    /// <summary>Ordem e consultas fixas; o atalho só olha a consulta, nunca o título.</summary>
+    private static readonly string[] ConsultasAbas = ["notificacoes", "armazenamento", ConsultaAba];
 
-    public static IReadOnlyList<AbaConfiguracao> Abas => LinhasAbas;
+    /// <summary>Títulos no idioma da interface: IA em português, AI em inglês e espanhol.</summary>
+    public static IReadOnlyList<AbaConfiguracao> Abas =>
+    [
+        new(ConsultasAbas[0], Textos.Obter("Config.AbaNotificacoes")),
+        new(ConsultasAbas[1], Textos.Obter("Config.AbaArmazenamento")),
+        new(ConsultasAbas[2], Textos.Obter("Config.AbaIA"))
+    ];
 
     private static readonly CultureInfo Cultura = CultureInfo.GetCultureInfo("pt-BR");
 
@@ -111,7 +111,7 @@ public static class MensagensLeituraComprovante
     /// Outra consulta não troca de aba.
     /// </summary>
     public static int? IndiceDoAtalho(string? consulta) =>
-        IndiceDoAtalho(LinhasAbas, consulta);
+        IndiceDoAtalho(Abas, consulta);
 
     public static int? IndiceDoAtalho(IReadOnlyList<AbaConfiguracao> abas, string? consulta)
     {
@@ -227,9 +227,9 @@ public static class MensagensLeituraComprovante
                     true,
                     resultado.Diagnostico);
             case TipoResultadoMensagem.PedidoInvalido
-                when resultado.Mensagem is ResultadoMensagem.TextoUrlNaoInformada
-                    or ResultadoMensagem.TextoUrlInvalida
-                    or ResultadoMensagem.TextoModeloNaoInformado:
+                when resultado.Mensagem == ResultadoMensagem.TextoUrlNaoInformada
+                    || resultado.Mensagem == ResultadoMensagem.TextoUrlInvalida
+                    || resultado.Mensagem == ResultadoMensagem.TextoModeloNaoInformado:
                 return SemConfiguracao();
             case TipoResultadoMensagem.PedidoInvalido:
                 return Erro(
@@ -246,7 +246,9 @@ public static class MensagensLeituraComprovante
     {
         ArgumentNullException.ThrowIfNull(comprovante);
         var quantidade = comprovante.Linhas.Count;
-        var itens = quantidade == 1 ? "1 item" : $"{quantidade} itens";
+        var itens = quantidade == 1
+            ? Textos.Obter("Leitura.ResumoItensUm")
+            : Textos.Obter("Leitura.ResumoItens", quantidade);
         return $"{itens}. {TextoDoTotal(comprovante)} {TextoPreviaASeguir}";
     }
 
@@ -270,11 +272,11 @@ public static class MensagensLeituraComprovante
     {
         if (comprovante.TotalCupom is decimal cupom && comprovante.TotalDivergente)
         {
-            return $"Total do cupom {Moeda(cupom)}. Soma das linhas {Moeda(comprovante.SomaLinhas)}.";
+            return Textos.Obter("Leitura.TotalCupomDivergente", Moeda(cupom), Moeda(comprovante.SomaLinhas));
         }
 
         var total = comprovante.TotalCupom ?? comprovante.SomaLinhas;
-        return $"Total {Moeda(total)}.";
+        return Textos.Obter("Leitura.Total", Moeda(total));
     }
 
     private static string Moeda(decimal valor) => valor.ToString("C", Cultura);

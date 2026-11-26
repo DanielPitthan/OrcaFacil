@@ -2,8 +2,6 @@ using System.Globalization;
 using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Inicio;
-using OrcaFacil.Core.Noticias;
-
 namespace OrcaFacil.Tests.Inicio;
 
 public class PainelInicioTests
@@ -197,15 +195,8 @@ public class PainelInicioTests
     }
 
     [Fact]
-    public void TempoRelativo_UsaOInstanteInformado()
+    public void FormatarMarca_FormataMilhares()
     {
-        var agora = new DateTimeOffset(2026, 10, 16, 22, 36, 0, TimeSpan.FromHours(-3));
-        var noticia = new Noticia("Manchete", "https://exemplo", "Exame", agora.AddMinutes(-12));
-
-        var linhas = PainelInicio.FormatarNoticias([noticia], agora);
-
-        Assert.Equal("Exame", linhas[0].Veiculo);
-        Assert.Equal("há 12 min", linhas[0].Tempo);
         Assert.Equal("0", PainelInicio.FormatarMarca(0, PtBr));
         Assert.Equal("10k", PainelInicio.FormatarMarca(10000, PtBr));
         Assert.Equal("20k", PainelInicio.FormatarMarca(20000, PtBr));

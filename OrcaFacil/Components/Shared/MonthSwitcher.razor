@@ -1,5 +1,7 @@
-<section class="of-mes" aria-label="Mês de referência">
-    <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" aria-label="Mês anterior"
+@inject IStringLocalizer<Textos> T
+
+<section class="of-mes" aria-label="@T["Comp.MesReferencia"]">
+    <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" aria-label="@T["Comp.MesAnterior"]"
                    OnClick="@(() => MesAlterado.InvokeAsync(-1))" />
     <div class="of-mes-miolo"
          @onpointerdown="Iniciar"
@@ -11,18 +13,18 @@
         {
             <span class="of-mes-status of-mes-aberto">
                 <MudIcon Icon="@Icons.Material.Filled.LockOpen" Size="Size.Small" aria-hidden="true" />
-                Aberto
+                @T["Comp.Aberto"]
             </span>
         }
         else
         {
             <span class="of-mes-status of-mes-fechado">
                 <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" aria-hidden="true" />
-                Fechado
+                @T["Comp.Fechado"]
             </span>
         }
     </div>
-    <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" aria-label="Próximo mês"
+    <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" aria-label="@T["Comp.ProximoMes"]"
                    OnClick="@(() => MesAlterado.InvokeAsync(1))" />
     @if (Acoes is not null)
     {

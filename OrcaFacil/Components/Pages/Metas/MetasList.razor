@@ -3,20 +3,22 @@
 @inject IPerfilContext PerfilContext
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Metas de Economia</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Menu.Metas"]</b></MudText>
     </div>
 </div>
 
+<div data-tour="metas-lista">
 @if (_carregando)
 {
     <MudProgressCircular Indeterminate="true" />
 }
 else if (_metas.Count == 0)
 {
-    <EmptyState Icon="@Icons.Material.Filled.Flag" Mensagem="Nenhuma meta cadastrada" Subtitulo="Use o botão + para criar uma meta" />
+    <EmptyState Icon="@Icons.Material.Filled.Flag" Mensagem="@T["Meta.Vazio"]" Subtitulo="@T["Meta.VazioDica"]" />
 }
 else
 {
@@ -30,37 +32,38 @@ else
                             <MudText Typo="Typo.h6">@meta.Icone @meta.Nome</MudText>
                             @if (meta.Concluida)
                             {
-                                <MudChip T="string" Color="Color.Success" Size="Size.Small">Concluída</MudChip>
+                                <MudChip T="string" Color="Color.Success" Size="Size.Small">@T["Meta.Concluida"]</MudChip>
                             }
                         </div>
                         <div class="d-flex align-center">
                             @if (!meta.Concluida)
                             {
                                 <MudButton Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success" Class="mr-1"
-                                           StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => ContribuirAsync(meta.Id))">
-                                    Contribuir
+                                           StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => ContribuirAsync(meta))">
+                                    @T["Meta.Contribuir"]
                                 </MudButton>
                             }
                             <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small"
-                                           aria-label="Editar meta" OnClick="@(() => EditarAsync(meta))" />
+                                           aria-label="@T["Meta.Editar"]" OnClick="@(() => EditarAsync(meta))" />
                             <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
-                                           aria-label="Excluir meta" OnClick="@(() => ExcluirAsync(meta.Id))" />
+                                           aria-label="@T["Meta.Excluir"]" OnClick="@(() => ExcluirAsync(meta.Id))" />
                         </div>
                     </div>
-                    <MudText Typo="Typo.body2" Class="mb-1">@meta.ValorAtual.ToString("C") de @meta.ValorAlvo.ToString("C")</MudText>
+                    <MudText Typo="Typo.body2" Class="mb-1">@T["Meta.Progresso", meta.ValorAtual.ToString("C"), meta.ValorAlvo.ToString("C")]</MudText>
                     <MudProgressLinear Color="Color.Success" Value="@((double)meta.PercentualConcluido)" Rounded="true" Class="mb-2" />
                     @if (meta.Prazo is not null)
                     {
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Prazo: @meta.Prazo.Value.ToString("dd/MM/yyyy")</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Meta.Prazo"] @meta.Prazo.Value.ToString("dd/MM/yyyy")</MudText>
                     }
                 </MudPaper>
             </MudItem>
         }
     </MudGrid>
 }
+</div>
 
-<div class="pro-fab-single">
-    <MudFab Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Add" OnClick="AbrirNovaAsync" aria-label="Nova meta" />
+<div class="pro-fab-single" data-tour="metas-nova">
+    <MudFab Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Add" OnClick="AbrirNovaAsync" aria-label="@T["Meta.Nova"]" />
 </div>
 
 @code {
@@ -79,13 +82,13 @@ else
     private async Task AbrirNovaAsync()
     {
         var parametros = new DialogParameters<MetaForm> { { x => x.Modelo, new MetaFormModel() } };
-        var dialog = await DialogService.ShowAsync<MetaForm>("Nova meta", parametros);
+        var dialog = await DialogService.ShowAsync<MetaForm>(T["Meta.Nova"].Value, parametros);
         var resultado = await dialog.Result;
 
         if (resultado is { Canceled: false, Data: MetaFormModel modelo } && PerfilContext.Atual is not null)
         {
             await MetaService.CriarAsync(modelo, PerfilContext.Atual.Id);
-            Snackbar.Add("Meta criada", Severity.Success);
+            Snackbar.Add(T["Meta.Criada"].Value, Severity.Success);
             await CarregarAsync();
         }
     }
@@ -103,33 +106,37 @@ else
         };
 
         var parametros = new DialogParameters<MetaForm> { { x => x.Modelo, modelo } };
-        var dialog = await DialogService.ShowAsync<MetaForm>("Editar meta", parametros);
+        var dialog = await DialogService.ShowAsync<MetaForm>(T["Meta.Editar"].Value, parametros);
         var resultado = await dialog.Result;
 
         if (resultado is { Canceled: false, Data: MetaFormModel modeloAtualizado })
         {
             await MetaService.AtualizarAsync(meta.Id, modeloAtualizado);
-            Snackbar.Add("Meta atualizada", Severity.Success);
+            Snackbar.Add(T["Meta.Atualizada"].Value, Severity.Success);
             await CarregarAsync();
         }
     }
 
-    private async Task ContribuirAsync(int metaId)
+    private async Task ContribuirAsync(Meta meta)
     {
-        var parametros = new DialogParameters<ContribuicaoDialog> { { x => x.Modelo, new ContribuicaoMetaModel() } };
-        var dialog = await DialogService.ShowAsync<ContribuicaoDialog>("Adicionar contribuição", parametros);
+        var parametros = new DialogParameters<ContribuicaoDialog>
+        {
+            { x => x.Modelo, new ContribuicaoMetaModel() },
+            { x => x.ValorAtualMeta, meta.ValorAtual }
+        };
+        var dialog = await DialogService.ShowAsync<ContribuicaoDialog>(T["Meta.ContribuicaoTitulo"].Value, parametros);
         var resultado = await dialog.Result;
 
         if (resultado is { Canceled: false, Data: ContribuicaoMetaModel modelo })
         {
             try
             {
-                await MetaService.AdicionarContribuicaoAsync(metaId, modelo);
-                Snackbar.Add("Contribuição adicionada", Severity.Success);
+                await MetaService.AdicionarContribuicaoAsync(meta.Id, modelo);
+                Snackbar.Add(modelo.ModoAjuste ? T["Meta.ValorAjustado"].Value : T["Meta.ContribuicaoAdicionada"].Value, Severity.Success);
             }
             catch (InvalidOperationException ex)
             {
-                Snackbar.Add(ex.Message, Severity.Warning);
+                Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
             }
             await CarregarAsync();
         }
@@ -138,13 +145,13 @@ else
     private async Task ExcluirAsync(int id)
     {
         var confirmado = await DialogService.ShowMessageBoxAsync(
-            "Excluir meta", "Tem certeza que deseja excluir esta meta?", yesText: "Excluir", cancelText: "Cancelar");
+            T["Meta.Excluir"].Value, T["Meta.ExcluirConfirmacao"].Value, yesText: T["Comum.Excluir"].Value, cancelText: T["Comum.Cancelar"].Value);
 
         if (confirmado != true)
             return;
 
         await MetaService.ExcluirAsync(id);
-        Snackbar.Add("Meta excluída", Severity.Success);
+        Snackbar.Add(T["Meta.Excluida"].Value, Severity.Success);
         await CarregarAsync();
     }
 }

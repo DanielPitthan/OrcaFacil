@@ -1,4 +1,5 @@
 @* Menu de ação flutuante (FAB) fixo no canto inferior direito; os itens expandem para cima. *@
+@inject IStringLocalizer<Textos> T
 
 <CascadingValue Value="this" IsFixed="true">
     @if (_aberto)
@@ -6,7 +7,7 @@
         <div class="pro-fab-backdrop" @onclick="FecharAsync"></div>
     }
 
-    <div class="pro-fab-menu">
+    <div class="pro-fab-menu" @attributes="AtributoTour">
         @if (_aberto)
         {
             <div class="pro-fab-items">
@@ -14,7 +15,7 @@
             </div>
         }
         <MudFab Color="Color" Size="Size.Medium" StartIcon="@(_aberto ? ToggleIcon : Icon)"
-                OnClick="AlternarAsync" Disabled="Disabled" aria-label="@AriaLabel" />
+                OnClick="AlternarAsync" Disabled="Disabled" aria-label="@(AriaLabel ?? T["Comp.AbrirMenuAcoes"])" />
     </div>
 </CascadingValue>
 
@@ -24,8 +25,14 @@
     [Parameter] public string ToggleIcon { get; set; } = Icons.Material.Filled.Close;
     [Parameter] public Color Color { get; set; } = Color.Primary;
     [Parameter] public bool Disabled { get; set; }
-    [Parameter] public string AriaLabel { get; set; } = "Abrir menu de ações";
+    [Parameter] public string? AriaLabel { get; set; }
     [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
+
+    /// <summary>Valor de <c>data-tour</c> no botão flutuante, quando a tela entra no tutorial.</summary>
+    [Parameter] public string? Tour { get; set; }
+
+    private Dictionary<string, object>? AtributoTour =>
+        string.IsNullOrEmpty(Tour) ? null : new Dictionary<string, object> { ["data-tour"] = Tour };
 
     private bool _aberto;
 

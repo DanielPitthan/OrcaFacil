@@ -1,14 +1,16 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
             @if (!SomenteCategoria)
             {
-                <MudTextField @ref="_nome" T="string" @bind-Value="_textoNome" Label="Produto"
-                              Required="true" RequiredError="Informe o nome do produto." MaxLength="80"
+                <MudTextField @ref="_nome" T="string" @bind-Value="_textoNome" Label="@T["Cesta.Produto"]"
+                              Required="true" RequiredError="@T["Cesta.InformeNomeProduto"]" MaxLength="80"
                               Immediate="true" Class="mb-3" />
             }
-            <MudSelect T="int" @bind-Value="Modelo.CategoriaId" Label="Categoria" Required="true"
-                       RequiredError="Selecione a categoria do produto." Class="mb-3" AnchorOrigin="Origin.BottomCenter">
+            <MudSelect T="int" @bind-Value="Modelo.CategoriaId" Label="@T["Cesta.Categoria"]" Required="true"
+                       RequiredError="@T["Cesta.SelecioneCategoriaProduto"]" Class="mb-3" AnchorOrigin="Origin.BottomCenter">
                 @foreach (var categoria in Categorias)
                 {
                     <MudSelectItem T="int" Value="@categoria.Id">@categoria.Icone @categoria.Nome</MudSelectItem>
@@ -16,7 +18,7 @@
             </MudSelect>
             @if (Modelo.Id is not null)
             {
-                <MudCheckBox T="bool" @bind-Value="Modelo.Ativo" Label="Ativo" />
+                <MudCheckBox T="bool" @bind-Value="Modelo.Ativo" Label="@T["Cesta.Ativo"]" />
             }
             @if (!string.IsNullOrWhiteSpace(_erro))
             {
@@ -25,8 +27,8 @@
         </MudForm>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">Salvar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">@T["Comum.Salvar"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -65,7 +67,7 @@
         {
             _erro = string.IsNullOrWhiteSpace(ex.Message)
                 ? ConfirmacaoCadastroProduto.MensagemFalha
-                : ex.Message;
+                : Textos.TraduzirExcecao(ex.Message);
         }
 
         if (_erro is not null)

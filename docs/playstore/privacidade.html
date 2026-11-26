@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de Privacidade — Pro Orçamento</title>
+  <style>
+    :root {
+      --ink: #1a2a36;
+      --muted: #4a5d6a;
+      --line: #d5e0e8;
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --accent: #28587b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #e8f1f7 0%, var(--bg) 220px);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 1.75rem 0 0.6rem;
+      color: var(--accent);
+    }
+    p, li { color: var(--ink); }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    a { color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+    .note {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de Privacidade</h1>
+    <p class="meta">
+      Aplicativo <strong>Pro Orçamento</strong> (pacote <code>com.pitthan.orcafacil</code>)<br />
+      Controlador: <strong>AZ Sistemas</strong> — Daniel Pitthan<br />
+      Última atualização: 26 de novembro de 2026
+    </p>
+
+    <div class="card">
+      <p><strong>Resumo.</strong> Seus lançamentos, orçamentos, metas, cesta e demais dados financeiros ficam no seu aparelho. Não mantemos conta na nuvem nossa nem vendemos dados. O envio a serviços externos só ocorre se você ativar e usar recursos opcionais (por exemplo, leitura de comprovante com inteligência artificial ou backup na pasta que você escolher). O backup automático do Android pode incluir dados do app na conta Google do aparelho, conforme as configurações do sistema.</p>
+    </div>
+
+    <h2>1. Quem somos</h2>
+    <p>Esta política descreve como o aplicativo móvel <strong>Pro Orçamento</strong> trata informações pessoais e financeiras no dispositivo. O app é desenvolvido por AZ Sistemas (Daniel Pitthan).</p>
+
+    <h2>2. Quais dados o app trata</h2>
+    <p>Dependendo do uso, o app pode armazenar ou processar:</p>
+    <ul>
+      <li><strong>Perfil:</strong> nome, apelido, avatar e, se você quiser, foto de perfil (câmera ou galeria).</li>
+      <li><strong>Dados financeiros:</strong> lançamentos (despesas e receitas), categorias, orçamentos, metas, cartões e itens de fatura, fechamentos de período e informações relacionadas.</li>
+      <li><strong>Cesta básica:</strong> produtos, locais de compra, compras e itens; fotos de comprovantes quando você usa a leitura assistida.</li>
+      <li><strong>Preferências:</strong> idioma, moeda, tema, estado de tutoriais e opções de notificação.</li>
+      <li><strong>Configuração opcional de IA:</strong> provedor, URL, modelo e chave de API (a chave fica no armazenamento seguro do aparelho).</li>
+      <li><strong>Registros técnicos locais:</strong> logs de diagnóstico no aparelho, usados para investigar falhas; não são enviados automaticamente a nós.</li>
+    </ul>
+
+    <h2>3. Onde os dados ficam</h2>
+    <p>Por padrão, os dados ficam <strong>somente no dispositivo</strong>, em banco SQLite local e arquivos do app (incluindo pasta de perfil e logs).</p>
+    <p>Não operamos um servidor próprio de conta, sincronização ou analytics para este app. Não usamos publicidade no app nem SDKs de anúncio para rastrear você.</p>
+
+    <h2>4. Permissões do Android</h2>
+    <ul>
+      <li><strong>Internet:</strong> necessária para recursos opcionais que falam com a rede (por exemplo, provedor de IA que você configurar) e para abrir links https quando aplicável.</li>
+      <li><strong>Notificações e alarmes:</strong> lembretes locais de despesas a vencer ou vencidas, se você mantiver as notificações ativas. Os lembretes são gerados no aparelho.</li>
+      <li><strong>Câmera e fotos:</strong> foto de perfil e captura/seleção de comprovantes, apenas quando você inicia essas ações.</li>
+      <li><strong>Pasta escolhida por você (SAF):</strong> para backup (“espelho”) ou restauração, o app pede acesso à pasta que você selecionar; não pedimos acesso amplo a todo o armazenamento.</li>
+    </ul>
+
+    <h2>5. Backup no aparelho e no Android</h2>
+    <ul>
+      <li><strong>Espelho / backup em pasta:</strong> você pode gravar uma cópia dos dados em uma pasta escolhida (incluindo serviços de nuvem vinculados a essa pasta, se o sistema oferecer). A proteção por senha do espelho, quando usada, fica sob sua responsabilidade.</li>
+      <li><strong>Backup do Android / Google:</strong> conforme as regras do app e as opções do sistema, o Android pode incluir o banco de dados, a pasta de perfil e preferências no backup da conta Google do aparelho. Logs e pastas internas de espelho/backup do app são excluídos dessas regras. Você controla o backup do sistema nas configurações do Android e da conta Google.</li>
+      <li><strong>Exportação:</strong> se você exportar planilha ou compartilhar arquivos, o destino (e-mail, nuvem, outro app) passa a seguir as regras desse destino.</li>
+    </ul>
+
+    <h2>6. Inteligência artificial (opcional)</h2>
+    <p>A leitura de comprovante com IA é <strong>opcional</strong>. Só funciona se você configurar um provedor (por exemplo DeepSeek, Anthropic ou outro compatível) e informar sua própria chave de API.</p>
+    <ul>
+      <li>Ao usar o recurso, a(s) foto(s) do comprovante (e o contexto necessário à leitura) são enviadas ao provedor que você escolheu.</li>
+      <li>Esse envio é feito sob o contrato e a política de privacidade do provedor, não nossos. Antes da primeira leitura, o app exibe um aviso sobre o envio a provedor externo.</li>
+      <li>A chave de API fica no Secure Storage do aparelho; não entra nos logs e não é enviada a nós.</li>
+      <li>Se você não configurar nem usar a leitura com IA, esse envio não ocorre.</li>
+    </ul>
+
+    <h2>7. Base legal (LGPD)</h2>
+    <p>O tratamento no aparelho ocorre principalmente para executar o serviço solicitado por você (controle orçamentário e recursos que você acionar), com base no contrato de uso do aplicativo e, quando aplicável, no seu consentimento (por exemplo, permissões sensíveis do sistema e uso de provedor externo de IA).</p>
+
+    <h2>8. Compartilhamento</h2>
+    <p>Não vendemos seus dados. Só há compartilhamento quando:</p>
+    <ul>
+      <li>você envia conteúdo a um provedor de IA que configurou;</li>
+      <li>você exporta, compartilha ou grava backup em pasta/serviço de terceiros;</li>
+      <li>o backup do sistema Android/Google estiver ativo e incluir dados do app;</li>
+      <li>houver obrigação legal.</li>
+    </ul>
+
+    <h2>9. Retenção e exclusão</h2>
+    <p>Os dados permanecem no aparelho enquanto o app estiver instalado e você não os apagar. Você pode excluir lançamentos e demais registros pelas telas do app, apagar o espelho na pasta escolhida, ou desinstalar o aplicativo (o que remove os dados locais do app, salvo cópias que você tenha feito fora dele ou que existam no backup do sistema).</p>
+
+    <h2>10. Segurança</h2>
+    <p>Adotamos medidas razoáveis no desenho do app (armazenamento local, chave de API em Secure Storage, exclusão de logs e pastas sensíveis das regras de backup do Android quando aplicável). Nenhum método é 100% seguro; proteja o aparelho com bloqueio de tela e guarde com cuidado senhas de backup e chaves de API.</p>
+
+    <h2>11. Crianças</h2>
+    <p>O Pro Orçamento não é dirigido a crianças menores de 13 anos. Não coletamos dados de crianças de forma consciente em servidores nossos, pois não operamos esse tipo de conta.</p>
+
+    <h2>12. Seus direitos</h2>
+    <p>Nos termos da Lei Geral de Proteção de Dados (LGPD), você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados que estejam sob nosso controle, além de informações sobre compartilhamentos. Como o tratamento padrão é local no aparelho, a forma mais direta de exercer vários desses direitos é pelo próprio app e pelas configurações do dispositivo. Para pedidos que dependam de nós, use o contato abaixo.</p>
+
+    <h2>13. Alterações</h2>
+    <p>Podemos atualizar esta política quando o app ou a legislação mudarem. A data no topo indica a versão vigente. Em mudanças relevantes, buscaremos informar de forma adequada (por exemplo, nesta página ou na ficha do app na loja).</p>
+
+    <h2>14. Contato</h2>
+    <p>Dúvidas sobre privacidade do Pro Orçamento:</p>
+    <ul>
+      <li><strong>Responsável:</strong> AZ Sistemas — Daniel Pitthan</li>
+      <li><strong>E-mail:</strong> <a href="mailto:administrativo@azsistemas.tech">administrativo@azsistemas.tech</a> <!-- troque pelo e-mail real antes de publicar --></li>
+      <li><strong>Pacote na Play Store:</strong> com.pitthan.orcafacil</li>
+    </ul>
+    <p class="note">Substitua o e-mail acima pelo endereço real de contato antes de publicar esta página. A Google Play exige uma URL pública desta política na ficha do app.</p>
+  </main>
+</body>
+</html>

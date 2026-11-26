@@ -18,7 +18,7 @@ public static class ItensFaturaInclusao
 
         var texto = descritivo.Trim();
         if (texto.Length > DescritivoMaximo)
-            throw new InvalidOperationException($"O descritivo pode ter no máximo {DescritivoMaximo} caracteres.");
+            throw new InvalidOperationException(Idioma.Textos.Obter("Erro.DescritivoMaximo", DescritivoMaximo));
 
         return texto;
     }

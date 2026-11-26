@@ -1,5 +1,6 @@
 @implements IDisposable
 @inject IVoltarPaleta VoltarPaleta
+@inject IStringLocalizer<Textos> T
 
 <MudDialog Class="of-dialogo-paleta" DefaultFocus="DefaultFocus.FirstChild">
     <DialogContent>
@@ -9,7 +10,7 @@
                         ShowAlpha="false" />
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancelar">Cancelar</MudButton>
+        <MudButton OnClick="Cancelar">@T["Comum.Cancelar"]</MudButton>
         <MudButton Class="of-paleta-ok" Variant="Variant.Filled" Color="Color.Primary" OnClick="Confirmar">OK</MudButton>
     </DialogActions>
 </MudDialog>

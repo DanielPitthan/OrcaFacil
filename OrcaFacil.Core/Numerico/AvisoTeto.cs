@@ -13,7 +13,7 @@ public static class AvisoTeto
     public readonly record struct Entrada(string Digitos, bool PassouDoTeto);
 
     public static string Mensagem(decimal teto)
-        => "O máximo é " + teto.ToString("0.########", PtBr) + ".";
+        => Idioma.Textos.Obter("Comum.MaximoErro", teto.ToString("0.########", PtBr));
 
     public static Entrada Aplicar(
         string? atual,

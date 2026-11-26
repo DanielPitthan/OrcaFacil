@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using OrcaFacil.Core.Ativos;
 
 namespace OrcaFacil.Core.Data;
 
@@ -103,22 +102,6 @@ public static class PreparoBanco
                 relatorio,
                 backup,
                 AvisoArquivoIlegivel);
-        }
-
-        if (falhaMigrate is null && relatorio.Integro)
-        {
-            try
-            {
-                await CatalogoEtfConhecido.ReclassificarAsync(context, cancellationToken);
-            }
-            catch (Exception ex)
-            {
-                return new ResultadoPreparoBanco(
-                    ex,
-                    relatorio,
-                    backup,
-                    "Não foi possível reclassificar o ETF conhecido gravado como ação. A migração já tinha concluído e o banco não foi apagado.");
-            }
         }
 
         return new ResultadoPreparoBanco(falhaMigrate, relatorio, backup);

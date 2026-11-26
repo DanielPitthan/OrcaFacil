@@ -1,0 +1,64 @@
+@inject IStringLocalizer<Textos> T
+
+<MudDialog>
+    <DialogContent>
+        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mb-2">
+            @T["Cesta.DicaImportacaoCsv"]
+        </MudText>
+        <div class="d-flex gap-2 mb-2">
+            <MudButton Variant="Variant.Outlined" Color="Color.Secondary" Size="Size.Small"
+                       StartIcon="@Icons.Material.Filled.Upload" OnClick="Importar">
+                @T["Cesta.ImportarCsv"]
+            </MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
+                       StartIcon="@Icons.Material.Filled.Add" OnClick="Novo">
+                @T["Cesta.NovoProduto"]
+            </MudButton>
+        </div>
+        @if (Produtos.Count == 0)
+        {
+            <EmptyState Icon="@Icons.Material.Filled.ShoppingBasket" Mensagem="@T["Cesta.NenhumProdutoCadastrado"]"
+                        Subtitulo="@T["Cesta.ExemploProdutos"]" />
+        }
+        else
+        {
+            <MudList T="ProdutoCesta" Dense="true">
+                @foreach (var produto in Produtos)
+                {
+                    <MudListItem T="ProdutoCesta">
+                        <div class="d-flex justify-space-between align-center" style="width:100%">
+                            <div>
+                                <MudText Typo="Typo.body1">
+                                    @produto.Nome
+                                    @if (!produto.Ativo)
+                                    {
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Default">@T["Cesta.Inativo"]</MudChip>
+                                    }
+                                </MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@produto.Categoria?.Icone @produto.Categoria?.Nome</MudText>
+                            </div>
+                            <div class="d-flex">
+                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small" aria-label="@T["Cesta.EditarProduto"]"
+                                               OnClick="@(() => Editar.InvokeAsync(produto))" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" aria-label="@T["Cesta.ExcluirProduto"]"
+                                               OnClick="@(() => Excluir.InvokeAsync(produto))" />
+                            </div>
+                        </div>
+                    </MudListItem>
+                }
+            </MudList>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Cesta.Fechar"]</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter, EditorRequired] public IReadOnlyList<ProdutoCesta> Produtos { get; set; } = [];
+    [Parameter] public EventCallback<ProdutoCesta> Editar { get; set; }
+    [Parameter] public EventCallback<ProdutoCesta> Excluir { get; set; }
+    [Parameter] public EventCallback Novo { get; set; }
+    [Parameter] public EventCallback Importar { get; set; }
+}

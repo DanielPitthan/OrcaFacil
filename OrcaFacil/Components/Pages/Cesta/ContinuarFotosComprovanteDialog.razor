@@ -1,17 +1,19 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
         <p class="of-leitura-texto">
             @(Quantidade == 1
-                ? "1 foto pronta. Em cupons compridos, tire outra do trecho que faltou."
-                : $"{Quantidade} fotos prontas. Adicione outra do trecho que faltou ou analise agora.")
+                ? T["Cesta.UmaFotoPronta"].Value
+                : T["Cesta.VariasFotosProntas", Quantidade].Value)
         </p>
     </DialogContent>
     <DialogActions>
         <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Adicionar">
-            Adicionar outra
+            @T["Cesta.AdicionarOutra"]
         </MudButton>
         <MudButton Class="of-tentar" Variant="Variant.Filled" Color="Color.Primary" OnClick="Analisar">
-            Analisar agora
+            @T["Cesta.AnalisarAgora"]
         </MudButton>
     </DialogActions>
 </MudDialog>

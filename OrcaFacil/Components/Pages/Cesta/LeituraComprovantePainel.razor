@@ -2,6 +2,7 @@
 @using OrcaFacil.Core.Llm
 @inject IDialogService DialogService
 @inject ILogger<LeituraComprovantePainel> Logger
+@inject IStringLocalizer<Textos> T
 
 @if (Exibicao is not null)
 {
@@ -19,7 +20,7 @@
             <div class="of-leitura-acoes">
                 <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default"
                            Disabled="Ocupado" OnClick="Abrir">
-                    Abrir prévia
+                    @T["Cesta.AbrirPrevia"]
                 </MudButton>
             </div>
         }
@@ -31,21 +32,21 @@
                 {
                     <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default"
                                Disabled="Ocupado" OnClick="AbrirInteligencia">
-                        Abrir Inteligência artificial
+                        @T["Leitura.AbrirIA"]
                     </MudButton>
                 }
                 @if (Exibicao.PodeTentarDeNovo)
                 {
                     <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default"
                                Disabled="Ocupado" OnClick="Tentar">
-                        Tentar de novo
+                        @T["Cesta.TentarDeNovo"]
                     </MudButton>
                 }
                 @if (Exibicao.Diagnostico is not null)
                 {
                     <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default"
                                Disabled="Ocupado" OnClick="VerErro">
-                        Ver erro detalhado
+                        @T["Cesta.VerErroDetalhado"]
                     </MudButton>
                 }
             </div>
@@ -93,7 +94,7 @@
             { x => x.Texto, texto }
         };
         await DialogService.ShowAsync<DiagnosticoLeituraDialog>(
-            "Erro detalhado",
+            T["Cesta.ErroDetalhado"].Value,
             parametros,
             new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true });
     }

@@ -1,18 +1,20 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
-            <MudTextField @ref="_nome" T="string" @bind-Value="Modelo.Nome" Label="Local de compra"
-                          Required="true" RequiredError="Informe o nome" MaxLength="80" Class="mb-3"
-                          Placeholder="Ex.: Boa Supermercado" />
+            <MudTextField @ref="_nome" T="string" @bind-Value="Modelo.Nome" Label="@T["Cesta.LocalDeCompra"]"
+                          Required="true" RequiredError="@T["Cesta.InformeNome"]" MaxLength="80" Class="mb-3"
+                          Placeholder="@T["Cesta.ExemploLocal"]" />
             @if (Modelo.Id is not null)
             {
-                <MudCheckBox T="bool" @bind-Value="Modelo.Ativo" Label="Ativo" />
+                <MudCheckBox T="bool" @bind-Value="Modelo.Ativo" Label="@T["Cesta.Ativo"]" />
             }
         </MudForm>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">Salvar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">@T["Comum.Salvar"]</MudButton>
     </DialogActions>
 </MudDialog>
 

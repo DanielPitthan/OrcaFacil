@@ -17,6 +17,11 @@ public class DocumentoTemaTests
         Assert.Contains("orcafacil.tema.classe", temaJs, StringComparison.Ordinal);
         Assert.Contains("color-scheme: light dark", css, StringComparison.Ordinal);
         Assert.Contains("ObserveSystemDarkModeChange=\"false\"", layout, StringComparison.Ordinal);
+        // Trocar idioma ou moeda recria a página aberta: sem a @key o @Body não redesenha.
+        Assert.Contains("@key=\"_versaoInterface\"", layout, StringComparison.Ordinal);
+        Assert.Contains("IdiomaApp.Alterado += OnInterfaceAlterada", layout, StringComparison.Ordinal);
+        Assert.Contains("MoedaApp.Alterado += OnInterfaceAlterada", layout, StringComparison.Ordinal);
+        Assert.Contains("_versaoInterface++", layout, StringComparison.Ordinal);
 
         var script = html.IndexOf("<script>", StringComparison.Ordinal);
         var cssLink = html.IndexOf("orcafacil-theme.css", StringComparison.Ordinal);

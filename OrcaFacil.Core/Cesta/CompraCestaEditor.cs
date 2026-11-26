@@ -1,4 +1,5 @@
 using OrcaFacil.Core.Dtos;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Cesta;
 
@@ -54,20 +55,18 @@ public static class CompraCestaEditor
 
     public static string RotuloSituacao(SituacaoCompraCesta situacao) => situacao switch
     {
-        SituacaoCompraCesta.Coberta => "Coberta",
-        _ => "A pagar"
+        SituacaoCompraCesta.Coberta => Textos.Obter("Cesta.SituacaoCoberta"),
+        _ => Textos.Obter("Cesta.APagar")
     };
 
     public static string TextoApoioBeneficio(bool usar)
-        => usar
-            ? "O valor sai do saldo do cartão de benefício."
-            : "A compra fica para dinheiro ou cartão de crédito.";
+        => Textos.Obter(usar ? "Cesta.ApoioBeneficioSim" : "Cesta.ApoioBeneficioNao");
 
     public static string Contagem(int quantidade) => quantidade switch
     {
-        0 => "Nenhum item",
-        1 => "1 item",
-        _ => $"{quantidade} itens"
+        0 => Textos.Obter("Cesta.ContagemNenhum"),
+        1 => Textos.Obter("Cesta.ContagemUm"),
+        _ => Textos.Obter("Cesta.ContagemVarios", quantidade)
     };
 
     public static string Subtitulo(string? categoria)
@@ -75,9 +74,9 @@ public static class CompraCestaEditor
 
     public static string RotuloModo(ModoPagamentoCesta modo) => modo switch
     {
-        ModoPagamentoCesta.Cartao => "Cartão de crédito",
-        ModoPagamentoCesta.Dividido => "Dividir",
-        _ => "Dinheiro"
+        ModoPagamentoCesta.Cartao => Textos.Obter("Cesta.CartaoDeCredito"),
+        ModoPagamentoCesta.Dividido => Textos.Obter("Cesta.Dividir"),
+        _ => Textos.Obter("Cesta.Dinheiro")
     };
 
     public static ModoPagamentoCesta DefinirModo(decimal dinheiro, decimal cartao)
@@ -92,10 +91,10 @@ public static class CompraCestaEditor
     public static string? ValidarItem(int produtoId, decimal preco)
     {
         if (produtoId <= 0)
-            return "Selecione o produto.";
+            return Textos.Obter("Cesta.SelecioneOProduto");
 
         if (preco <= 0)
-            return "Informe o preço do item.";
+            return Textos.Obter("Erro.InformePrecoItem");
 
         return null;
     }
@@ -127,7 +126,7 @@ public static class CompraCestaEditor
             && (produtoId <= 0 || produtoId == atual.ProdutoCestaId))
         {
             if (preco <= 0)
-                throw new InvalidOperationException("Informe o preço do item.");
+                throw new InvalidOperationException(Textos.Obter("Erro.InformePrecoItem"));
 
             atual.Preco = preco;
             if (!string.IsNullOrWhiteSpace(nomePendente))
@@ -170,27 +169,27 @@ public static class CompraCestaEditor
         int cartaoCreditoId)
     {
         if (localId <= 0)
-            return "Selecione o local da compra.";
+            return Textos.Obter("Erro.SelecioneLocalCompra");
         if (data is null)
-            return "Informe a data da compra.";
+            return Textos.Obter("Erro.InformeDataCompra");
         if (itens.Count == 0)
-            return "Inclua ao menos um produto.";
+            return Textos.Obter("Erro.IncluaProduto");
         if (itens.Any(l => l.Preco <= 0))
-            return "Todo item precisa de um preço maior que zero.";
+            return Textos.Obter("Erro.ItemPrecoPositivo");
         if (usarBeneficio && cartaoBeneficioId <= 0)
-            return "Selecione o cartão de benefício.";
+            return Textos.Obter("Erro.SelecioneCartaoBeneficio");
         if (usarBeneficio && beneficio <= 0)
-            return "Informe o valor usado do cartão de benefício.";
+            return Textos.Obter("Erro.InformeValorBeneficio");
         if (usarBeneficio && CestaDespesaRegras.Dinheiro(beneficio) > CestaDespesaRegras.Dinheiro(total))
-            return "O benefício não pode ser maior que o total da cesta.";
+            return Textos.Obter("Erro.BeneficioMaiorQueTotal");
         if (usarBeneficio && CestaDespesaRegras.Dinheiro(beneficio) > saldoBeneficio)
-            return $"Saldo insuficiente no cartão de benefício (disponível: {saldoBeneficio:C}). Recarregue antes de usar.";
+            return Textos.Obter("Erro.SaldoBeneficioInsuficiente", saldoBeneficio.ToString("C", CulturaMoeda.Atual));
         if (dinheiroEfetivo < 0 || cartaoEfetivo < 0)
-            return "O dinheiro não pode passar do saldo.";
+            return Textos.Obter("Erro.DinheiroPassaSaldo");
         if (dinheiroEfetivo + cartaoEfetivo != saldo)
-            return "Dinheiro e cartão de crédito precisam somar o saldo da compra.";
+            return Textos.Obter("Erro.PagamentoSomaSaldo");
         if (cartaoEfetivo > 0 && cartaoCreditoId <= 0)
-            return "Selecione o cartão de crédito.";
+            return Textos.Obter("Erro.SelecioneCartaoCredito");
         return null;
     }
 

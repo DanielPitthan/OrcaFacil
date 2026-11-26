@@ -1,6 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using OrcaFacil.Core.Ativos;
-using OrcaFacil.Core.Dirpf;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
 
@@ -20,21 +18,13 @@ public class AppDbContext : DbContext
     public DbSet<Meta> Metas => Set<Meta>();
     public DbSet<FechamentoPeriodo> FechamentosPeriodo => Set<FechamentoPeriodo>();
     public DbSet<LogEvento> LogsEvento => Set<LogEvento>();
-    public DbSet<AtivoFinanceiro> AtivosFinanceiros => Set<AtivoFinanceiro>();
-    public DbSet<OperacaoAtivo> OperacoesAtivo => Set<OperacaoAtivo>();
-    public DbSet<Provento> Proventos => Set<Provento>();
     public DbSet<ProdutoCesta> ProdutosCesta => Set<ProdutoCesta>();
     public DbSet<LocalCompra> LocaisCompra => Set<LocalCompra>();
     public DbSet<CompraCesta> ComprasCesta => Set<CompraCesta>();
     public DbSet<CompraCestaItem> ItensCompraCesta => Set<CompraCestaItem>();
     public DbSet<Cartao> Cartoes => Set<Cartao>();
     public DbSet<RecargaCartao> RecargasCartao => Set<RecargaCartao>();
-    public DbSet<TituloRendaFixa> TitulosRendaFixa => Set<TituloRendaFixa>();
-    public DbSet<OperacaoRendaFixa> OperacoesRendaFixa => Set<OperacaoRendaFixa>();
     public DbSet<RegraCatalogoComprovante> RegrasCatalogoComprovante => Set<RegraCatalogoComprovante>();
-    public DbSet<RegraFiscal> RegrasFiscais => Set<RegraFiscal>();
-    public DbSet<CodigoDirpf> CodigosDirpf => Set<CodigoDirpf>();
-    public DbSet<IrrfInformado> IrrfInformados => Set<IrrfInformado>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -81,33 +71,6 @@ public class AppDbContext : DbContext
                   .HasForeignKey(t => t.CartaoId)
                   .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(t => t.OperacaoRendaFixa)
-                  .WithMany()
-                  .HasForeignKey(t => t.OperacaoRendaFixaId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasIndex(t => t.OperacaoRendaFixaId)
-                  .IsUnique()
-                  .HasDatabaseName("IX_Transacoes_OperacaoRendaFixaId");
-
-            entity.HasOne(t => t.OperacaoAtivo)
-                  .WithMany()
-                  .HasForeignKey(t => t.OperacaoAtivoId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasIndex(t => t.OperacaoAtivoId)
-                  .IsUnique()
-                  .HasDatabaseName("IX_Transacoes_OperacaoAtivoId");
-
-            entity.HasOne(t => t.Provento)
-                  .WithMany()
-                  .HasForeignKey(t => t.ProventoId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasIndex(t => t.ProventoId)
-                  .IsUnique()
-                  .HasDatabaseName("IX_Transacoes_ProventoId");
-
             entity.HasMany(t => t.Itens)
                   .WithOne(i => i.Transacao)
                   .HasForeignKey(i => i.TransacaoId)
@@ -146,57 +109,6 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<LogEvento>(entity =>
         {
             entity.HasIndex(l => l.CriadoEm);
-        });
-
-        modelBuilder.Entity<AtivoFinanceiro>(entity =>
-        {
-            entity.Property(a => a.Ticker).UseCollation("NOCASE");
-            entity.HasIndex(a => a.Ticker).IsUnique();
-        });
-
-        modelBuilder.Entity<OperacaoAtivo>(entity =>
-        {
-            entity.HasIndex(o => new { o.AtivoId, o.MembroFamiliaId, o.Data });
-
-            entity.HasOne(o => o.Ativo)
-                  .WithMany(a => a.Operacoes)
-                  .HasForeignKey(o => o.AtivoId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasOne(o => o.MembroFamilia)
-                  .WithMany()
-                  .HasForeignKey(o => o.MembroFamiliaId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.Property(o => o.Origem).HasDefaultValue(OrigemOperacaoAtivo.Manual);
-
-            // Várias operações manuais, sem hash, continuam válidas: o único ignora nulos.
-            entity.HasIndex(o => o.HashImportacao)
-                  .IsUnique()
-                  .HasFilter("\"HashImportacao\" IS NOT NULL")
-                  .HasDatabaseName("IX_OperacoesAtivo_HashImportacao");
-        });
-
-        modelBuilder.Entity<Provento>(entity =>
-        {
-            entity.Property(p => p.ValorLiquido).HasPrecision(18, 2);
-            entity.Property(p => p.Origem).HasDefaultValue(OrigemProvento.Manual);
-
-            entity.HasOne(p => p.Ativo)
-                  .WithMany()
-                  .HasForeignKey(p => p.AtivoId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasOne(p => p.MembroFamilia)
-                  .WithMany()
-                  .HasForeignKey(p => p.MembroFamiliaId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            // Vários proventos manuais, sem hash, continuam válidos: o único ignora nulos.
-            entity.HasIndex(p => p.HashImportacao)
-                  .IsUnique()
-                  .HasFilter("\"HashImportacao\" IS NOT NULL")
-                  .HasDatabaseName("IX_Proventos_HashImportacao");
         });
 
         modelBuilder.Entity<ProdutoCesta>(entity =>
@@ -274,36 +186,6 @@ public class AppDbContext : DbContext
                   .OnDelete(DeleteBehavior.Restrict);
         });
 
-        modelBuilder.Entity<TituloRendaFixa>(entity =>
-        {
-            entity.Property(t => t.Codigo).UseCollation("NOCASE");
-            entity.Property(t => t.Corretora).UseCollation("NOCASE");
-            entity.HasIndex(t => new { t.Codigo, t.Corretora })
-                  .IsUnique()
-                  .HasDatabaseName("IX_TitulosRendaFixa_Codigo_Corretora");
-        });
-
-        modelBuilder.Entity<OperacaoRendaFixa>(entity =>
-        {
-            // SQLite guarda decimal como TEXT. A precisão fica no modelo para o cálculo.
-            entity.Property(o => o.Quantidade).HasPrecision(18, 8);
-            entity.Property(o => o.PrecoUnitario).HasPrecision(18, 8);
-            entity.Property(o => o.Valor).HasPrecision(18, 2);
-            entity.Property(o => o.Custos).HasPrecision(18, 2).HasDefaultValue(0m);
-            entity.Property(o => o.IrRetido).HasPrecision(18, 2).HasDefaultValue(0m);
-
-            entity.HasOne(o => o.Titulo)
-                  .WithMany(t => t.Operacoes)
-                  .HasForeignKey(o => o.TituloRendaFixaId)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            // Várias operações manuais, sem hash, continuam válidas: o único ignora nulos.
-            entity.HasIndex(o => o.HashImportacao)
-                  .IsUnique()
-                  .HasFilter("\"HashImportacao\" IS NOT NULL")
-                  .HasDatabaseName("IX_OperacoesRendaFixa_HashImportacao");
-        });
-
         modelBuilder.Entity<RegraCatalogoComprovante>(entity =>
         {
             entity.HasData(new RegraCatalogoComprovante
@@ -313,39 +195,5 @@ public class AppDbContext : DbContext
             });
         });
 
-        modelBuilder.Entity<RegraFiscal>(entity =>
-        {
-            entity.Property(r => r.Codigo).HasMaxLength(40);
-            entity.Property(r => r.Valor).HasPrecision(18, 8);
-            entity.HasIndex(r => new { r.Codigo, r.VigenciaInicio })
-                  .IsUnique()
-                  .HasDatabaseName("IX_RegrasFiscais_Codigo_VigenciaInicio");
-            entity.HasData(CatalogoRegrasFiscais.Linhas());
-        });
-
-        modelBuilder.Entity<CodigoDirpf>(entity =>
-        {
-            entity.Property(c => c.Variante).HasMaxLength(16);
-            entity.Property(c => c.Grupo).HasMaxLength(2);
-            entity.Property(c => c.Codigo).HasMaxLength(2);
-            entity.Property(c => c.Descricao).HasMaxLength(200);
-            entity.HasIndex(c => new { c.Ficha, c.TipoAtivo, c.Variante, c.VigenciaInicio })
-                  .IsUnique()
-                  .HasDatabaseName("IX_CodigosDirpf_Ficha_TipoAtivo_Variante_VigenciaInicio");
-            entity.HasData(CatalogoCodigosDirpf.Linhas());
-        });
-
-        modelBuilder.Entity<IrrfInformado>(entity =>
-        {
-            entity.ToTable("IrrfInformados");
-            entity.Property(i => i.Valor).HasPrecision(18, 2);
-            entity.HasIndex(i => new { i.MembroFamiliaId, i.Ano, i.Mes, i.Cesta })
-                  .IsUnique()
-                  .HasDatabaseName("IX_IrrfInformados_MembroFamiliaId_Ano_Mes_Cesta");
-            entity.HasOne(i => i.MembroFamilia)
-                  .WithMany()
-                  .HasForeignKey(i => i.MembroFamiliaId)
-                  .OnDelete(DeleteBehavior.Restrict);
-        });
     }
 }

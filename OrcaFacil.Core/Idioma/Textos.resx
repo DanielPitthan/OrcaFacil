@@ -1,0 +1,3063 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.Nome" xml:space="preserve">
+    <value>Pro Orçamento</value>
+  </data>
+  <data name="App.Slogan" xml:space="preserve">
+    <value>Clareza sobre o seu dinheiro.</value>
+  </data>
+  <data name="Wizard.Saudacao" xml:space="preserve">
+    <value>Bem-vindo</value>
+  </data>
+  <data name="Boot.Preparando" xml:space="preserve">
+    <value>Preparando o {0}…</value>
+  </data>
+  <data name="Boot.PreparandoDetalhe" xml:space="preserve">
+    <value>Estamos organizando seus lançamentos. Seus dados permanecem no aparelho.</value>
+  </data>
+  <data name="Boot.FalhaTitulo" xml:space="preserve">
+    <value>Não foi possível abrir seus dados</value>
+  </data>
+  <data name="Boot.FalhaDetalhe" xml:space="preserve">
+    <value>O arquivo orcafacil.db continua no aparelho. Nenhum lançamento foi apagado e nenhum dado fictício foi criado.</value>
+  </data>
+  <data name="Boot.AtualizarTitulo" xml:space="preserve">
+    <value>Atualize o {0}</value>
+  </data>
+  <data name="Boot.AtualizarDetalhe" xml:space="preserve">
+    <value>Os dados neste aparelho são de uma versão mais nova do aplicativo. Atualize o {0} para abri-los. Nenhum arquivo foi apagado e nenhum dado novo foi criado.</value>
+  </data>
+  <data name="Boot.Etapa" xml:space="preserve">
+    <value>Etapa: {0}</value>
+  </data>
+  <data name="Boot.ErroSemMensagem" xml:space="preserve">
+    <value>Erro sem mensagem.</value>
+  </data>
+  <data name="Boot.LogGravado" xml:space="preserve">
+    <value>O erro completo foi gravado na pasta de logs do aplicativo.</value>
+  </data>
+  <data name="Boot.TentarNovamente" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="Boot.TentandoNovamente" xml:space="preserve">
+    <value>Tentando de novo…</value>
+  </data>
+  <data name="Wizard.Titulo" xml:space="preserve">
+    <value>Bem-vindo ao {0}</value>
+  </data>
+  <data name="Wizard.Subtitulo" xml:space="preserve">
+    <value>Vamos configurar o essencial. Leva menos de um minuto.</value>
+  </data>
+  <data name="Wizard.Idioma" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Wizard.IdiomaObrigatorio" xml:space="preserve">
+    <value>Escolha o idioma para continuar.</value>
+  </data>
+  <data name="Wizard.Tema" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Wizard.Moeda" xml:space="preserve">
+    <value>Moeda</value>
+  </data>
+  <data name="Wizard.Notificacoes" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="Wizard.NotificacoesDetalhe" xml:space="preserve">
+    <value>Lembretes de despesas a pagar.</value>
+  </data>
+  <data name="Wizard.Foto" xml:space="preserve">
+    <value>Foto do perfil</value>
+  </data>
+  <data name="Wizard.Pular" xml:space="preserve">
+    <value>Pular</value>
+  </data>
+  <data name="Wizard.Continuar" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Tema.Claro" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Tema.Escuro" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="Tema.Automatico" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Comum.Salvar" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Comum.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Comum.Excluir" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="Comum.AbrirMenu" xml:space="preserve">
+    <value>Abrir menu</value>
+  </data>
+  <data name="Comum.TirarSelfie" xml:space="preserve">
+    <value>Tirar selfie</value>
+  </data>
+  <data name="Comum.Galeria" xml:space="preserve">
+    <value>Galeria</value>
+  </data>
+  <data name="Comum.FotoAtualizada" xml:space="preserve">
+    <value>Foto atualizada</value>
+  </data>
+  <data name="Menu.Inicio" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="Menu.Lancamentos" xml:space="preserve">
+    <value>Lançamentos</value>
+  </data>
+  <data name="Menu.Cesta" xml:space="preserve">
+    <value>Cesta Básica</value>
+  </data>
+  <data name="Menu.Cartoes" xml:space="preserve">
+    <value>Cartões</value>
+  </data>
+  <data name="Menu.Categorias" xml:space="preserve">
+    <value>Categorias</value>
+  </data>
+  <data name="Menu.Orcamento" xml:space="preserve">
+    <value>Orçamento Mensal</value>
+  </data>
+  <data name="Menu.Metas" xml:space="preserve">
+    <value>Metas de Economia</value>
+  </data>
+  <data name="Menu.Relatorios" xml:space="preserve">
+    <value>Relatórios</value>
+  </data>
+  <data name="Menu.Perfil" xml:space="preserve">
+    <value>Meu Perfil</value>
+  </data>
+  <data name="Menu.Configuracoes" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Menu.Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Menu.Sobre" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="Config.Titulo" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Config.Idioma" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Config.Moeda" xml:space="preserve">
+    <value>Moeda</value>
+  </data>
+  <data name="Config.MoedaOutro" xml:space="preserve">
+    <value>Outro símbolo</value>
+  </data>
+  <data name="Config.MoedaAplicar" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="Config.MoedaInvalida" xml:space="preserve">
+    <value>Use de 1 a 5 caracteres, sem número, vírgula ou ponto.</value>
+  </data>
+  <data name="Moeda.Real" xml:space="preserve">
+    <value>Real</value>
+  </data>
+  <data name="Moeda.Dolar" xml:space="preserve">
+    <value>Dólar</value>
+  </data>
+  <data name="Moeda.Euro" xml:space="preserve">
+    <value>Euro</value>
+  </data>
+  <data name="Config.Tema" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Config.AbaNotificacoes" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="Config.AbaArmazenamento" xml:space="preserve">
+    <value>Armazenamento</value>
+  </data>
+  <data name="Config.AbaIA" xml:space="preserve">
+    <value>IA</value>
+  </data>
+  <data name="Config.NotificacoesAtivas" xml:space="preserve">
+    <value>Ativar notificações de despesas</value>
+  </data>
+  <data name="Config.SomAtivo" xml:space="preserve">
+    <value>Emitir som na notificação</value>
+  </data>
+  <data name="Config.QuandoAvisar" xml:space="preserve">
+    <value>Quando avisar sobre despesas não pagas</value>
+  </data>
+  <data name="Config.AvisoHorario" xml:space="preserve">
+    <value>Os avisos são disparados às 09:00.</value>
+  </data>
+  <data name="Config.PrazoTresAntes" xml:space="preserve">
+    <value>3 dias antes do vencimento</value>
+  </data>
+  <data name="Config.PrazoUmAntes" xml:space="preserve">
+    <value>1 dia antes do vencimento</value>
+  </data>
+  <data name="Config.PrazoNoDia" xml:space="preserve">
+    <value>No dia do vencimento</value>
+  </data>
+  <data name="Config.PrazoUmDepois" xml:space="preserve">
+    <value>1 dia depois do vencimento</value>
+  </data>
+  <data name="Config.PrazoVencidas" xml:space="preserve">
+    <value>Diariamente enquanto estiver vencida (até 7 dias)</value>
+  </data>
+  <data name="Config.Salvas" xml:space="preserve">
+    <value>Configurações salvas</value>
+  </data>
+  <data name="Leitura.SemUrlModeloOuChave" xml:space="preserve">
+    <value>Falta a URL, o modelo ou a chave. Abra a aba IA.</value>
+  </data>
+  <data name="Leitura.ModeloSemVisao" xml:space="preserve">
+    <value>Este modelo não lê imagens. Troque o modelo na aba IA.</value>
+  </data>
+  <data name="Leitura.AbrirIA" xml:space="preserve">
+    <value>Abrir IA</value>
+  </data>
+  <data name="Painel.SaldoMes" xml:space="preserve">
+    <value>Saldo do mês</value>
+  </data>
+  <data name="Painel.SaldoAcumulado" xml:space="preserve">
+    <value>Saldo acumulado</value>
+  </data>
+  <data name="Painel.ReceitaComprometida" xml:space="preserve">
+    <value>{0}% da receita comprometida</value>
+  </data>
+  <data name="Painel.DespesasPagas" xml:space="preserve">
+    <value>{0}% das despesas pagas</value>
+  </data>
+  <data name="Painel.ResumoAcessivel" xml:space="preserve">
+    <value>{0} {1}. Receitas {2}. Despesas {3}.</value>
+  </data>
+  <data name="Painel.NoLimiteUm" xml:space="preserve">
+    <value>1 no limite</value>
+  </data>
+  <data name="Painel.NoLimite" xml:space="preserve">
+    <value>{0} no limite</value>
+  </data>
+  <data name="Painel.OrcamentoNoLimiteUm" xml:space="preserve">
+    <value>1 orçamento no limite</value>
+  </data>
+  <data name="Painel.OrcamentosNoLimite" xml:space="preserve">
+    <value>{0} orçamentos no limite</value>
+  </data>
+  <data name="Painel.Acima" xml:space="preserve">
+    <value>{0} acima</value>
+  </data>
+  <data name="Painel.Restam" xml:space="preserve">
+    <value>restam {0}</value>
+  </data>
+  <data name="Painel.DetalheOrcamento" xml:space="preserve">
+    <value>{0} de {1} · {2}</value>
+  </data>
+  <data name="Painel.ChipEstourou" xml:space="preserve">
+    <value>{0} · estourou</value>
+  </data>
+  <data name="Painel.AlertaEstourou" xml:space="preserve">
+    <value>{0} estourou ({1})</value>
+  </data>
+  <data name="Painel.AlertaEm" xml:space="preserve">
+    <value>{0} em {1}</value>
+  </data>
+  <data name="Painel.SemDespesasCategoria" xml:space="preserve">
+    <value>Sem despesas por categoria.</value>
+  </data>
+  <data name="Painel.DespesasPorCategoria" xml:space="preserve">
+    <value>Despesas por categoria.</value>
+  </data>
+  <data name="Painel.OutraCategoria" xml:space="preserve">
+    <value>Outras {0} categoria</value>
+  </data>
+  <data name="Painel.OutrasCategorias" xml:space="preserve">
+    <value>Outras {0} categorias</value>
+  </data>
+  <data name="Painel.SemLancamentosMeses" xml:space="preserve">
+    <value>Sem lançamentos nos últimos meses.</value>
+  </data>
+  <data name="Painel.ReceitasEDespesas" xml:space="preserve">
+    <value>Receitas e despesas.</value>
+  </data>
+  <data name="Painel.LinhaMesAcessivel" xml:space="preserve">
+    <value>{0}: receitas {1}, despesas {2}.</value>
+  </data>
+  <data name="Painel.SemLancamentosEm" xml:space="preserve">
+    <value>Sem lançamentos em {0}</value>
+  </data>
+  <data name="Painel.SemLancamentosDeA" xml:space="preserve">
+    <value>Sem lançamentos de {0} a {1}</value>
+  </data>
+  <data name="Leitura.Carregando" xml:space="preserve">
+    <value>Lendo o comprovante…</value>
+  </data>
+  <data name="Leitura.CarregandoFoto" xml:space="preserve">
+    <value>Lendo a foto {0} de {1}…</value>
+  </data>
+  <data name="Leitura.IlegivelOuSemItens" xml:space="preserve">
+    <value>O comprovante está ilegível ou não tem itens.</value>
+  </data>
+  <data name="Leitura.PreviaASeguir" xml:space="preserve">
+    <value>A prévia editável vem a seguir.</value>
+  </data>
+  <data name="Leitura.AvisoPrivacidade" xml:space="preserve">
+    <value>Aviso, seus dados serão enviados para um provedor externo.</value>
+  </data>
+  <data name="Leitura.FotoInvalida" xml:space="preserve">
+    <value>Não foi possível ler essa foto.</value>
+  </data>
+  <data name="Leitura.FotoGrandeDemais" xml:space="preserve">
+    <value>A foto ficou grande demais. Escolha outra.</value>
+  </data>
+  <data name="Leitura.FormatoNaoConvertido" xml:space="preserve">
+    <value>Não foi possível converter essa foto para JPEG. A leitura não foi enviada.</value>
+  </data>
+  <data name="Leitura.FotoAcimaDoTeto" xml:space="preserve">
+    <value>A foto passa de {0} MB. A leitura não foi enviada.</value>
+  </data>
+  <data name="Leitura.ResumoItensUm" xml:space="preserve">
+    <value>1 item</value>
+  </data>
+  <data name="Leitura.ResumoItens" xml:space="preserve">
+    <value>{0} itens</value>
+  </data>
+  <data name="Leitura.TotalCupomDivergente" xml:space="preserve">
+    <value>Total do cupom {0}. Soma das linhas {1}.</value>
+  </data>
+  <data name="Leitura.Total" xml:space="preserve">
+    <value>Total {0}.</value>
+  </data>
+  <data name="Leitura.NaoAutorizado" xml:space="preserve">
+    <value>A chave da API foi recusada.</value>
+  </data>
+  <data name="Leitura.SemPermissao" xml:space="preserve">
+    <value>A chave foi aceita, mas não tem permissão para este uso. Confira sua conta no provedor.</value>
+  </data>
+  <data name="Leitura.Limite" xml:space="preserve">
+    <value>O provedor limitou o uso agora.</value>
+  </data>
+  <data name="Leitura.Sobrecarga" xml:space="preserve">
+    <value>O provedor está sobrecarregado agora.</value>
+  </data>
+  <data name="Leitura.Timeout" xml:space="preserve">
+    <value>A leitura demorou demais e foi interrompida.</value>
+  </data>
+  <data name="Leitura.PedidoInvalido" xml:space="preserve">
+    <value>O pedido foi recusado.</value>
+  </data>
+  <data name="Leitura.ChaveNaoInformada" xml:space="preserve">
+    <value>Informe a chave da API.</value>
+  </data>
+  <data name="Leitura.UrlNaoInformada" xml:space="preserve">
+    <value>Informe a URL da API.</value>
+  </data>
+  <data name="Leitura.ModeloNaoInformado" xml:space="preserve">
+    <value>Informe o modelo.</value>
+  </data>
+  <data name="Leitura.UrlInvalida" xml:space="preserve">
+    <value>A URL da API precisa ser https, sem usuário nem parâmetros.</value>
+  </data>
+  <data name="Leitura.RespostaInvalida" xml:space="preserve">
+    <value>A resposta veio fora do formato esperado.</value>
+  </data>
+  <data name="Leitura.RespostaCortada" xml:space="preserve">
+    <value>A resposta foi cortada por limite de tokens.</value>
+  </data>
+  <data name="Leitura.SemRede" xml:space="preserve">
+    <value>Não foi possível conectar ao provedor.</value>
+  </data>
+  <data name="Leitura.Falha" xml:space="preserve">
+    <value>O provedor não concluiu a leitura.</value>
+  </data>
+  <data name="Leitura.ConexaoOk" xml:space="preserve">
+    <value>A conexão com o provedor foi estabelecida.</value>
+  </data>
+  <data name="Planilha.ErroGenerica" xml:space="preserve">
+    <value>Não foi possível exportar a planilha. Tente de novo.</value>
+  </data>
+  <data name="Planilha.ErroCompartilhamento" xml:space="preserve">
+    <value>Não foi possível compartilhar a planilha. Tente de novo.</value>
+  </data>
+  <data name="Planilha.ProntaParaCompartilhar" xml:space="preserve">
+    <value>Arquivo pronto para compartilhar.</value>
+  </data>
+  <data name="Comum.MaximoErro" xml:space="preserve">
+    <value>O máximo é {0}.</value>
+  </data>
+  <data name="Foto.TituloSelfie" xml:space="preserve">
+    <value>Tirar selfie</value>
+  </data>
+  <data name="Foto.TituloGaleria" xml:space="preserve">
+    <value>Escolher foto</value>
+  </data>
+  <data name="Foto.TituloLerComprovante" xml:space="preserve">
+    <value>Ler comprovante</value>
+  </data>
+  <data name="Foto.TituloEscolherComprovante" xml:space="preserve">
+    <value>Escolher comprovante</value>
+  </data>
+  <data name="Foto.SemCaptura" xml:space="preserve">
+    <value>Este dispositivo não suporta captura de fotos.</value>
+  </data>
+  <data name="Foto.CameraNegada" xml:space="preserve">
+    <value>Permissão de câmera negada.</value>
+  </data>
+  <data name="Foto.Ilegivel" xml:space="preserve">
+    <value>Não foi possível ler a foto.</value>
+  </data>
+  <data name="Foto.NaoEncontrada" xml:space="preserve">
+    <value>Foto não encontrada.</value>
+  </data>
+  <data name="Foto.AcimaDoTeto" xml:space="preserve">
+    <value>A foto passa de {0} MB. Escolha outra.</value>
+  </data>
+  <data name="Erro.LinhaRepetidaFatura" xml:space="preserve">
+    <value>A linha {0} repete um item já lançado nesta fatura. Nada foi importado.</value>
+  </data>
+  <data name="Erro.LinhaNaoImportada" xml:space="preserve">
+    <value>A linha {0} não pode ser importada. Nada foi importado.</value>
+  </data>
+  <data name="Erro.TextoMaximo" xml:space="preserve">
+    <value>O texto pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="Erro.ProdutoInativo" xml:space="preserve">
+    <value>O produto {0} está inativo.</value>
+  </data>
+  <data name="Erro.InformePrecoDe" xml:space="preserve">
+    <value>Informe o preço de {0}.</value>
+  </data>
+  <data name="Erro.SaldoInsuficiente" xml:space="preserve">
+    <value>Saldo insuficiente no cartão {0} (disponível: {1}). Recarregue o cartão antes de usar esse valor.</value>
+  </data>
+  <data name="Erro.DescritivoMaximo" xml:space="preserve">
+    <value>O descritivo pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="Erro.ArquivoComErros" xml:space="preserve">
+    <value>O arquivo tem linhas com erro. Nada foi importado.</value>
+  </data>
+  <data name="Erro.CategoriaSemItensFatura" xml:space="preserve">
+    <value>Esta categoria não permite itens na fatura.</value>
+  </data>
+  <data name="Erro.LancamentoNaoEncontrado" xml:space="preserve">
+    <value>Lançamento não encontrado.</value>
+  </data>
+  <data name="Erro.TipoBeneficio" xml:space="preserve">
+    <value>Selecione o tipo do benefício.</value>
+  </data>
+  <data name="Erro.CartaoNomeDuplicado" xml:space="preserve">
+    <value>Já existe um cartão com esse nome.</value>
+  </data>
+  <data name="Erro.CartaoNaoEncontrado" xml:space="preserve">
+    <value>Cartão não encontrado.</value>
+  </data>
+  <data name="Erro.CartaoComMovimentos" xml:space="preserve">
+    <value>Este cartão já tem movimentos e não pode mudar entre Crédito e Benefício.</value>
+  </data>
+  <data name="Erro.CartaoNaoExcluivel" xml:space="preserve">
+    <value>Este cartão já tem compras, recargas ou faturas e não pode ser excluído. Inative-o para ocultá-lo.</value>
+  </data>
+  <data name="Erro.DataRecarga" xml:space="preserve">
+    <value>Informe a data da recarga.</value>
+  </data>
+  <data name="Erro.ValorRecarga" xml:space="preserve">
+    <value>Informe um valor de recarga maior que zero.</value>
+  </data>
+  <data name="Erro.RecargaSoBeneficio" xml:space="preserve">
+    <value>Apenas cartões de benefício podem receber recarga.</value>
+  </data>
+  <data name="Erro.CartaoInativo" xml:space="preserve">
+    <value>Este cartão está inativo.</value>
+  </data>
+  <data name="Erro.RecargaNaoEncontrada" xml:space="preserve">
+    <value>Recarga não encontrada.</value>
+  </data>
+  <data name="Erro.RecargaComSaldoUsado" xml:space="preserve">
+    <value>Não é possível excluir esta recarga porque parte do saldo já foi usada em compras.</value>
+  </data>
+  <data name="Erro.QuatroDigitos" xml:space="preserve">
+    <value>Informe exatamente os 4 últimos números do cartão.</value>
+  </data>
+  <data name="Erro.ItemNaoEncontrado" xml:space="preserve">
+    <value>Item não encontrado.</value>
+  </data>
+  <data name="Erro.EstornoEdicaoCaminho" xml:space="preserve">
+    <value>Só um estorno pode ser editado por este caminho.</value>
+  </data>
+  <data name="Erro.EstornoAlteraTotal" xml:space="preserve">
+    <value>Só um estorno altera o total da fatura ao ser excluído.</value>
+  </data>
+  <data name="Erro.CategoriaItemInvalida" xml:space="preserve">
+    <value>Categoria do item inválida.</value>
+  </data>
+  <data name="Erro.SelecioneCategoriaProduto" xml:space="preserve">
+    <value>Selecione a categoria do produto.</value>
+  </data>
+  <data name="Erro.ProdutoNaoEncontrado" xml:space="preserve">
+    <value>Produto não encontrado.</value>
+  </data>
+  <data name="Erro.ProdutoNaoExcluivel" xml:space="preserve">
+    <value>Este produto já entrou em compras e não pode ser excluído. Inative-o para ocultá-lo das próximas cestas.</value>
+  </data>
+  <data name="Erro.LocalNomeDuplicado" xml:space="preserve">
+    <value>Já existe um local com esse nome.</value>
+  </data>
+  <data name="Erro.LocalNaoEncontrado" xml:space="preserve">
+    <value>Local não encontrado.</value>
+  </data>
+  <data name="Erro.LocalNaoExcluivel" xml:space="preserve">
+    <value>Este local já tem compras e não pode ser excluído. Inative-o para ocultá-lo das próximas cestas.</value>
+  </data>
+  <data name="Erro.DataCompra" xml:space="preserve">
+    <value>Informe a data da compra.</value>
+  </data>
+  <data name="Erro.SelecioneLocalCompra" xml:space="preserve">
+    <value>Selecione o local da compra.</value>
+  </data>
+  <data name="Erro.LocalInativo" xml:space="preserve">
+    <value>Este local está inativo.</value>
+  </data>
+  <data name="Erro.CompraSemProdutos" xml:space="preserve">
+    <value>Inclua ao menos um produto na compra.</value>
+  </data>
+  <data name="Erro.ProdutoDaCompraSumiu" xml:space="preserve">
+    <value>Um dos produtos da compra não existe mais.</value>
+  </data>
+  <data name="Erro.InformeNomeProduto" xml:space="preserve">
+    <value>Informe o nome do produto.</value>
+  </data>
+  <data name="Erro.RepositorioCartoesAusente" xml:space="preserve">
+    <value>Repositório de cartões não configurado.</value>
+  </data>
+  <data name="Erro.SelecioneCartaoBeneficio" xml:space="preserve">
+    <value>Selecione o cartão de benefício.</value>
+  </data>
+  <data name="Erro.CartaoNaoEhBeneficio" xml:space="preserve">
+    <value>O cartão selecionado não é um cartão de benefício.</value>
+  </data>
+  <data name="Erro.SelecioneCartaoCredito" xml:space="preserve">
+    <value>Selecione o cartão de crédito.</value>
+  </data>
+  <data name="Erro.CartaoNaoEhCredito" xml:space="preserve">
+    <value>O cartão selecionado não é um cartão de crédito.</value>
+  </data>
+  <data name="Erro.NomeMaximo80" xml:space="preserve">
+    <value>O nome pode ter no máximo 80 caracteres.</value>
+  </data>
+  <data name="Erro.CompraNaoAceitaProdutos" xml:space="preserve">
+    <value>A compra não aceita os produtos novos.</value>
+  </data>
+  <data name="Erro.CompraNaoEncontrada" xml:space="preserve">
+    <value>Compra não encontrada.</value>
+  </data>
+  <data name="Erro.ItemVinculadoEstorno" xml:space="preserve">
+    <value>O item da fatura vinculado à compra não pode ser um estorno.</value>
+  </data>
+  <data name="Erro.FaturaNaoEncontrada" xml:space="preserve">
+    <value>A fatura escolhida não foi encontrada.</value>
+  </data>
+  <data name="Erro.FaturaOutroCartao" xml:space="preserve">
+    <value>A fatura escolhida pertence a outro cartão.</value>
+  </data>
+  <data name="Erro.CategoriaNaoEncontrada" xml:space="preserve">
+    <value>Categoria não encontrada.</value>
+  </data>
+  <data name="Erro.SemCadastroEmAndamento" xml:space="preserve">
+    <value>Não há cadastro em andamento.</value>
+  </data>
+  <data name="Erro.LinhaForaDaPrevia" xml:space="preserve">
+    <value>A linha não está na prévia.</value>
+  </data>
+  <data name="Erro.DescricaoItensFatura" xml:space="preserve">
+    <value>Informe a descrição de cada item da fatura.</value>
+  </data>
+  <data name="Erro.ItemFaturaValorZero" xml:space="preserve">
+    <value>Cada item da fatura precisa de um valor maior que zero.</value>
+  </data>
+  <data name="Erro.EstornoSoAvulso" xml:space="preserve">
+    <value>Estorno só pode ser avulso.</value>
+  </data>
+  <data name="Erro.CategoriaItensFatura" xml:space="preserve">
+    <value>Selecione a categoria de cada item da fatura.</value>
+  </data>
+  <data name="Erro.ItemCategoriaIgualFatura" xml:space="preserve">
+    <value>O item precisa de uma categoria diferente da fatura.</value>
+  </data>
+  <data name="Erro.Parcelas" xml:space="preserve">
+    <value>Informe a parcela atual e o total de parcelas.</value>
+  </data>
+  <data name="Erro.PagamentoNegativo" xml:space="preserve">
+    <value>Os valores do pagamento não podem ser negativos.</value>
+  </data>
+  <data name="Erro.PagamentoSoma" xml:space="preserve">
+    <value>Dinheiro e cartão de crédito precisam somar o saldo da compra.</value>
+  </data>
+  <data name="Erro.BeneficioNegativo" xml:space="preserve">
+    <value>O valor do benefício não pode ser negativo.</value>
+  </data>
+  <data name="Erro.BeneficioMaiorQueTotal" xml:space="preserve">
+    <value>O benefício não pode ser maior que o total da cesta.</value>
+  </data>
+  <data name="Erro.TipoCartaoBeneficio" xml:space="preserve">
+    <value>Informe o tipo do cartão de benefício.</value>
+  </data>
+  <data name="Erro.InformePrecoItem" xml:space="preserve">
+    <value>Informe o preço do item.</value>
+  </data>
+  <data name="Perfil.FotoAlt" xml:space="preserve">
+    <value>Foto do perfil</value>
+  </data>
+  <data name="Perfil.Ola" xml:space="preserve">
+    <value>Olá, {0}</value>
+  </data>
+  <data name="Perfil.VerMeuPerfil" xml:space="preserve">
+    <value>Ver meu perfil</value>
+  </data>
+  <data name="Perfil.UsuarioPadrao" xml:space="preserve">
+    <value>usuário</value>
+  </data>
+  <data name="Perfil.Girar" xml:space="preserve">
+    <value>Girar</value>
+  </data>
+  <data name="Perfil.Remover" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Perfil.Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Perfil.Apelido" xml:space="preserve">
+    <value>Apelido (como prefere ser chamado)</value>
+  </data>
+  <data name="Perfil.FotoGirada" xml:space="preserve">
+    <value>Foto girada</value>
+  </data>
+  <data name="Perfil.FotoRemovida" xml:space="preserve">
+    <value>Foto removida</value>
+  </data>
+  <data name="Perfil.InformeNome" xml:space="preserve">
+    <value>Informe seu nome</value>
+  </data>
+  <data name="Perfil.Salvo" xml:space="preserve">
+    <value>Perfil salvo</value>
+  </data>
+  <data name="Comp.Receitas" xml:space="preserve">
+    <value>Receitas</value>
+  </data>
+  <data name="Comp.Despesas" xml:space="preserve">
+    <value>Despesas</value>
+  </data>
+  <data name="Comp.Pagas" xml:space="preserve">
+    <value>Pagas</value>
+  </data>
+  <data name="Comp.APagar" xml:space="preserve">
+    <value>A pagar</value>
+  </data>
+  <data name="Comp.Saldo" xml:space="preserve">
+    <value>Saldo</value>
+  </data>
+  <data name="Comp.Sobra" xml:space="preserve">
+    <value>Sobra</value>
+  </data>
+  <data name="Comp.Deficit" xml:space="preserve">
+    <value>Déficit</value>
+  </data>
+  <data name="Comp.SobraDoMes" xml:space="preserve">
+    <value>Sobra do mês</value>
+  </data>
+  <data name="Comp.ResumoDoMes" xml:space="preserve">
+    <value>Resumo do mês</value>
+  </data>
+  <data name="Comp.EvolucaoDoMes" xml:space="preserve">
+    <value>Evolução do mês</value>
+  </data>
+  <data name="Comp.Hoje" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="Comp.SeriesDoGrafico" xml:space="preserve">
+    <value>Séries do gráfico</value>
+  </data>
+  <data name="Comp.TracejadoPrevistos" xml:space="preserve">
+    <value>Tracejado = lançamentos previstos após hoje</value>
+  </data>
+  <data name="Comp.NovoLancamento" xml:space="preserve">
+    <value>Novo lançamento</value>
+  </data>
+  <data name="Comp.NenhumLancamentoEm" xml:space="preserve">
+    <value>Nenhum lançamento em {0}</value>
+  </data>
+  <data name="Comp.NenhumLancamentoFiltros" xml:space="preserve">
+    <value>Nenhum lançamento com esses filtros</value>
+  </data>
+  <data name="Comp.MesFechado" xml:space="preserve">
+    <value>Este mês está fechado</value>
+  </data>
+  <data name="Comp.NenhumOrcamentoLimite" xml:space="preserve">
+    <value>Nenhum orçamento no limite</value>
+  </data>
+  <data name="Comp.OutrasCores" xml:space="preserve">
+    <value>Outras cores</value>
+  </data>
+  <data name="Comp.OutrasCoresAria" xml:space="preserve">
+    <value>Outras cores, {0}</value>
+  </data>
+  <data name="Comp.PeriodoResumo" xml:space="preserve">
+    <value>Período do resumo</value>
+  </data>
+  <data name="Comp.EsteMes" xml:space="preserve">
+    <value>Este mês</value>
+  </data>
+  <data name="Comp.DesdeOInicio" xml:space="preserve">
+    <value>Desde o início</value>
+  </data>
+  <data name="Comp.FiltrarLancamentos" xml:space="preserve">
+    <value>Filtrar lançamentos</value>
+  </data>
+  <data name="Comp.FiltrarPorCategoria" xml:space="preserve">
+    <value>Filtrar por categoria</value>
+  </data>
+  <data name="Comp.FecharFiltroCategoria" xml:space="preserve">
+    <value>Fechar filtro de categoria</value>
+  </data>
+  <data name="Comp.NenhumaCategoriaCadastrada" xml:space="preserve">
+    <value>Nenhuma categoria cadastrada</value>
+  </data>
+  <data name="Comp.Limpar" xml:space="preserve">
+    <value>Limpar</value>
+  </data>
+  <data name="Comp.Concluir" xml:space="preserve">
+    <value>Concluir</value>
+  </data>
+  <data name="Comp.NadaPorAqui" xml:space="preserve">
+    <value>Nada por aqui ainda</value>
+  </data>
+  <data name="Comp.Fechar" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Comp.Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Comp.Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Comp.Adicionar" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="Comp.AdicionarOutro" xml:space="preserve">
+    <value>Adicionar outro</value>
+  </data>
+  <data name="Comp.AbrirMenuAcoes" xml:space="preserve">
+    <value>Abrir menu de ações</value>
+  </data>
+  <data name="Comp.CamposDerivados" xml:space="preserve">
+    <value>Campos derivados</value>
+  </data>
+  <data name="Comp.ProgressoDetalhamento" xml:space="preserve">
+    <value>Progresso do detalhamento</value>
+  </data>
+  <data name="Comp.Selecao" xml:space="preserve">
+    <value>Seleção</value>
+  </data>
+  <data name="Comp.SemDespesasPeriodo" xml:space="preserve">
+    <value>Sem despesas neste período</value>
+  </data>
+  <data name="Comp.DespesasPorCategoria" xml:space="preserve">
+    <value>Despesas por categoria</value>
+  </data>
+  <data name="Comp.MesReferencia" xml:space="preserve">
+    <value>Mês de referência</value>
+  </data>
+  <data name="Comp.MesAnterior" xml:space="preserve">
+    <value>Mês anterior</value>
+  </data>
+  <data name="Comp.Aberto" xml:space="preserve">
+    <value>Aberto</value>
+  </data>
+  <data name="Comp.Fechado" xml:space="preserve">
+    <value>Fechado</value>
+  </data>
+  <data name="Comp.ProximoMes" xml:space="preserve">
+    <value>Próximo mês</value>
+  </data>
+  <data name="Comp.Pago" xml:space="preserve">
+    <value>Pago</value>
+  </data>
+  <data name="Comp.EditarFatura" xml:space="preserve">
+    <value>Editar fatura {0}</value>
+  </data>
+  <data name="Comp.EditarLancamento" xml:space="preserve">
+    <value>Editar lançamento {0}</value>
+  </data>
+  <data name="Comp.MarcarItem" xml:space="preserve">
+    <value>Marcar item</value>
+  </data>
+  <data name="Comp.Editar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Comp.Remover" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Comp.NenhumItem" xml:space="preserve">
+    <value>Nenhum item ainda. Inclua um por vez.</value>
+  </data>
+  <data name="Comp.AdicionarItem" xml:space="preserve">
+    <value>Adicionar item</value>
+  </data>
+  <data name="Comp.Estorno" xml:space="preserve">
+    <value>Estorno</value>
+  </data>
+  <data name="Comp.ImportarCsv" xml:space="preserve">
+    <value>Importar CSV</value>
+  </data>
+  <data name="Comp.AcoesDe" xml:space="preserve">
+    <value>Ações de {0}</value>
+  </data>
+  <data name="Comp.AcoesDeComplemento" xml:space="preserve">
+    <value>Ações de {0}, {1}</value>
+  </data>
+  <data name="Comp.ValorDeLimite" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Comp.TemCerteza" xml:space="preserve">
+    <value>Tem certeza?</value>
+  </data>
+  <data name="Comp.SemLancamentosNestesMeses" xml:space="preserve">
+    <value>Sem lançamentos nestes meses</value>
+  </data>
+  <data name="Comp.ReceitasEDespesas" xml:space="preserve">
+    <value>Receitas e despesas</value>
+  </data>
+  <data name="Grafico.ReceitasRealizadas" xml:space="preserve">
+    <value>Receitas realizadas</value>
+  </data>
+  <data name="Grafico.ReceitasPrevistas" xml:space="preserve">
+    <value>Receitas previstas</value>
+  </data>
+  <data name="Grafico.DespesasRealizadas" xml:space="preserve">
+    <value>Despesas realizadas</value>
+  </data>
+  <data name="Grafico.DespesasPrevistas" xml:space="preserve">
+    <value>Despesas previstas</value>
+  </data>
+  <data name="Grafico.SaldoRealizado" xml:space="preserve">
+    <value>Saldo realizado</value>
+  </data>
+  <data name="Grafico.SaldoPrevisto" xml:space="preserve">
+    <value>Saldo previsto</value>
+  </data>
+  <data name="Grafico.ResumoComprometido" xml:space="preserve">
+    <value>{0}% da receita comprometida · {1}% das despesas pagas</value>
+  </data>
+  <data name="Grafico.RecolherGrafico" xml:space="preserve">
+    <value>Recolher gráfico</value>
+  </data>
+  <data name="Grafico.MostrarGrafico" xml:space="preserve">
+    <value>Mostrar gráfico</value>
+  </data>
+  <data name="Grafico.SemReceitasMes" xml:space="preserve">
+    <value>Sem receitas lançadas no mês</value>
+  </data>
+  <data name="Grafico.SemLancamentosGrafico" xml:space="preserve">
+    <value>Sem lançamentos para montar o gráfico.</value>
+  </data>
+  <data name="Grafico.SemDadosSuficientes" xml:space="preserve">
+    <value>Sem dados suficientes ainda</value>
+  </data>
+  <data name="Home.TentarDeNovo" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="Home.Orcamentos" xml:space="preserve">
+    <value>Orçamentos</value>
+  </data>
+  <data name="Home.DespesasPorCategoria" xml:space="preserve">
+    <value>Despesas por categoria</value>
+  </data>
+  <data name="Home.ReceitasXDespesas" xml:space="preserve">
+    <value>Receitas × despesas</value>
+  </data>
+  <data name="Home.MetasEconomia" xml:space="preserve">
+    <value>Metas de economia</value>
+  </data>
+  <data name="Home.NenhumaMeta" xml:space="preserve">
+    <value>Nenhuma meta cadastrada</value>
+  </data>
+  <data name="Home.ErroCarregar" xml:space="preserve">
+    <value>Não foi possível carregar o dashboard.</value>
+  </data>
+  <data name="Comum.Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Comum.Icone" xml:space="preserve">
+    <value>Ícone</value>
+  </data>
+  <data name="Comum.OcultarValores" xml:space="preserve">
+    <value>Ocultar valores</value>
+  </data>
+  <data name="Comum.MostrarValores" xml:space="preserve">
+    <value>Mostrar valores</value>
+  </data>
+  <data name="Lanc.NovoLancamento" xml:space="preserve">
+    <value>Novo lançamento</value>
+  </data>
+  <data name="Lanc.Descricao" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="Lanc.BuscarDescricao" xml:space="preserve">
+    <value>Buscar por descrição</value>
+  </data>
+  <data name="Lanc.Carregando" xml:space="preserve">
+    <value>Carregando lançamentos</value>
+  </data>
+  <data name="Lanc.AvisoContagem" xml:space="preserve">
+    <value>{0} despesas com aviso</value>
+  </data>
+  <data name="Lanc.AcoesMes" xml:space="preserve">
+    <value>Ações do mês</value>
+  </data>
+  <data name="Lanc.TrazerMesAnterior" xml:space="preserve">
+    <value>Trazer mês anterior</value>
+  </data>
+  <data name="Lanc.ReabrirMes" xml:space="preserve">
+    <value>Reabrir mês</value>
+  </data>
+  <data name="Lanc.FecharMes" xml:space="preserve">
+    <value>Fechar mês</value>
+  </data>
+  <data name="Lanc.MaisDespesas" xml:space="preserve">
+    <value>e mais {0} despesa(s)...</value>
+  </data>
+  <data name="Lanc.FiltrarTipo" xml:space="preserve">
+    <value>Filtrar por tipo</value>
+  </data>
+  <data name="Lanc.FiltroTodos" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="Lanc.FiltroDespesas" xml:space="preserve">
+    <value>Despesas</value>
+  </data>
+  <data name="Lanc.FiltroReceitas" xml:space="preserve">
+    <value>Receitas</value>
+  </data>
+  <data name="Lanc.FiltroAPagar" xml:space="preserve">
+    <value>A pagar</value>
+  </data>
+  <data name="Lanc.MesFechadoIncluir" xml:space="preserve">
+    <value>Mês fechado. Reabra o período para incluir lançamentos.</value>
+  </data>
+  <data name="Lanc.MesFechadoEditar" xml:space="preserve">
+    <value>Mês fechado. Reabra o período para editar lançamentos.</value>
+  </data>
+  <data name="Lanc.TrazidaUma" xml:space="preserve">
+    <value>1 despesa trazida do mês anterior</value>
+  </data>
+  <data name="Lanc.TrazidasVarias" xml:space="preserve">
+    <value>{0} despesas trazidas do mês anterior</value>
+  </data>
+  <data name="Lanc.ReabrirMesCorpo" xml:space="preserve">
+    <value>Reabrir {0}? Os lançamentos voltarão a poder ser alterados.</value>
+  </data>
+  <data name="Lanc.FecharMesCorpo" xml:space="preserve">
+    <value>Fechar {0}? Nenhum lançamento do período poderá ser incluído, alterado ou excluído até a reabertura.</value>
+  </data>
+  <data name="Lanc.Reabrir" xml:space="preserve">
+    <value>Reabrir</value>
+  </data>
+  <data name="Lanc.Fechar" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Lanc.MesFechado" xml:space="preserve">
+    <value>{0} fechado</value>
+  </data>
+  <data name="Lanc.MesReaberto" xml:space="preserve">
+    <value>{0} reaberto</value>
+  </data>
+  <data name="Lanc.ExcluirTitulo" xml:space="preserve">
+    <value>Excluir lançamento</value>
+  </data>
+  <data name="Lanc.ExcluirCorpo" xml:space="preserve">
+    <value>Tem certeza que deseja excluir este lançamento?</value>
+  </data>
+  <data name="Lanc.Excluido" xml:space="preserve">
+    <value>Lançamento excluído</value>
+  </data>
+  <data name="Lanc.EditarTitulo" xml:space="preserve">
+    <value>Editar Lançamento</value>
+  </data>
+  <data name="Lanc.NovoTitulo" xml:space="preserve">
+    <value>Novo Lançamento</value>
+  </data>
+  <data name="Lanc.AcoesLancamento" xml:space="preserve">
+    <value>Ações do lançamento</value>
+  </data>
+  <data name="Lanc.PeriodoOriginalFechado" xml:space="preserve">
+    <value>Este lançamento pertence a um mês fechado ({0:MM/yyyy}). Reabra o período na tela de Lançamentos para alterá-lo.</value>
+  </data>
+  <data name="Lanc.PeriodoDataFechado" xml:space="preserve">
+    <value>O mês {0:MM/yyyy} está fechado. Escolha outra data ou reabra o período.</value>
+  </data>
+  <data name="Lanc.Categoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="Lanc.Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Lanc.CadastreCartoes" xml:space="preserve">
+    <value>Cadastre seus cartões em Cartões para associar esta fatura a um cartão.</value>
+  </data>
+  <data name="Lanc.CartaoCredito" xml:space="preserve">
+    <value>Cartão de crédito</value>
+  </data>
+  <data name="Lanc.PassarItem" xml:space="preserve">
+    <value>Passar item</value>
+  </data>
+  <data name="Lanc.PassarItemDica" xml:space="preserve">
+    <value>A categoria pode se repetir. Use o descritivo para dizer onde foi cada compra.</value>
+  </data>
+  <data name="Lanc.Despesa" xml:space="preserve">
+    <value>Despesa</value>
+  </data>
+  <data name="Lanc.DescritivoOpcional" xml:space="preserve">
+    <value>Descritivo (opcional)</value>
+  </data>
+  <data name="Lanc.DescritivoExemplo" xml:space="preserve">
+    <value>Ex.: McDonald's, Big Steak, Netflix</value>
+  </data>
+  <data name="Lanc.DescritivoExemploCurto" xml:space="preserve">
+    <value>Ex.: McDonald's, Netflix</value>
+  </data>
+  <data name="Lanc.Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Lanc.IncluirItem" xml:space="preserve">
+    <value>Incluir item</value>
+  </data>
+  <data name="Lanc.Natureza" xml:space="preserve">
+    <value>Natureza</value>
+  </data>
+  <data name="Lanc.Avulsa" xml:space="preserve">
+    <value>Avulsa</value>
+  </data>
+  <data name="Lanc.Parcelada" xml:space="preserve">
+    <value>Parcelada</value>
+  </data>
+  <data name="Lanc.Assinatura" xml:space="preserve">
+    <value>Assinatura</value>
+  </data>
+  <data name="Lanc.Parcela" xml:space="preserve">
+    <value>Parcela</value>
+  </data>
+  <data name="Lanc.De" xml:space="preserve">
+    <value>de</value>
+  </data>
+  <data name="Lanc.AssinaturaDica" xml:space="preserve">
+    <value>Repete na fatura seguinte ao trazer o mês anterior.</value>
+  </data>
+  <data name="Lanc.NenhumItem" xml:space="preserve">
+    <value>Nenhum item ainda. Inclua um por vez, como no caixa.</value>
+  </data>
+  <data name="Lanc.ItemUm" xml:space="preserve">
+    <value>item</value>
+  </data>
+  <data name="Lanc.ItemVarios" xml:space="preserve">
+    <value>itens</value>
+  </data>
+  <data name="Lanc.ConfirmarItem" xml:space="preserve">
+    <value>Confirmar item</value>
+  </data>
+  <data name="Lanc.RemoverItem" xml:space="preserve">
+    <value>Remover item</value>
+  </data>
+  <data name="Lanc.Pagamento" xml:space="preserve">
+    <value>Pagamento</value>
+  </data>
+  <data name="Lanc.TotalFatura" xml:space="preserve">
+    <value>Total da fatura</value>
+  </data>
+  <data name="Lanc.ItensSomam" xml:space="preserve">
+    <value>Itens somam {0}</value>
+  </data>
+  <data name="Lanc.ExcedeTotal" xml:space="preserve">
+    <value>Excede o total em {0}</value>
+  </data>
+  <data name="Lanc.RestanteCategoria" xml:space="preserve">
+    <value>Restante {0}: {1}</value>
+  </data>
+  <data name="Lanc.SomaEstoura" xml:space="preserve">
+    <value>A soma dos itens não pode passar do total da fatura.</value>
+  </data>
+  <data name="Lanc.Pago" xml:space="preserve">
+    <value>Pago</value>
+  </data>
+  <data name="Lanc.StatusPago" xml:space="preserve">
+    <value>✓ Pago</value>
+  </data>
+  <data name="Lanc.Classificados" xml:space="preserve">
+    <value>{0} classificados</value>
+  </data>
+  <data name="Lanc.Recorrencia" xml:space="preserve">
+    <value>Recorrência</value>
+  </data>
+  <data name="Lanc.RecorrenciaUnica" xml:space="preserve">
+    <value>Única</value>
+  </data>
+  <data name="Lanc.RecorrenciaSemanal" xml:space="preserve">
+    <value>Semanal</value>
+  </data>
+  <data name="Lanc.RecorrenciaMensal" xml:space="preserve">
+    <value>Mensal</value>
+  </data>
+  <data name="Lanc.RecorrenciaAnual" xml:space="preserve">
+    <value>Anual</value>
+  </data>
+  <data name="Lanc.SemCartao" xml:space="preserve">
+    <value>Sem cartão vinculado</value>
+  </data>
+  <data name="Lanc.NaoEncontrado" xml:space="preserve">
+    <value>Lançamento não encontrado.</value>
+  </data>
+  <data name="Lanc.CopiaPronta" xml:space="preserve">
+    <value>Cópia da fatura pronta. Revise e salve.</value>
+  </data>
+  <data name="Lanc.Salvo" xml:space="preserve">
+    <value>Lançamento salvo com sucesso</value>
+  </data>
+  <data name="Lanc.ParcelaAtualDeTotal" xml:space="preserve">
+    <value>Parcela {0}/{1}</value>
+  </data>
+  <data name="Lanc.ErroSelecioneDespesa" xml:space="preserve">
+    <value>Selecione a despesa.</value>
+  </data>
+  <data name="Lanc.ErroValorItem" xml:space="preserve">
+    <value>Informe o valor do item.</value>
+  </data>
+  <data name="Lanc.ErroParcela" xml:space="preserve">
+    <value>Informe a parcela atual e o total, por exemplo 2 de 12.</value>
+  </data>
+  <data name="Lanc.TipoECategoria" xml:space="preserve">
+    <value>Tipo e categoria</value>
+  </data>
+  <data name="Lanc.Fatura" xml:space="preserve">
+    <value>Fatura</value>
+  </data>
+  <data name="Lanc.DescricaoFaturaExemplo" xml:space="preserve">
+    <value>Ex.: Cartão Itaú</value>
+  </data>
+  <data name="Lanc.Vencimento" xml:space="preserve">
+    <value>Vencimento</value>
+  </data>
+  <data name="Lanc.Cartao" xml:space="preserve">
+    <value>Cartão</value>
+  </data>
+  <data name="Lanc.Itens" xml:space="preserve">
+    <value>Itens</value>
+  </data>
+  <data name="Lanc.Estorno" xml:space="preserve">
+    <value>Estorno</value>
+  </data>
+  <data name="Lanc.EditarEstorno" xml:space="preserve">
+    <value>Editar estorno</value>
+  </data>
+  <data name="Lanc.SalvarFatura" xml:space="preserve">
+    <value>Salvar fatura</value>
+  </data>
+  <data name="Lanc.AdicionarItem" xml:space="preserve">
+    <value>Adicionar item</value>
+  </data>
+  <data name="Lanc.EditarItem" xml:space="preserve">
+    <value>Editar item</value>
+  </data>
+  <data name="Lanc.Adicionar" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="Lanc.AdicionarOutro" xml:space="preserve">
+    <value>Adicionar outro</value>
+  </data>
+  <data name="Lanc.SemOutraCategoria" xml:space="preserve">
+    <value>Não há outra categoria de despesa para os itens.</value>
+  </data>
+  <data name="Lanc.ParcelaAtual" xml:space="preserve">
+    <value>Parcela atual</value>
+  </data>
+  <data name="Lanc.DiminuirParcelaAtual" xml:space="preserve">
+    <value>Diminuir parcela atual</value>
+  </data>
+  <data name="Lanc.AumentarParcelaAtual" xml:space="preserve">
+    <value>Aumentar parcela atual</value>
+  </data>
+  <data name="Lanc.Parcelas" xml:space="preserve">
+    <value>Parcelas</value>
+  </data>
+  <data name="Lanc.DiminuirParcelas" xml:space="preserve">
+    <value>Diminuir parcelas</value>
+  </data>
+  <data name="Lanc.AumentarParcelas" xml:space="preserve">
+    <value>Aumentar parcelas</value>
+  </data>
+  <data name="Lanc.PassaDoRestante" xml:space="preserve">
+    <value>Passa do restante em {0}</value>
+  </data>
+  <data name="Lanc.VencimentoData" xml:space="preserve">
+    <value>Vencimento {0:dd/MM/yyyy}</value>
+  </data>
+  <data name="Lanc.Detalhado" xml:space="preserve">
+    <value>Detalhado</value>
+  </data>
+  <data name="Lanc.ADetalhar" xml:space="preserve">
+    <value>A detalhar</value>
+  </data>
+  <data name="Lanc.Receita" xml:space="preserve">
+    <value>Receita</value>
+  </data>
+  <data name="Lanc.Voltar" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Lanc.FaturaCartao" xml:space="preserve">
+    <value>Fatura do cartão</value>
+  </data>
+  <data name="Lanc.AcoesFatura" xml:space="preserve">
+    <value>Ações da fatura</value>
+  </data>
+  <data name="Lanc.Duplicar" xml:space="preserve">
+    <value>Duplicar</value>
+  </data>
+  <data name="Lanc.EstornoDicaNovo" xml:space="preserve">
+    <value>Este valor abate o total da fatura.</value>
+  </data>
+  <data name="Lanc.EstornoDicaEdicao" xml:space="preserve">
+    <value>A diferença ajusta o total da fatura.</value>
+  </data>
+  <data name="Lanc.Confirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Lanc.EstornoDescricaoExemplo" xml:space="preserve">
+    <value>Ex.: Devolução loja X</value>
+  </data>
+  <data name="Lanc.Arquivo" xml:space="preserve">
+    <value>Arquivo</value>
+  </data>
+  <data name="Lanc.Totais" xml:space="preserve">
+    <value>Totais</value>
+  </data>
+  <data name="Lanc.Compras" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="Lanc.Estornos" xml:space="preserve">
+    <value>Estornos</value>
+  </data>
+  <data name="Lanc.Liquido" xml:space="preserve">
+    <value>Líquido</value>
+  </data>
+  <data name="Lanc.Erros" xml:space="preserve">
+    <value>Erros</value>
+  </data>
+  <data name="Lanc.LinhaNumero" xml:space="preserve">
+    <value>Linha {0}</value>
+  </data>
+  <data name="Lanc.Linhas" xml:space="preserve">
+    <value>Linhas</value>
+  </data>
+  <data name="Lanc.Duplicata" xml:space="preserve">
+    <value>Duplicata</value>
+  </data>
+  <data name="Cartao.Nome" xml:space="preserve">
+    <value>Nome do cartão</value>
+  </data>
+  <data name="Cartao.NomeObrigatorio" xml:space="preserve">
+    <value>Informe o nome</value>
+  </data>
+  <data name="Cartao.NomeExemplo" xml:space="preserve">
+    <value>Ex.: Nubank, Alelo Alimentação</value>
+  </data>
+  <data name="Cartao.Bandeira" xml:space="preserve">
+    <value>Bandeira</value>
+  </data>
+  <data name="Cartao.BandeiraObrigatoria" xml:space="preserve">
+    <value>Informe a bandeira</value>
+  </data>
+  <data name="Cartao.BandeiraExemplo" xml:space="preserve">
+    <value>Ex.: Mastercard, Visa, Elo, Alelo</value>
+  </data>
+  <data name="Cartao.Digitos" xml:space="preserve">
+    <value>4 últimos números</value>
+  </data>
+  <data name="Cartao.DigitosObrigatorios" xml:space="preserve">
+    <value>Informe os 4 últimos números</value>
+  </data>
+  <data name="Cartao.DigitosExemplo" xml:space="preserve">
+    <value>Ex.: 1234</value>
+  </data>
+  <data name="Cartao.DigitosInvalidos" xml:space="preserve">
+    <value>Informe exatamente os 4 últimos números do cartão.</value>
+  </data>
+  <data name="Cartao.Finalidade" xml:space="preserve">
+    <value>Finalidade</value>
+  </data>
+  <data name="Cartao.Credito" xml:space="preserve">
+    <value>Cartão de Crédito</value>
+  </data>
+  <data name="Cartao.Beneficio" xml:space="preserve">
+    <value>Cartão de Benefício</value>
+  </data>
+  <data name="Cartao.TipoBeneficio" xml:space="preserve">
+    <value>Tipo do benefício</value>
+  </data>
+  <data name="Cartao.Ativo" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Cartao.Inativo" xml:space="preserve">
+    <value>Inativo</value>
+  </data>
+  <data name="Cartao.Vazio" xml:space="preserve">
+    <value>Nenhum cartão cadastrado</value>
+  </data>
+  <data name="Cartao.VazioDica" xml:space="preserve">
+    <value>Cadastre cartões de crédito e de benefício para usar nos lançamentos e na cesta básica</value>
+  </data>
+  <data name="Cartao.Final" xml:space="preserve">
+    <value>Final</value>
+  </data>
+  <data name="Cartao.CreditoCurto" xml:space="preserve">
+    <value>Crédito</value>
+  </data>
+  <data name="Cartao.BeneficioCurto" xml:space="preserve">
+    <value>Benefício</value>
+  </data>
+  <data name="Cartao.Recarregar" xml:space="preserve">
+    <value>Recarregar</value>
+  </data>
+  <data name="Cartao.Editar" xml:space="preserve">
+    <value>Editar cartão</value>
+  </data>
+  <data name="Cartao.ExcluirAria" xml:space="preserve">
+    <value>Excluir cartão</value>
+  </data>
+  <data name="Cartao.SaldoDisponivel" xml:space="preserve">
+    <value>Saldo disponível</value>
+  </data>
+  <data name="Cartao.Recargas" xml:space="preserve">
+    <value>Recargas</value>
+  </data>
+  <data name="Cartao.ExcluirRecargaAria" xml:space="preserve">
+    <value>Excluir recarga</value>
+  </data>
+  <data name="Cartao.Novo" xml:space="preserve">
+    <value>Novo cartão</value>
+  </data>
+  <data name="Cartao.Cadastrado" xml:space="preserve">
+    <value>Cartão cadastrado</value>
+  </data>
+  <data name="Cartao.Atualizado" xml:space="preserve">
+    <value>Cartão atualizado</value>
+  </data>
+  <data name="Cartao.Excluido" xml:space="preserve">
+    <value>Cartão excluído</value>
+  </data>
+  <data name="Cartao.InativarTitulo" xml:space="preserve">
+    <value>Inativar cartão</value>
+  </data>
+  <data name="Cartao.DesejaInativar" xml:space="preserve">
+    <value>Deseja inativar {0}?</value>
+  </data>
+  <data name="Cartao.Inativar" xml:space="preserve">
+    <value>Inativar</value>
+  </data>
+  <data name="Cartao.Inativado" xml:space="preserve">
+    <value>Cartão inativado</value>
+  </data>
+  <data name="Cartao.RecarregarTitulo" xml:space="preserve">
+    <value>Recarregar benefício</value>
+  </data>
+  <data name="Cartao.RecargaRegistrada" xml:space="preserve">
+    <value>Recarga registrada</value>
+  </data>
+  <data name="Cartao.RecargaExcluida" xml:space="preserve">
+    <value>Recarga excluída</value>
+  </data>
+  <data name="Cartao.CartaoRotulo" xml:space="preserve">
+    <value>Cartão:</value>
+  </data>
+  <data name="Cartao.DataRecarga" xml:space="preserve">
+    <value>Data da recarga</value>
+  </data>
+  <data name="Cartao.ValorRecarga" xml:space="preserve">
+    <value>Valor da recarga</value>
+  </data>
+  <data name="Cartao.DataObrigatoria" xml:space="preserve">
+    <value>Informe a data da recarga.</value>
+  </data>
+  <data name="Cartao.ValorMaiorQueZero" xml:space="preserve">
+    <value>Informe um valor maior que zero.</value>
+  </data>
+  <data name="Categ.Cor" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="Categ.TipoPadrao" xml:space="preserve">
+    <value>Tipo padrão</value>
+  </data>
+  <data name="Categ.Despesa" xml:space="preserve">
+    <value>Despesa</value>
+  </data>
+  <data name="Categ.Receita" xml:space="preserve">
+    <value>Receita</value>
+  </data>
+  <data name="Categ.PermiteItensFatura" xml:space="preserve">
+    <value>Permite itens na fatura</value>
+  </data>
+  <data name="Categ.ItensFaturaAjuda" xml:space="preserve">
+    <value>Usado no cartão de crédito para detalhar o que compõe o total.</value>
+  </data>
+  <data name="Categ.Vazio" xml:space="preserve">
+    <value>Nenhuma categoria cadastrada</value>
+  </data>
+  <data name="Categ.VazioDica" xml:space="preserve">
+    <value>Use o botão + para criar uma categoria</value>
+  </data>
+  <data name="Categ.Editar" xml:space="preserve">
+    <value>Editar categoria</value>
+  </data>
+  <data name="Categ.Remover" xml:space="preserve">
+    <value>Remover categoria</value>
+  </data>
+  <data name="Categ.Nova" xml:space="preserve">
+    <value>Nova categoria</value>
+  </data>
+  <data name="Categ.Criada" xml:space="preserve">
+    <value>Categoria criada</value>
+  </data>
+  <data name="Categ.Atualizada" xml:space="preserve">
+    <value>Categoria atualizada</value>
+  </data>
+  <data name="Categ.RemoverAviso" xml:space="preserve">
+    <value>Categorias em uso ou padrão do sistema serão apenas desativadas.</value>
+  </data>
+  <data name="Categ.RemoverBotao" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Categ.RemovidaDesativada" xml:space="preserve">
+    <value>Categoria removida/desativada</value>
+  </data>
+  <data name="Orcam.Categoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="Orcam.LimiteMensal" xml:space="preserve">
+    <value>Limite mensal</value>
+  </data>
+  <data name="Orcam.MetaRotulo" xml:space="preserve">
+    <value>Meta redução %</value>
+  </data>
+  <data name="Orcam.MetaAjuda" xml:space="preserve">
+    <value>Opcional, em relação ao gasto do mês anterior</value>
+  </data>
+  <data name="Orcam.SugeridoReducao" xml:space="preserve">
+    <value>Sugerido com {0}% de redução:</value>
+  </data>
+  <data name="Orcam.SugeridoGastoAnterior" xml:space="preserve">
+    <value>(gasto anterior {0})</value>
+  </data>
+  <data name="Orcam.UsarSugerido" xml:space="preserve">
+    <value>Usar valor sugerido</value>
+  </data>
+  <data name="Orcam.GastoMesAnterior" xml:space="preserve">
+    <value>Gasto no mês anterior:</value>
+  </data>
+  <data name="Orcam.SelecioneCategoria" xml:space="preserve">
+    <value>Selecione uma categoria e informe um valor válido</value>
+  </data>
+  <data name="Orcam.MetaEntre0e100" xml:space="preserve">
+    <value>A meta de redução deve estar entre 0 e 100%</value>
+  </data>
+  <data name="Orcam.MesAnterior" xml:space="preserve">
+    <value>Mês anterior</value>
+  </data>
+  <data name="Orcam.ProximoMes" xml:space="preserve">
+    <value>Próximo mês</value>
+  </data>
+  <data name="Orcam.Vazio" xml:space="preserve">
+    <value>Nenhum orçamento definido para este mês</value>
+  </data>
+  <data name="Orcam.VazioDica" xml:space="preserve">
+    <value>Use o botão + para definir um limite</value>
+  </data>
+  <data name="Orcam.GastoSemLimite" xml:space="preserve">
+    <value>Gasto: {0} · Sem limite definido</value>
+  </data>
+  <data name="Orcam.MetaReduzir" xml:space="preserve">
+    <value>Meta reduzir {0}%</value>
+  </data>
+  <data name="Orcam.MetaTeto" xml:space="preserve">
+    <value>(teto {0})</value>
+  </data>
+  <data name="Orcam.NoCaminho" xml:space="preserve">
+    <value>no caminho</value>
+  </data>
+  <data name="Orcam.AcimaDaMeta" xml:space="preserve">
+    <value>acima da meta</value>
+  </data>
+  <data name="Orcam.DefinirLimite" xml:space="preserve">
+    <value>Definir limite</value>
+  </data>
+  <data name="Orcam.EditarLimite" xml:space="preserve">
+    <value>Editar limite</value>
+  </data>
+  <data name="Orcam.TrazerMesAnterior" xml:space="preserve">
+    <value>Trazer mês anterior</value>
+  </data>
+  <data name="Orcam.TrazerNenhum" xml:space="preserve">
+    <value>Nenhum orçamento novo para trazer</value>
+  </data>
+  <data name="Orcam.TrazerUm" xml:space="preserve">
+    <value>1 orçamento trazido do mês anterior</value>
+  </data>
+  <data name="Orcam.TrazerVarios" xml:space="preserve">
+    <value>{0} orçamentos trazidos do mês anterior</value>
+  </data>
+  <data name="Orcam.LimiteAtualizado" xml:space="preserve">
+    <value>Limite atualizado</value>
+  </data>
+  <data name="Orcam.LimiteSalvo" xml:space="preserve">
+    <value>Limite salvo</value>
+  </data>
+  <data name="Orcam.SemGastoMeses" xml:space="preserve">
+    <value>Sem gasto neste mês nem no anterior</value>
+  </data>
+  <data name="Orcam.SemBaseAnterior" xml:space="preserve">
+    <value>Sem base no mês anterior · gasto atual {0}</value>
+  </data>
+  <data name="Orcam.Economizando" xml:space="preserve">
+    <value>Economizando {0} ({1}%) vs mês anterior ({2})</value>
+  </data>
+  <data name="Orcam.GastandoMais" xml:space="preserve">
+    <value>Gastando {0} a mais ({1}%) vs mês anterior ({2})</value>
+  </data>
+  <data name="Orcam.MesmoPatamar" xml:space="preserve">
+    <value>Mesmo patamar do mês anterior ({0})</value>
+  </data>
+  <data name="Meta.Vazio" xml:space="preserve">
+    <value>Nenhuma meta cadastrada</value>
+  </data>
+  <data name="Meta.VazioDica" xml:space="preserve">
+    <value>Use o botão + para criar uma meta</value>
+  </data>
+  <data name="Meta.Concluida" xml:space="preserve">
+    <value>Concluída</value>
+  </data>
+  <data name="Meta.Contribuir" xml:space="preserve">
+    <value>Contribuir</value>
+  </data>
+  <data name="Meta.Editar" xml:space="preserve">
+    <value>Editar meta</value>
+  </data>
+  <data name="Meta.Excluir" xml:space="preserve">
+    <value>Excluir meta</value>
+  </data>
+  <data name="Meta.Progresso" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Meta.Prazo" xml:space="preserve">
+    <value>Prazo:</value>
+  </data>
+  <data name="Meta.Nova" xml:space="preserve">
+    <value>Nova meta</value>
+  </data>
+  <data name="Meta.Criada" xml:space="preserve">
+    <value>Meta criada</value>
+  </data>
+  <data name="Meta.Atualizada" xml:space="preserve">
+    <value>Meta atualizada</value>
+  </data>
+  <data name="Meta.ContribuicaoTitulo" xml:space="preserve">
+    <value>Adicionar contribuição</value>
+  </data>
+  <data name="Meta.ValorAjustado" xml:space="preserve">
+    <value>Valor da meta ajustado</value>
+  </data>
+  <data name="Meta.ContribuicaoAdicionada" xml:space="preserve">
+    <value>Contribuição adicionada</value>
+  </data>
+  <data name="Meta.ExcluirConfirmacao" xml:space="preserve">
+    <value>Tem certeza que deseja excluir esta meta?</value>
+  </data>
+  <data name="Meta.Excluida" xml:space="preserve">
+    <value>Meta excluída</value>
+  </data>
+  <data name="Meta.ValorAtual" xml:space="preserve">
+    <value>Valor atual da meta:</value>
+  </data>
+  <data name="Meta.SomarContribuicao" xml:space="preserve">
+    <value>Somar contribuição</value>
+  </data>
+  <data name="Meta.DefinirTotal" xml:space="preserve">
+    <value>Definir valor total</value>
+  </data>
+  <data name="Meta.NovoValorTotal" xml:space="preserve">
+    <value>Novo valor total</value>
+  </data>
+  <data name="Meta.ValorContribuicao" xml:space="preserve">
+    <value>Valor da contribuição</value>
+  </data>
+  <data name="Meta.RegistrarLancamento" xml:space="preserve">
+    <value>Registrar também como lançamento (despesa)</value>
+  </data>
+  <data name="Meta.Ajustar" xml:space="preserve">
+    <value>Ajustar</value>
+  </data>
+  <data name="Meta.ValorAlvo" xml:space="preserve">
+    <value>Valor alvo</value>
+  </data>
+  <data name="Meta.ValorInicial" xml:space="preserve">
+    <value>Valor inicial (opcional)</value>
+  </data>
+  <data name="Meta.PrazoOpcional" xml:space="preserve">
+    <value>Prazo (opcional)</value>
+  </data>
+  <data name="Rel.Inicio" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="Rel.Fim" xml:space="preserve">
+    <value>Fim</value>
+  </data>
+  <data name="Rel.Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Rel.Receita" xml:space="preserve">
+    <value>Receita</value>
+  </data>
+  <data name="Rel.Despesa" xml:space="preserve">
+    <value>Despesa</value>
+  </data>
+  <data name="Rel.Categoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="Rel.Gerar" xml:space="preserve">
+    <value>Gerar relatório</value>
+  </data>
+  <data name="Rel.ExportarCsv" xml:space="preserve">
+    <value>Exportar CSV</value>
+  </data>
+  <data name="Rel.Receitas" xml:space="preserve">
+    <value>Receitas</value>
+  </data>
+  <data name="Rel.Despesas" xml:space="preserve">
+    <value>Despesas</value>
+  </data>
+  <data name="Rel.Saldo" xml:space="preserve">
+    <value>Saldo</value>
+  </data>
+  <data name="Rel.Vazio" xml:space="preserve">
+    <value>Nenhum lançamento no período selecionado</value>
+  </data>
+  <data name="Rel.Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Rel.Descricao" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="Rel.Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Rel.FalhaExportar" xml:space="preserve">
+    <value>Falha ao exportar: {0}</value>
+  </data>
+  <data name="Planilha.Titulo" xml:space="preserve">
+    <value>Planilha</value>
+  </data>
+  <data name="Planilha.AvisoClaro" xml:space="preserve">
+    <value>O arquivo exportado não é criptografado e contém os dados financeiros em claro.</value>
+  </data>
+  <data name="Planilha.ExportandoAria" xml:space="preserve">
+    <value>Exportando a planilha</value>
+  </data>
+  <data name="Planilha.Exportando" xml:space="preserve">
+    <value>Exportando…</value>
+  </data>
+  <data name="Planilha.BotaoExportar" xml:space="preserve">
+    <value>Exportar para Excel</value>
+  </data>
+  <data name="Armaz.Espelho" xml:space="preserve">
+    <value>Espelho</value>
+  </data>
+  <data name="Armaz.Pasta" xml:space="preserve">
+    <value>Pasta</value>
+  </data>
+  <data name="Armaz.EscolherPasta" xml:space="preserve">
+    <value>Escolher pasta</value>
+  </data>
+  <data name="Armaz.Senha" xml:space="preserve">
+    <value>Senha</value>
+  </data>
+  <data name="Armaz.SenhaPlaceholder" xml:space="preserve">
+    <value>Senha do espelho</value>
+  </data>
+  <data name="Armaz.ConfirmarSenha" xml:space="preserve">
+    <value>Confirmar senha</value>
+  </data>
+  <data name="Armaz.ConfirmarPlaceholder" xml:space="preserve">
+    <value>Repita a senha</value>
+  </data>
+  <data name="Armaz.ConfirmarAria" xml:space="preserve">
+    <value>Confirmar senha do espelho</value>
+  </data>
+  <data name="Armaz.SenhaDetalhe" xml:space="preserve">
+    <value>A senha vale para a pasta escolhida, fica só nesta sessão e se perde ao fechar o app.</value>
+  </data>
+  <data name="Armaz.SenhaDefinida" xml:space="preserve">
+    <value>Senha definida nesta sessão.</value>
+  </data>
+  <data name="Armaz.BackupFazendo" xml:space="preserve">
+    <value>Fazendo backup…</value>
+  </data>
+  <data name="Armaz.BackupAgora" xml:space="preserve">
+    <value>Fazer backup agora</value>
+  </data>
+  <data name="Armaz.EspacoOcupado" xml:space="preserve">
+    <value>Espaço ocupado</value>
+  </data>
+  <data name="Armaz.Atualizar" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="Armaz.Registros" xml:space="preserve">
+    <value>Registros</value>
+  </data>
+  <data name="Armaz.LimparTitulo" xml:space="preserve">
+    <value>Limpar base de dados</value>
+  </data>
+  <data name="Armaz.LimparDetalhe" xml:space="preserve">
+    <value>Escolha quais dados apagar. A operação não pode ser desfeita.</value>
+  </data>
+  <data name="Armaz.LimparBotao" xml:space="preserve">
+    <value>Limpar dados</value>
+  </data>
+  <data name="Armaz.PastaNaoEscolhida" xml:space="preserve">
+    <value>Não escolhida</value>
+  </data>
+  <data name="Armaz.PastaNaoEscolhidaDetalhe" xml:space="preserve">
+    <value>Nenhuma pasta foi escolhida para o espelho.</value>
+  </data>
+  <data name="Armaz.PastaIndisponivel" xml:space="preserve">
+    <value>Indisponível</value>
+  </data>
+  <data name="Armaz.SegBanco" xml:space="preserve">
+    <value>Banco de dados</value>
+  </data>
+  <data name="Armaz.SegLogs" xml:space="preserve">
+    <value>Logs do sistema</value>
+  </data>
+  <data name="Armaz.PastaEscolhida" xml:space="preserve">
+    <value>Pasta escolhida.</value>
+  </data>
+  <data name="Armaz.SenhaEsquecida" xml:space="preserve">
+    <value>A senha da pasta anterior foi esquecida. Informe a senha desta pasta.</value>
+  </data>
+  <data name="Armaz.PastaFalha" xml:space="preserve">
+    <value>Não foi possível escolher a pasta. Nada foi alterado.</value>
+  </data>
+  <data name="Armaz.BackupFalha" xml:space="preserve">
+    <value>Não foi possível fazer o backup. Nada foi publicado.</value>
+  </data>
+  <data name="Armaz.SubstituirTitulo" xml:space="preserve">
+    <value>Substituir backup</value>
+  </data>
+  <data name="Armaz.Substituir" xml:space="preserve">
+    <value>Substituir</value>
+  </data>
+  <data name="Armaz.NadaPublicado" xml:space="preserve">
+    <value>Nada foi publicado.</value>
+  </data>
+  <data name="Armaz.EspelhoDeData" xml:space="preserve">
+    <value>O espelho desta pasta é de {0}. {1}</value>
+  </data>
+  <data name="Armaz.LimpezaFalha" xml:space="preserve">
+    <value>Falha ao limpar dados.</value>
+  </data>
+  <data name="Armaz.LimpezaSelecione" xml:space="preserve">
+    <value>Selecione o que deseja apagar:</value>
+  </data>
+  <data name="Armaz.LimpezaLancamentos" xml:space="preserve">
+    <value>Lançamentos (inclui fechamentos de mês)</value>
+  </data>
+  <data name="Armaz.LimpezaOrcamento" xml:space="preserve">
+    <value>Orçamento mensal</value>
+  </data>
+  <data name="Armaz.LimpezaMetas" xml:space="preserve">
+    <value>Metas de economia</value>
+  </data>
+  <data name="Armaz.LimpezaTudo" xml:space="preserve">
+    <value>Tudo (zera a aplicação)</value>
+  </data>
+  <data name="Armaz.LimpezaAviso" xml:space="preserve">
+    <value>Todos os dados, categorias personalizadas, perfil, foto, logs e as demais configurações serão apagados. O tema (Claro, Escuro ou Automático) e o idioma permanecem.</value>
+  </data>
+  <data name="Armaz.LimpezaConfirme" xml:space="preserve">
+    <value>Digite LIMPAR para confirmar</value>
+  </data>
+  <data name="Armaz.LimpezaApagar" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="Ia.Provedor" xml:space="preserve">
+    <value>Provedor</value>
+  </data>
+  <data name="Ia.Conexao" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="Ia.Url" xml:space="preserve">
+    <value>URL da API</value>
+  </data>
+  <data name="Ia.Modelo" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Ia.MaxTokens" xml:space="preserve">
+    <value>Máximo de tokens</value>
+  </data>
+  <data name="Ia.MaxTokensAjuda" xml:space="preserve">
+    <value>Entre {0} e {1}. O padrão é {2}.</value>
+  </data>
+  <data name="Ia.Chave" xml:space="preserve">
+    <value>Chave</value>
+  </data>
+  <data name="Ia.ChaveAria" xml:space="preserve">
+    <value>Chave da API</value>
+  </data>
+  <data name="Ia.ChavePlaceholder" xml:space="preserve">
+    <value>Chave já salva neste aparelho</value>
+  </data>
+  <data name="Ia.ChaveSalvaDetalhe" xml:space="preserve">
+    <value>Uma chave já está salva neste aparelho. Digite outra só para substituir.</value>
+  </data>
+  <data name="Ia.AvisoFoto" xml:space="preserve">
+    <value>A foto do comprovante sai do aparelho para o provedor da URL.</value>
+  </data>
+  <data name="Ia.Testando" xml:space="preserve">
+    <value>Testando…</value>
+  </data>
+  <data name="Ia.Testar" xml:space="preserve">
+    <value>Testar conexão</value>
+  </data>
+  <data name="Ia.SalvarFalha" xml:space="preserve">
+    <value>Não foi possível salvar a chave neste aparelho.</value>
+  </data>
+  <data name="Logs.Limpar" xml:space="preserve">
+    <value>Limpar logs</value>
+  </data>
+  <data name="Logs.Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Logs.Vazio" xml:space="preserve">
+    <value>Nenhum log registrado</value>
+  </data>
+  <data name="Logs.LimparConfirma" xml:space="preserve">
+    <value>Todos os registros de log serão apagados. Deseja continuar?</value>
+  </data>
+  <data name="Logs.LimparSim" xml:space="preserve">
+    <value>Limpar</value>
+  </data>
+  <data name="Logs.Removidos" xml:space="preserve">
+    <value>{0} log(s) removido(s)</value>
+  </data>
+  <data name="Logs.Fechamento" xml:space="preserve">
+    <value>Fechamento</value>
+  </data>
+  <data name="Logs.Reabertura" xml:space="preserve">
+    <value>Reabertura</value>
+  </data>
+  <data name="Logs.Limpeza" xml:space="preserve">
+    <value>Limpeza de dados</value>
+  </data>
+  <data name="Logs.Sistema" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="Sobre.Titulo" xml:space="preserve">
+    <value>Sobre o {0}</value>
+  </data>
+  <data name="Sobre.Slogan" xml:space="preserve">
+    <value>Controle de orçamento familiar simples e privado</value>
+  </data>
+  <data name="Sobre.Descricao" xml:space="preserve">
+    <value>Organize receitas, despesas, orçamentos e metas em um só lugar. O aplicativo funciona offline e mantém seus dados financeiros no seu dispositivo.</value>
+  </data>
+  <data name="Sobre.Offline" xml:space="preserve">
+    <value>Funciona 100% offline</value>
+  </data>
+  <data name="Sobre.Local" xml:space="preserve">
+    <value>Dados armazenados localmente</value>
+  </data>
+  <data name="Sobre.Desenvolvido" xml:space="preserve">
+    <value>Desenvolvido pela</value>
+  </data>
+  <data name="Sobre.Versao" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="Sobre.DoacaoTitulo" xml:space="preserve">
+    <value>Ajude a manter o projeto vivo</value>
+  </data>
+  <data name="Sobre.DoacaoTexto" xml:space="preserve">
+    <value>Se o {0} ajuda na sua organização, considere contribuir com</value>
+  </data>
+  <data name="Sobre.DoacaoTextoFinal" xml:space="preserve">
+    <value>ou com qualquer outro valor.</value>
+  </data>
+  <data name="Sobre.DoacaoDetalhe" xml:space="preserve">
+    <value>A doação é opcional, não libera recursos extras e ajuda na manutenção, nas correções e nas próximas melhorias do aplicativo.</value>
+  </data>
+  <data name="Sobre.Doar5" xml:space="preserve">
+    <value>Doar R$ 5,00</value>
+  </data>
+  <data name="Sobre.DoarOutro" xml:space="preserve">
+    <value>Doar outro valor</value>
+  </data>
+  <data name="Sobre.PixRotulo" xml:space="preserve">
+    <value>Chave PIX (CNPJ)</value>
+  </data>
+  <data name="Sobre.PixCopiar" xml:space="preserve">
+    <value>Copiar chave PIX</value>
+  </data>
+  <data name="Sobre.PixAjuda" xml:space="preserve">
+    <value>Ao tocar em uma opção, a chave PIX será copiada. Depois, abra o aplicativo do seu banco e informe o valor da contribuição.</value>
+  </data>
+  <data name="Sobre.ProjetoTitulo" xml:space="preserve">
+    <value>Acompanhe o projeto</value>
+  </data>
+  <data name="Sobre.ProjetoDetalhe" xml:space="preserve">
+    <value>Veja outros projetos, novidades e informações sobre o desenvolvedor.</value>
+  </data>
+  <data name="Sobre.PixCopiada5" xml:space="preserve">
+    <value>Chave PIX copiada. Abra seu banco e envie R$ 5,00.</value>
+  </data>
+  <data name="Sobre.PixCopiada" xml:space="preserve">
+    <value>Chave PIX copiada. Abra seu banco e escolha o valor.</value>
+  </data>
+  <data name="Sobre.PixFalha" xml:space="preserve">
+    <value>Não foi possível copiar a chave PIX.</value>
+  </data>
+  <data name="Sobre.LinkFalha" xml:space="preserve">
+    <value>Não foi possível abrir o link.</value>
+  </data>
+  <data name="NotFound.Titulo" xml:space="preserve">
+    <value>Página não encontrada</value>
+  </data>
+  <data name="NotFound.Detalhe" xml:space="preserve">
+    <value>O conteúdo que você procura não existe.</value>
+  </data>
+  <data name="Cesta.APagar" xml:space="preserve">
+    <value>A pagar</value>
+  </data>
+  <data name="Cesta.AbrirPrevia" xml:space="preserve">
+    <value>Abrir prévia</value>
+  </data>
+  <data name="Cesta.Adicionar" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="Cesta.AdicionarItem" xml:space="preserve">
+    <value>Adicionar item</value>
+  </data>
+  <data name="Cesta.AdicionarOutra" xml:space="preserve">
+    <value>Adicionar outra</value>
+  </data>
+  <data name="Cesta.AdicionarOutro" xml:space="preserve">
+    <value>Adicionar outro</value>
+  </data>
+  <data name="Cesta.AgoraNao" xml:space="preserve">
+    <value>Agora não</value>
+  </data>
+  <data name="Cesta.AnalisarAgora" xml:space="preserve">
+    <value>Analisar agora</value>
+  </data>
+  <data name="Cesta.Aproveitamento" xml:space="preserve">
+    <value>Aproveitamento</value>
+  </data>
+  <data name="Cesta.AproveitamentoCustoBolso" xml:space="preserve">
+    <value>Aproveitamento {0}% · custo de bolso {1}</value>
+  </data>
+  <data name="Cesta.AproveitamentoDoBeneficio" xml:space="preserve">
+    <value>Aproveitamento do benefício</value>
+  </data>
+  <data name="Cesta.AriaDesfazerProduto" xml:space="preserve">
+    <value>Desfazer {0}</value>
+  </data>
+  <data name="Cesta.AriaDesmarcar" xml:space="preserve">
+    <value>Desmarcar {0}</value>
+  </data>
+  <data name="Cesta.AriaDesmarcarPendente" xml:space="preserve">
+    <value>Desmarcar {0}, pendente</value>
+  </data>
+  <data name="Cesta.AriaMarcar" xml:space="preserve">
+    <value>Marcar {0}</value>
+  </data>
+  <data name="Cesta.AriaMarcarPendente" xml:space="preserve">
+    <value>Marcar {0}, pendente</value>
+  </data>
+  <data name="Cesta.AriaTrocarProduto" xml:space="preserve">
+    <value>Trocar {0}</value>
+  </data>
+  <data name="Cesta.ArquivoSemProdutos" xml:space="preserve">
+    <value>O arquivo não tem produtos.</value>
+  </data>
+  <data name="Cesta.Ativo" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Cesta.AtualizarCestaLocal" xml:space="preserve">
+    <value>Atualizar cesta — {0}</value>
+  </data>
+  <data name="Cesta.Beneficio" xml:space="preserve">
+    <value>Benefício</value>
+  </data>
+  <data name="Cesta.BeneficioCobreCompra" xml:space="preserve">
+    <value>O benefício cobre a compra. Nada a pagar do bolso.</value>
+  </data>
+  <data name="Cesta.BeneficioDeTotal" xml:space="preserve">
+    <value>{0} · {1} de {2}</value>
+  </data>
+  <data name="Cesta.BeneficioRendeMaisNo" xml:space="preserve">
+    <value>O benefício rende mais no {0}: cada {3} compra {1} de produtos (aproveitamento de {2}%).</value>
+  </data>
+  <data name="Cesta.CadaRealBeneficio" xml:space="preserve">
+    <value>Cada {1} do benefício compra {0} de produtos</value>
+  </data>
+  <data name="Cesta.Cadastrar" xml:space="preserve">
+    <value>Cadastrar</value>
+  </data>
+  <data name="Cesta.CadastrarTudo" xml:space="preserve">
+    <value>Cadastrar tudo</value>
+  </data>
+  <data name="Cesta.CadastreCartaoBeneficio" xml:space="preserve">
+    <value>Cadastre um cartão de benefício em Cartões antes de usar este desconto.</value>
+  </data>
+  <data name="Cesta.CadastreCartaoCredito" xml:space="preserve">
+    <value>Cadastre um cartão de crédito em Cartões para registrar o pagamento no crédito.</value>
+  </data>
+  <data name="Cesta.CadastreCategoriaAntesImportar" xml:space="preserve">
+    <value>Cadastre uma categoria de despesa antes de importar.</value>
+  </data>
+  <data name="Cesta.CadastreCategoriaAntesProduto" xml:space="preserve">
+    <value>Cadastre uma categoria de despesa antes do produto.</value>
+  </data>
+  <data name="Cesta.CadastreLocalAntes" xml:space="preserve">
+    <value>Cadastre um local de compra antes de registrar a cesta.</value>
+  </data>
+  <data name="Cesta.CadastreProdutosAntes" xml:space="preserve">
+    <value>Cadastre os produtos da cesta antes de registrar a compra.</value>
+  </data>
+  <data name="Cesta.Camera" xml:space="preserve">
+    <value>Câmera</value>
+  </data>
+  <data name="Cesta.CartaoDeBeneficio" xml:space="preserve">
+    <value>Cartão de benefício</value>
+  </data>
+  <data name="Cesta.CartaoDeCredito" xml:space="preserve">
+    <value>Cartão de crédito</value>
+  </data>
+  <data name="Cesta.Categoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="Cesta.CategoriaDosNovos" xml:space="preserve">
+    <value>Categoria dos novos</value>
+  </data>
+  <data name="Cesta.CategoriaProdutosTitulo" xml:space="preserve">
+    <value>Categoria dos produtos</value>
+  </data>
+  <data name="Cesta.CestaComparavelPorLocal" xml:space="preserve">
+    <value>Cesta comparável por local</value>
+  </data>
+  <data name="Cesta.Comparativo" xml:space="preserve">
+    <value>Comparativo</value>
+  </data>
+  <data name="Cesta.ComplementoConfirmado" xml:space="preserve">
+    <value>confirmado</value>
+  </data>
+  <data name="Cesta.ComplementoNaoConfirmado" xml:space="preserve">
+    <value>não confirmado</value>
+  </data>
+  <data name="Cesta.ComplementoPendenteConfirmado" xml:space="preserve">
+    <value>pendente, confirmado</value>
+  </data>
+  <data name="Cesta.ComplementoPendenteNaoConfirmado" xml:space="preserve">
+    <value>pendente, não confirmado</value>
+  </data>
+  <data name="Cesta.Compra" xml:space="preserve">
+    <value>Compra</value>
+  </data>
+  <data name="Cesta.CompraAtualizada" xml:space="preserve">
+    <value>Compra atualizada</value>
+  </data>
+  <data name="Cesta.CompraExcluida" xml:space="preserve">
+    <value>Compra excluída</value>
+  </data>
+  <data name="Cesta.CompraRegistrada" xml:space="preserve">
+    <value>Compra registrada</value>
+  </data>
+  <data name="Cesta.Confirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Cesta.ContextoAproveitamento" xml:space="preserve">
+    <value>{0} · Aproveitamento {1}%</value>
+  </data>
+  <data name="Cesta.Continuar" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Cesta.Copiar" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Cesta.CriarNovaFatura" xml:space="preserve">
+    <value>Criar nova fatura</value>
+  </data>
+  <data name="Cesta.CustoDeBolso" xml:space="preserve">
+    <value>Custo de bolso</value>
+  </data>
+  <data name="Cesta.Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Cesta.Desfazer" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
+  <data name="Cesta.DiagnosticoCopiaFalha" xml:space="preserve">
+    <value>Não foi possível copiar o diagnóstico.</value>
+  </data>
+  <data name="Cesta.DiagnosticoCopiado" xml:space="preserve">
+    <value>Diagnóstico copiado.</value>
+  </data>
+  <data name="Cesta.DicaImportacaoCsv" xml:space="preserve">
+    <value>Importação CSV: colunas Produto e Categoria, separadas por ponto e vírgula. Se vier só o nome, a categoria é escolhida na hora.</value>
+  </data>
+  <data name="Cesta.Dinheiro" xml:space="preserve">
+    <value>Dinheiro</value>
+  </data>
+  <data name="Cesta.Dividir" xml:space="preserve">
+    <value>Dividir</value>
+  </data>
+  <data name="Cesta.Economia" xml:space="preserve">
+    <value>Economia</value>
+  </data>
+  <data name="Cesta.EditarCompra" xml:space="preserve">
+    <value>Editar compra</value>
+  </data>
+  <data name="Cesta.EditarItem" xml:space="preserve">
+    <value>Editar item</value>
+  </data>
+  <data name="Cesta.EditarLocal" xml:space="preserve">
+    <value>Editar local</value>
+  </data>
+  <data name="Cesta.EditarProduto" xml:space="preserve">
+    <value>Editar produto</value>
+  </data>
+  <data name="Cesta.ErroDetalhado" xml:space="preserve">
+    <value>Erro detalhado</value>
+  </data>
+  <data name="Cesta.ExemploLocal" xml:space="preserve">
+    <value>Ex.: Boa Supermercado</value>
+  </data>
+  <data name="Cesta.ExemploLocais" xml:space="preserve">
+    <value>Ex.: Boa Supermercado, Fort Atacadista</value>
+  </data>
+  <data name="Cesta.ExemploProdutos" xml:space="preserve">
+    <value>Ex.: Arroz, Feijão, Detergente</value>
+  </data>
+  <data name="Cesta.ExcluirCompra" xml:space="preserve">
+    <value>Excluir compra</value>
+  </data>
+  <data name="Cesta.ExcluirCompraEm" xml:space="preserve">
+    <value>Excluir a compra em {0}? A despesa gerada nos lançamentos também será apagada.</value>
+  </data>
+  <data name="Cesta.ExcluirLocal" xml:space="preserve">
+    <value>Excluir local</value>
+  </data>
+  <data name="Cesta.ExcluirLocalPergunta" xml:space="preserve">
+    <value>Excluir {0}? Só é possível se ainda não houver compras nele.</value>
+  </data>
+  <data name="Cesta.ExcluirProduto" xml:space="preserve">
+    <value>Excluir produto</value>
+  </data>
+  <data name="Cesta.ExcluirProdutoPergunta" xml:space="preserve">
+    <value>Excluir {0}? Só é possível se ele ainda não entrou numa compra.</value>
+  </data>
+  <data name="Cesta.Fechar" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Cesta.FormaDoSaldo" xml:space="preserve">
+    <value>Forma do saldo</value>
+  </data>
+  <data name="Cesta.ImportadosIgnorados" xml:space="preserve">
+    <value>, {0} já existente(s)</value>
+  </data>
+  <data name="Cesta.ImportadosResumo" xml:space="preserve">
+    <value>{0} importado(s)</value>
+  </data>
+  <data name="Cesta.Importar" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Cesta.ImportarCsv" xml:space="preserve">
+    <value>Importar CSV</value>
+  </data>
+  <data name="Cesta.ImportarProdutosTitulo" xml:space="preserve">
+    <value>Importar produtos da cesta</value>
+  </data>
+  <data name="Cesta.InativadoSucesso" xml:space="preserve">
+    <value>{0} inativado</value>
+  </data>
+  <data name="Cesta.Inativar" xml:space="preserve">
+    <value>Inativar</value>
+  </data>
+  <data name="Cesta.Inativo" xml:space="preserve">
+    <value>Inativo</value>
+  </data>
+  <data name="Cesta.InformeNome" xml:space="preserve">
+    <value>Informe o nome</value>
+  </data>
+  <data name="Cesta.InformeNomeProduto" xml:space="preserve">
+    <value>Informe o nome do produto.</value>
+  </data>
+  <data name="Cesta.InformePrecoItem" xml:space="preserve">
+    <value>Informe o preço do item.</value>
+  </data>
+  <data name="Cesta.Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Cesta.Itens" xml:space="preserve">
+    <value>Itens</value>
+  </data>
+  <data name="Cesta.LancamentoDaFatura" xml:space="preserve">
+    <value>Lançamento da fatura</value>
+  </data>
+  <data name="Cesta.Leitura" xml:space="preserve">
+    <value>Leitura</value>
+  </data>
+  <data name="Cesta.LerComprovante" xml:space="preserve">
+    <value>Ler comprovante</value>
+  </data>
+  <data name="Cesta.Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="Cesta.LocalAtualizado" xml:space="preserve">
+    <value>Local atualizado</value>
+  </data>
+  <data name="Cesta.LocalCadastrado" xml:space="preserve">
+    <value>Local cadastrado</value>
+  </data>
+  <data name="Cesta.LocalComHistorico" xml:space="preserve">
+    <value>Local com histórico</value>
+  </data>
+  <data name="Cesta.LocalDeCompra" xml:space="preserve">
+    <value>Local de compra</value>
+  </data>
+  <data name="Cesta.LocalExcluido" xml:space="preserve">
+    <value>Local excluído</value>
+  </data>
+  <data name="Cesta.LocalGenerico" xml:space="preserve">
+    <value>local</value>
+  </data>
+  <data name="Cesta.Locais" xml:space="preserve">
+    <value>Locais</value>
+  </data>
+  <data name="Cesta.MaisBarato" xml:space="preserve">
+    <value>Mais barato</value>
+  </data>
+  <data name="Cesta.MaisFotosTitulo" xml:space="preserve">
+    <value>Mais fotos?</value>
+  </data>
+  <data name="Cesta.Manter" xml:space="preserve">
+    <value>Manter</value>
+  </data>
+  <data name="Cesta.MarcarTodos" xml:space="preserve">
+    <value>Marcar todos</value>
+  </data>
+  <data name="Cesta.MarcarTodosNaoPendentes" xml:space="preserve">
+    <value>Marcar todos os itens não pendentes</value>
+  </data>
+  <data name="Cesta.MesAnterior" xml:space="preserve">
+    <value>Mês anterior</value>
+  </data>
+  <data name="Cesta.NenhumItemAinda" xml:space="preserve">
+    <value>Nenhum item ainda. Inclua um por vez, como no caixa.</value>
+  </data>
+  <data name="Cesta.NenhumItemNaLeitura" xml:space="preserve">
+    <value>Nenhum item na leitura.</value>
+  </data>
+  <data name="Cesta.NenhumLocalCadastrado" xml:space="preserve">
+    <value>Nenhum local cadastrado</value>
+  </data>
+  <data name="Cesta.NenhumProdutoCadastrado" xml:space="preserve">
+    <value>Nenhum produto cadastrado</value>
+  </data>
+  <data name="Cesta.NenhumProdutoCadastradoFrase" xml:space="preserve">
+    <value>Nenhum produto cadastrado.</value>
+  </data>
+  <data name="Cesta.NenhumaCompraMes" xml:space="preserve">
+    <value>Nenhuma compra neste mês</value>
+  </data>
+  <data name="Cesta.NenhumaCompraSubtitulo" xml:space="preserve">
+    <value>Registre os preços de um local ou traga a cesta do mês anterior</value>
+  </data>
+  <data name="Cesta.NenhumaFaturaAberta" xml:space="preserve">
+    <value>Nenhuma fatura em aberto para este cartão. Uma nova fatura será criada nos lançamentos.</value>
+  </data>
+  <data name="Cesta.NovaCompra" xml:space="preserve">
+    <value>Nova compra</value>
+  </data>
+  <data name="Cesta.NovoLocal" xml:space="preserve">
+    <value>Novo local</value>
+  </data>
+  <data name="Cesta.NovoProduto" xml:space="preserve">
+    <value>Novo produto</value>
+  </data>
+  <data name="Cesta.OrigemFotoTexto" xml:space="preserve">
+    <value>A foto pode vir da câmera ou da galeria. Cupons compridos aceitam várias fotos. Elas não ficam salvas no OrcaFacil.</value>
+  </data>
+  <data name="Cesta.Pagamento" xml:space="preserve">
+    <value>Pagamento</value>
+  </data>
+  <data name="Cesta.PagamentoNaCompra" xml:space="preserve">
+    <value>Pagamento, benefício e cartão ficam na compra.</value>
+  </data>
+  <data name="Cesta.Preco" xml:space="preserve">
+    <value>Preço</value>
+  </data>
+  <data name="Cesta.PrecoMaisRecente" xml:space="preserve">
+    <value>Preço mais recente de cada produto em cada local.</value>
+  </data>
+  <data name="Cesta.PreviaDoComprovante" xml:space="preserve">
+    <value>Prévia do comprovante</value>
+  </data>
+  <data name="Cesta.Principais" xml:space="preserve">
+    <value>Principais</value>
+  </data>
+  <data name="Cesta.PrivacidadeTitulo" xml:space="preserve">
+    <value>Privacidade</value>
+  </data>
+  <data name="Cesta.Produto" xml:space="preserve">
+    <value>Produto</value>
+  </data>
+  <data name="Cesta.ProdutoAtualizado" xml:space="preserve">
+    <value>Produto atualizado</value>
+  </data>
+  <data name="Cesta.ProdutoCadastrado" xml:space="preserve">
+    <value>Produto cadastrado</value>
+  </data>
+  <data name="Cesta.ProdutoComHistorico" xml:space="preserve">
+    <value>Produto com histórico</value>
+  </data>
+  <data name="Cesta.ProdutoExcluido" xml:space="preserve">
+    <value>Produto excluído</value>
+  </data>
+  <data name="Cesta.ProdutoJaNaCompra" xml:space="preserve">
+    <value>Este produto já está na compra. O preço será atualizado.</value>
+  </data>
+  <data name="Cesta.Produtos" xml:space="preserve">
+    <value>Produtos</value>
+  </data>
+  <data name="Cesta.ProdutosSemCategoria" xml:space="preserve">
+    <value>Alguns produtos do arquivo não têm categoria. Eles entram na categoria escolhida abaixo.</value>
+  </data>
+  <data name="Cesta.ProximoMes" xml:space="preserve">
+    <value>Próximo mês</value>
+  </data>
+  <data name="Cesta.QuantoEmDinheiro" xml:space="preserve">
+    <value>Quanto em dinheiro</value>
+  </data>
+  <data name="Cesta.RendeMais" xml:space="preserve">
+    <value>Rende mais</value>
+  </data>
+  <data name="Cesta.RestanteNoCartao" xml:space="preserve">
+    <value>Restante no cartão de crédito:</value>
+  </data>
+  <data name="Cesta.SaldoDe" xml:space="preserve">
+    <value>Saldo de</value>
+  </data>
+  <data name="Cesta.SaldoDisponivel" xml:space="preserve">
+    <value>Saldo disponível:</value>
+  </data>
+  <data name="Cesta.SalvarCompra" xml:space="preserve">
+    <value>Salvar compra</value>
+  </data>
+  <data name="Cesta.SelecionarCartaoBeneficio" xml:space="preserve">
+    <value>Selecionar cartão de benefício</value>
+  </data>
+  <data name="Cesta.SelecionarCartaoCredito" xml:space="preserve">
+    <value>Selecionar cartão de crédito</value>
+  </data>
+  <data name="Cesta.SelecionarLancamentoFatura" xml:space="preserve">
+    <value>Selecionar lançamento da fatura</value>
+  </data>
+  <data name="Cesta.SelecionarLocalDeCompra" xml:space="preserve">
+    <value>Selecionar local de compra</value>
+  </data>
+  <data name="Cesta.SelecioneCategoriaProduto" xml:space="preserve">
+    <value>Selecione a categoria do produto.</value>
+  </data>
+  <data name="Cesta.SelecioneOProduto" xml:space="preserve">
+    <value>Selecione o produto.</value>
+  </data>
+  <data name="Cesta.SeletorArquivosFalha" xml:space="preserve">
+    <value>Não foi possível abrir o seletor de arquivos.</value>
+  </data>
+  <data name="Cesta.SemCestaMesAnterior" xml:space="preserve">
+    <value>Não há cesta do mês anterior para trazer.</value>
+  </data>
+  <data name="Cesta.SemLocal" xml:space="preserve">
+    <value>Sem local</value>
+  </data>
+  <data name="Cesta.SemProdutoCadastradoCesta" xml:space="preserve">
+    <value>Não há produto cadastrado para a cesta.</value>
+  </data>
+  <data name="Cesta.SomaDasLinhas" xml:space="preserve">
+    <value>Soma das linhas {0}</value>
+  </data>
+  <data name="Cesta.TentarDeNovo" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="Cesta.TituloDialogo" xml:space="preserve">
+    <value>Cesta básica</value>
+  </data>
+  <data name="Cesta.Todas" xml:space="preserve">
+    <value>Todas…</value>
+  </data>
+  <data name="Cesta.Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Cesta.TotalDaCesta" xml:space="preserve">
+    <value>Total da cesta</value>
+  </data>
+  <data name="Cesta.TotalDoCupom" xml:space="preserve">
+    <value>Total do cupom {0}</value>
+  </data>
+  <data name="Cesta.TrazerMesAnterior" xml:space="preserve">
+    <value>Trazer cesta do mês anterior</value>
+  </data>
+  <data name="Cesta.Trocar" xml:space="preserve">
+    <value>Trocar</value>
+  </data>
+  <data name="Cesta.TrocarOuDesfazer" xml:space="preserve">
+    <value>Trocar ou desfazer o produto.</value>
+  </data>
+  <data name="Cesta.UmaFotoPronta" xml:space="preserve">
+    <value>1 foto pronta. Em cupons compridos, tire outra do trecho que faltou.</value>
+  </data>
+  <data name="Cesta.UsarCartaoBeneficio" xml:space="preserve">
+    <value>Usar cartão de benefício</value>
+  </data>
+  <data name="Cesta.ValorUsadoBeneficio" xml:space="preserve">
+    <value>Valor usado do benefício</value>
+  </data>
+  <data name="Cesta.VariasFotosProntas" xml:space="preserve">
+    <value>{0} fotos prontas. Adicione outra do trecho que faltou ou analise agora.</value>
+  </data>
+  <data name="Cesta.VerErroDetalhado" xml:space="preserve">
+    <value>Ver erro detalhado</value>
+  </data>
+  <data name="Cesta.Voltar" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Erro.CadastroProdutoFalha" xml:space="preserve">
+    <value>Não foi possível cadastrar o produto.</value>
+  </data>
+  <data name="Erro.FaturaTotalMinimo" xml:space="preserve">
+    <value>O total líquido da fatura precisa ser de pelo menos {0}.</value>
+  </data>
+  <data name="Erro.PagamentoSomaSaldo" xml:space="preserve">
+    <value>Dinheiro e cartão de crédito precisam somar o saldo da compra.</value>
+  </data>
+  <data name="Erro.InformeTipoBeneficio" xml:space="preserve">
+    <value>Informe o tipo do cartão de benefício.</value>
+  </data>
+  <data name="Erro.InformeDataCompra" xml:space="preserve">
+    <value>Informe a data da compra.</value>
+  </data>
+  <data name="Erro.IncluaProduto" xml:space="preserve">
+    <value>Inclua ao menos um produto.</value>
+  </data>
+  <data name="Erro.ItemPrecoPositivo" xml:space="preserve">
+    <value>Todo item precisa de um preço maior que zero.</value>
+  </data>
+  <data name="Erro.InformeValorBeneficio" xml:space="preserve">
+    <value>Informe o valor usado do cartão de benefício.</value>
+  </data>
+  <data name="Erro.SaldoBeneficioInsuficiente" xml:space="preserve">
+    <value>Saldo insuficiente no cartão de benefício (disponível: {0}). Recarregue antes de usar.</value>
+  </data>
+  <data name="Erro.DinheiroPassaSaldo" xml:space="preserve">
+    <value>O dinheiro não pode passar do saldo.</value>
+  </data>
+  <data name="Erro.CategoriaNaoExiste" xml:space="preserve">
+    <value>A categoria "{0}" não existe.</value>
+  </data>
+  <data name="Erro.InformeData" xml:space="preserve">
+    <value>Informe a data.</value>
+  </data>
+  <data name="Erro.DataFormatoCsv" xml:space="preserve">
+    <value>Use a data no formato dd/MM/yyyy.</value>
+  </data>
+  <data name="Erro.InformeDescricao" xml:space="preserve">
+    <value>Informe a descrição.</value>
+  </data>
+  <data name="Erro.DescricaoMaximo" xml:space="preserve">
+    <value>A descrição pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="Erro.InformeValor" xml:space="preserve">
+    <value>Informe o valor.</value>
+  </data>
+  <data name="Erro.ValorFormatoCsv" xml:space="preserve">
+    <value>Use o valor no formato 1234,56, sem o símbolo da moeda e sem ponto.</value>
+  </data>
+  <data name="Erro.ValorAcimaLimite" xml:space="preserve">
+    <value>O valor passa do limite permitido.</value>
+  </data>
+  <data name="Erro.InformeCategoria" xml:space="preserve">
+    <value>Informe a categoria.</value>
+  </data>
+  <data name="Erro.NaturezaOpcoes" xml:space="preserve">
+    <value>Use Avulsa, Parcelada ou Assinatura.</value>
+  </data>
+  <data name="Erro.ParcelaSoParcelada" xml:space="preserve">
+    <value>Parcela atual e total de parcelas só valem para a natureza Parcelada.</value>
+  </data>
+  <data name="Erro.InformeParcelas" xml:space="preserve">
+    <value>Informe a parcela atual e o total de parcelas.</value>
+  </data>
+  <data name="Erro.ParcelasJuntas" xml:space="preserve">
+    <value>Informe a parcela atual e o total de parcelas juntas.</value>
+  </data>
+  <data name="Erro.ParcelaInteira" xml:space="preserve">
+    <value>Use um número inteiro na parcela atual.</value>
+  </data>
+  <data name="Erro.ParcelaMaiorZero" xml:space="preserve">
+    <value>A parcela atual precisa ser maior que zero.</value>
+  </data>
+  <data name="Erro.TotalParcelasInteiro" xml:space="preserve">
+    <value>Use um número inteiro no total de parcelas.</value>
+  </data>
+  <data name="Erro.TotalParcelasMaiorZero" xml:space="preserve">
+    <value>O total de parcelas precisa ser maior que zero.</value>
+  </data>
+  <data name="Erro.ParcelaNaoMaiorTotal" xml:space="preserve">
+    <value>A parcela atual não pode ser maior que o total de parcelas.</value>
+  </data>
+  <data name="Cesta.ValeAlimentacao" xml:space="preserve">
+    <value>Vale Alimentação</value>
+  </data>
+  <data name="Cesta.ValeRefeicao" xml:space="preserve">
+    <value>Vale Refeição</value>
+  </data>
+  <data name="Cesta.OutroBeneficio" xml:space="preserve">
+    <value>Outro benefício</value>
+  </data>
+  <data name="Cesta.ErroLinhaInformeNome" xml:space="preserve">
+    <value>Linha {0}: informe o nome do produto.</value>
+  </data>
+  <data name="Cesta.ErroLinhaNomeMaximo" xml:space="preserve">
+    <value>Linha {0}: o nome pode ter no máximo 80 caracteres.</value>
+  </data>
+  <data name="Cesta.DescricaoCompra" xml:space="preserve">
+    <value>Cesta básica — {0}</value>
+  </data>
+  <data name="Cesta.ObsTotal" xml:space="preserve">
+    <value>Total da cesta: {0}</value>
+  </data>
+  <data name="Cesta.ObsDesconto" xml:space="preserve">
+    <value>{0}: {1} (desconto)</value>
+  </data>
+  <data name="Cesta.ObsCustoBolso" xml:space="preserve">
+    <value>Custo de bolso: {0}</value>
+  </data>
+  <data name="Cesta.ObsAproveitamento" xml:space="preserve">
+    <value>Aproveitamento do benefício: {0}%</value>
+  </data>
+  <data name="Cesta.ObsDinheiro" xml:space="preserve">
+    <value>Dinheiro: {0}</value>
+  </data>
+  <data name="Cesta.ObsCartao" xml:space="preserve">
+    <value>Cartão de crédito: {0}</value>
+  </data>
+  <data name="Cesta.SituacaoCoberta" xml:space="preserve">
+    <value>Coberta</value>
+  </data>
+  <data name="Cesta.ApoioBeneficioSim" xml:space="preserve">
+    <value>O valor sai do saldo do cartão de benefício.</value>
+  </data>
+  <data name="Cesta.ApoioBeneficioNao" xml:space="preserve">
+    <value>A compra fica para dinheiro ou cartão de crédito.</value>
+  </data>
+  <data name="Cesta.ContagemNenhum" xml:space="preserve">
+    <value>Nenhum item</value>
+  </data>
+  <data name="Cesta.ContagemUm" xml:space="preserve">
+    <value>1 item</value>
+  </data>
+  <data name="Cesta.ContagemVarios" xml:space="preserve">
+    <value>{0} itens</value>
+  </data>
+  <data name="Cesta.CompRegistreSegunda" xml:space="preserve">
+    <value>Registre a segunda compra para ver onde está mais barato e a economia em valor e percentual.</value>
+  </data>
+  <data name="Cesta.CompMenos" xml:space="preserve">
+    <value>Neste mês a cesta custou {0} a menos que no mês anterior ({1} de economia).</value>
+  </data>
+  <data name="Cesta.CompMais" xml:space="preserve">
+    <value>Neste mês a cesta custou {0} a mais que no mês anterior ({1}).</value>
+  </data>
+  <data name="Cesta.CompIgual" xml:space="preserve">
+    <value>Neste mês a cesta ficou no mesmo valor do mês anterior.</value>
+  </data>
+  <data name="Cesta.CompEmpatados" xml:space="preserve">
+    <value>Os locais estão empatados no total da cesta comparável.</value>
+  </data>
+  <data name="Cesta.CompMaisBaratoQue" xml:space="preserve">
+    <value>O {0} está {1} mais barato que o {2} (economia de {3} na cesta comparável).</value>
+  </data>
+  <data name="Cesta.CompSemComum" xml:space="preserve">
+    <value>Há compras em mais de um local, mas nenhum produto aparece em todos. Compare o preço de cada produto abaixo.</value>
+  </data>
+  <data name="Cesta.CompMesmoValor" xml:space="preserve">
+    <value>A compra mais recente no {0} ficou no mesmo valor da anterior.</value>
+  </data>
+  <data name="Cesta.CompMaisBarata" xml:space="preserve">
+    <value>Na compra mais recente no {0}, a cesta ficou {1} mais barata que a anterior (economia de {2}).</value>
+  </data>
+  <data name="Cesta.CompMaisCara" xml:space="preserve">
+    <value>Na compra mais recente no {0}, a cesta ficou {1} mais cara que a anterior (aumento de {2}).</value>
+  </data>
+  <data name="Lanc.SubtituloEstorno" xml:space="preserve">
+    <value>{0} · Estorno</value>
+  </data>
+  <data name="Csv.AcaoImportar" xml:space="preserve">
+    <value>Importar CSV</value>
+  </data>
+  <data name="Csv.BaixarModelo" xml:space="preserve">
+    <value>Baixar modelo</value>
+  </data>
+  <data name="Csv.EscolherArquivo" xml:space="preserve">
+    <value>Escolher arquivo</value>
+  </data>
+  <data name="Csv.ConfirmarImportacao" xml:space="preserve">
+    <value>Confirmar importação</value>
+  </data>
+  <data name="Csv.LendoArquivo" xml:space="preserve">
+    <value>Lendo o arquivo…</value>
+  </data>
+  <data name="Csv.Importando" xml:space="preserve">
+    <value>Importando…</value>
+  </data>
+  <data name="Csv.Titulo" xml:space="preserve">
+    <value>Importar CSV</value>
+  </data>
+  <data name="Csv.TituloCompartilharModelo" xml:space="preserve">
+    <value>Modelo de fatura OrcaFacil</value>
+  </data>
+  <data name="Csv.SalvarAntes" xml:space="preserve">
+    <value>Salve a fatura antes de importar o CSV.</value>
+  </data>
+  <data name="Csv.MesFechado" xml:space="preserve">
+    <value>O mês desta fatura está fechado. Reabra o período para importar.</value>
+  </data>
+  <data name="Csv.NadaSelecionado" xml:space="preserve">
+    <value>Selecione ao menos uma linha para importar.</value>
+  </data>
+  <data name="Csv.SemLinhas" xml:space="preserve">
+    <value>Nenhuma linha para importar. As linhas de exemplo do modelo são ignoradas.</value>
+  </data>
+  <data name="Csv.IncluirDuplicata" xml:space="preserve">
+    <value>Incluir uma duplicata recusa a importação inteira. Desmarque para ignorar.</value>
+  </data>
+  <data name="Csv.EscolhaArquivo" xml:space="preserve">
+    <value>Baixe o modelo ou escolha um arquivo CSV.</value>
+  </data>
+  <data name="Csv.FalhaImportacao" xml:space="preserve">
+    <value>Não foi possível importar o CSV. Tente de novo.</value>
+  </data>
+  <data name="Csv.FalhaModelo" xml:space="preserve">
+    <value>Não foi possível compartilhar o modelo. {0}</value>
+  </data>
+  <data name="Csv.ArquivoIlegivel" xml:space="preserve">
+    <value>O arquivo não pôde ser lido. Nada foi importado.</value>
+  </data>
+  <data name="Csv.LinhasSelecionadas" xml:space="preserve">
+    <value>{0} de {1} linhas selecionadas</value>
+  </data>
+  <data name="Csv.ResumoItemUm" xml:space="preserve">
+    <value>1 item importado</value>
+  </data>
+  <data name="Csv.ResumoItens" xml:space="preserve">
+    <value>{0} itens importados</value>
+  </data>
+  <data name="Csv.ResumoDuplicataUm" xml:space="preserve">
+    <value>1 duplicata ignorada</value>
+  </data>
+  <data name="Csv.ResumoDuplicatas" xml:space="preserve">
+    <value>{0} duplicatas ignoradas</value>
+  </data>
+  <data name="Csv.ResumoFormato" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Csv.AriaRemoverLinha" xml:space="preserve">
+    <value>Remover a linha {0} da importação</value>
+  </data>
+  <data name="Csv.AriaIncluirLinha" xml:space="preserve">
+    <value>Incluir a linha {0} na importação</value>
+  </data>
+  <data name="Csv.Incluir" xml:space="preserve">
+    <value>Incluir</value>
+  </data>
+  <data name="Csv.Ignorar" xml:space="preserve">
+    <value>Ignorar</value>
+  </data>
+  <data name="Csv.AriaIncluirDuplicata" xml:space="preserve">
+    <value>Incluir a duplicata da linha {0}</value>
+  </data>
+  <data name="Csv.AriaIgnorarDuplicata" xml:space="preserve">
+    <value>Ignorar a duplicata da linha {0}</value>
+  </data>
+  <data name="Csv.SubtituloLinha" xml:space="preserve">
+    <value>Linha {0} · {1} · {2}</value>
+  </data>
+  <data name="Csv.TextoErroLinha" xml:space="preserve">
+    <value>Linha {0} · {1}: {2}</value>
+  </data>
+  <data name="Csv.ArquivoVazio" xml:space="preserve">
+    <value>O arquivo está vazio. Nada foi importado.</value>
+  </data>
+  <data name="Csv.Utf8Bom" xml:space="preserve">
+    <value>O arquivo precisa estar em UTF-8 com BOM. Nada foi importado.</value>
+  </data>
+  <data name="Csv.Utf8Invalido" xml:space="preserve">
+    <value>O arquivo não está em UTF-8 válido. Nada foi importado.</value>
+  </data>
+  <data name="Csv.SemCabecalho" xml:space="preserve">
+    <value>O arquivo não tem o cabeçalho. A segunda linha precisa ser exatamente {0}. Nada foi importado.</value>
+  </data>
+  <data name="Csv.CabecalhoDivergente" xml:space="preserve">
+    <value>O cabeçalho não confere com o modelo. A segunda linha precisa ser exatamente {0}. Nada foi importado.</value>
+  </data>
+  <data name="Csv.SemVersao" xml:space="preserve">
+    <value>A versão do arquivo não foi informada. A primeira linha precisa ser OrcaFacil;Fatura;1. Nada foi importado.</value>
+  </data>
+  <data name="Csv.VersaoNaoSuportada" xml:space="preserve">
+    <value>A versão {0} do arquivo não é suportada. Nada foi importado. Baixe o modelo da versão {1}.</value>
+  </data>
+  <data name="Csv.NaoEhFatura" xml:space="preserve">
+    <value>O arquivo não é uma fatura do OrcaFacil. A primeira linha precisa ser OrcaFacil;Fatura;1. Nada foi importado.</value>
+  </data>
+  <data name="Csv.FecheAspas" xml:space="preserve">
+    <value>Feche as aspas da linha.</value>
+  </data>
+  <data name="Csv.OitoColunas" xml:space="preserve">
+    <value>A linha precisa ter 8 colunas separadas por ponto e vírgula, como no modelo.</value>
+  </data>
+  <data name="Lanc.ApoioFaturaPaga" xml:space="preserve">
+    <value>A fatura entra como paga.</value>
+  </data>
+  <data name="Lanc.ApoioFaturaPendente" xml:space="preserve">
+    <value>A fatura continua pendente até o pagamento.</value>
+  </data>
+  <data name="Csv.ArquivoGrande" xml:space="preserve">
+    <value>O arquivo passa de 1 MB. Nada foi importado.</value>
+  </data>
+  <data name="Erro.CompraFalhaAoGravar" xml:space="preserve">
+    <value>Não foi possível gravar a compra.</value>
+  </data>
+  <data name="Leitura.ConfirmacaoObrigatoria" xml:space="preserve">
+    <value>Confirme cada item com produto antes de salvar.</value>
+  </data>
+  <data name="Erro.ProdutoNomeDuplicado" xml:space="preserve">
+    <value>Já existe um produto com esse nome.</value>
+  </data>
+  <data name="Tutorial.Proximo" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
+  <data name="Tutorial.Voltar" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Tutorial.Pular" xml:space="preserve">
+    <value>Pular</value>
+  </data>
+  <data name="Tutorial.Concluir" xml:space="preserve">
+    <value>Concluir</value>
+  </data>
+  <data name="Tutorial.Progresso" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Tutorial.Secao" xml:space="preserve">
+    <value>Tutorial</value>
+  </data>
+  <data name="Tutorial.SecaoDescricao" xml:space="preserve">
+    <value>Veja de novo o que cada parte da tela faz. O tour volta na primeira visita a cada área.</value>
+  </data>
+  <data name="Tutorial.Rever" xml:space="preserve">
+    <value>Rever tutorial</value>
+  </data>
+  <data name="Tutorial.Reiniciado" xml:space="preserve">
+    <value>Tutorial reativado. Começa pela tela Início.</value>
+  </data>
+  <data name="Tutorial.Inicio.Intro.Titulo" xml:space="preserve">
+    <value>Bem-vindo</value>
+  </data>
+  <data name="Tutorial.Inicio.Intro.Texto" xml:space="preserve">
+    <value>Este tour mostra o que cada parte da tela faz. Você pode pular agora e rever depois em Configurações.</value>
+  </data>
+  <data name="Tutorial.Inicio.Menu.Titulo" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Tutorial.Inicio.Menu.Texto" xml:space="preserve">
+    <value>Abre o menu lateral, onde ficam as áreas do app.</value>
+  </data>
+  <data name="Tutorial.Inicio.Navegacao.Titulo" xml:space="preserve">
+    <value>Áreas do app</value>
+  </data>
+  <data name="Tutorial.Inicio.Navegacao.Texto" xml:space="preserve">
+    <value>Por aqui você chega em lançamentos, cesta, cartões, categorias, orçamento, metas, relatórios, perfil e configurações.</value>
+  </data>
+  <data name="Tutorial.Inicio.Perfil.Titulo" xml:space="preserve">
+    <value>Seu perfil</value>
+  </data>
+  <data name="Tutorial.Inicio.Perfil.Texto" xml:space="preserve">
+    <value>Mostra seu nome e sua foto. Toque para abrir a tela do perfil.</value>
+  </data>
+  <data name="Tutorial.Inicio.Periodo.Titulo" xml:space="preserve">
+    <value>Período</value>
+  </data>
+  <data name="Tutorial.Inicio.Periodo.Texto" xml:space="preserve">
+    <value>Escolhe se o painel mostra este mês ou tudo desde o início.</value>
+  </data>
+  <data name="Tutorial.Inicio.Resumo.Titulo" xml:space="preserve">
+    <value>Resumo</value>
+  </data>
+  <data name="Tutorial.Inicio.Resumo.Texto" xml:space="preserve">
+    <value>Saldo do período, receitas, despesas e quanto já foi pago.</value>
+  </data>
+  <data name="Tutorial.Inicio.Detalhes.Titulo" xml:space="preserve">
+    <value>Painéis</value>
+  </data>
+  <data name="Tutorial.Inicio.Detalhes.Texto" xml:space="preserve">
+    <value>Orçamentos do mês, despesas por categoria, comparação entre meses e metas de economia.</value>
+  </data>
+  <data name="Tutorial.Inicio.Novo.Titulo" xml:space="preserve">
+    <value>Novo lançamento</value>
+  </data>
+  <data name="Tutorial.Inicio.Novo.Texto" xml:space="preserve">
+    <value>Atalho para registrar uma receita ou uma despesa.</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Intro.Titulo" xml:space="preserve">
+    <value>Lançamentos</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Intro.Texto" xml:space="preserve">
+    <value>Aqui ficam as receitas e despesas do mês, com o que já foi pago e o que ainda está pendente.</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Mes.Titulo" xml:space="preserve">
+    <value>Mês</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Mes.Texto" xml:space="preserve">
+    <value>Troca o mês, mostra avisos e fecha ou reabre o período.</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Resumo.Titulo" xml:space="preserve">
+    <value>Resumo do mês</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Resumo.Texto" xml:space="preserve">
+    <value>Sobra, receitas, despesas e o quanto da receita já está comprometido.</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Filtros.Titulo" xml:space="preserve">
+    <value>Filtros</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Filtros.Texto" xml:space="preserve">
+    <value>Mostra tudo, só despesas, só receitas, o que falta pagar ou uma categoria.</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Lista.Titulo" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Lista.Texto" xml:space="preserve">
+    <value>Os lançamentos agrupados por dia. Toque em um para editar, marcar como pago ou excluir.</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Novo.Titulo" xml:space="preserve">
+    <value>Novo lançamento</value>
+  </data>
+  <data name="Tutorial.Lancamentos.Novo.Texto" xml:space="preserve">
+    <value>Registra uma receita ou despesa neste mês.</value>
+  </data>
+  <data name="Tutorial.Lancamento.Intro.Titulo" xml:space="preserve">
+    <value>Formulário</value>
+  </data>
+  <data name="Tutorial.Lancamento.Intro.Texto" xml:space="preserve">
+    <value>Aqui você descreve o lançamento: categoria, valor, data e se ele se repete.</value>
+  </data>
+  <data name="Tutorial.Lancamento.Campos.Titulo" xml:space="preserve">
+    <value>Dados</value>
+  </data>
+  <data name="Tutorial.Lancamento.Campos.Texto" xml:space="preserve">
+    <value>Categoria, descrição, data, valor e recorrência. Em fatura de cartão, os itens entram neste mesmo bloco.</value>
+  </data>
+  <data name="Tutorial.Lancamento.Salvar.Titulo" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Tutorial.Lancamento.Salvar.Texto" xml:space="preserve">
+    <value>Grava o lançamento. Se o mês estiver fechado, o botão fica desabilitado.</value>
+  </data>
+  <data name="Tutorial.Cesta.Intro.Titulo" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="Tutorial.Cesta.Intro.Texto" xml:space="preserve">
+    <value>Registra compras do mercado, compara preços e lê o comprovante com a inteligência artificial.</value>
+  </data>
+  <data name="Tutorial.Cesta.Mes.Titulo" xml:space="preserve">
+    <value>Mês da cesta</value>
+  </data>
+  <data name="Tutorial.Cesta.Mes.Texto" xml:space="preserve">
+    <value>Escolhe o mês das compras que aparecem abaixo.</value>
+  </data>
+  <data name="Tutorial.Cesta.Leitura.Titulo" xml:space="preserve">
+    <value>Leitura do comprovante</value>
+  </data>
+  <data name="Tutorial.Cesta.Leitura.Texto" xml:space="preserve">
+    <value>Mostra o andamento da leitura da foto e o atalho para a inteligência artificial.</value>
+  </data>
+  <data name="Tutorial.Cesta.Lista.Titulo" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="Tutorial.Cesta.Lista.Texto" xml:space="preserve">
+    <value>Cada compra lista os produtos, o total e o que foi pago com benefício ou cartão.</value>
+  </data>
+  <data name="Tutorial.Cesta.Acoes.Titulo" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="Tutorial.Cesta.Acoes.Texto" xml:space="preserve">
+    <value>Nova compra, leitura de comprovante, produtos, locais e importação.</value>
+  </data>
+  <data name="Tutorial.Cartoes.Intro.Titulo" xml:space="preserve">
+    <value>Cartões</value>
+  </data>
+  <data name="Tutorial.Cartoes.Intro.Texto" xml:space="preserve">
+    <value>Cartões de crédito e de benefício usados nos lançamentos e na cesta.</value>
+  </data>
+  <data name="Tutorial.Cartoes.Lista.Titulo" xml:space="preserve">
+    <value>Seus cartões</value>
+  </data>
+  <data name="Tutorial.Cartoes.Lista.Texto" xml:space="preserve">
+    <value>Nome, final e saldo do benefício. Dá para editar, recarregar ou inativar.</value>
+  </data>
+  <data name="Tutorial.Cartoes.Novo.Titulo" xml:space="preserve">
+    <value>Novo cartão</value>
+  </data>
+  <data name="Tutorial.Cartoes.Novo.Texto" xml:space="preserve">
+    <value>Cadastra um cartão de crédito ou de benefício.</value>
+  </data>
+  <data name="Tutorial.Categorias.Intro.Titulo" xml:space="preserve">
+    <value>Categorias</value>
+  </data>
+  <data name="Tutorial.Categorias.Intro.Texto" xml:space="preserve">
+    <value>As categorias organizam lançamentos, orçamento e a cesta.</value>
+  </data>
+  <data name="Tutorial.Categorias.Lista.Titulo" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="Tutorial.Categorias.Lista.Texto" xml:space="preserve">
+    <value>Nome, ícone, cor e se a categoria é de receita ou despesa.</value>
+  </data>
+  <data name="Tutorial.Categorias.Nova.Titulo" xml:space="preserve">
+    <value>Nova categoria</value>
+  </data>
+  <data name="Tutorial.Categorias.Nova.Texto" xml:space="preserve">
+    <value>Cria uma categoria para usar nos lançamentos.</value>
+  </data>
+  <data name="Tutorial.Orcamento.Intro.Titulo" xml:space="preserve">
+    <value>Orçamento</value>
+  </data>
+  <data name="Tutorial.Orcamento.Intro.Texto" xml:space="preserve">
+    <value>Define quanto você pretende gastar em cada categoria no mês.</value>
+  </data>
+  <data name="Tutorial.Orcamento.Mes.Titulo" xml:space="preserve">
+    <value>Mês</value>
+  </data>
+  <data name="Tutorial.Orcamento.Mes.Texto" xml:space="preserve">
+    <value>Troca o mês do orçamento. Cada mês tem os próprios limites.</value>
+  </data>
+  <data name="Tutorial.Orcamento.Lista.Titulo" xml:space="preserve">
+    <value>Limites</value>
+  </data>
+  <data name="Tutorial.Orcamento.Lista.Texto" xml:space="preserve">
+    <value>Quanto já foi gasto em relação ao limite e se a meta de redução está no caminho.</value>
+  </data>
+  <data name="Tutorial.Orcamento.Acoes.Titulo" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="Tutorial.Orcamento.Acoes.Texto" xml:space="preserve">
+    <value>Define um limite novo ou copia os orçamentos do mês anterior.</value>
+  </data>
+  <data name="Tutorial.Metas.Intro.Titulo" xml:space="preserve">
+    <value>Metas</value>
+  </data>
+  <data name="Tutorial.Metas.Intro.Texto" xml:space="preserve">
+    <value>Objetivos de economia, com valor guardado e prazo.</value>
+  </data>
+  <data name="Tutorial.Metas.Lista.Titulo" xml:space="preserve">
+    <value>Andamento</value>
+  </data>
+  <data name="Tutorial.Metas.Lista.Texto" xml:space="preserve">
+    <value>Quanto falta para o valor alvo. Dá para contribuir, editar ou concluir.</value>
+  </data>
+  <data name="Tutorial.Metas.Nova.Titulo" xml:space="preserve">
+    <value>Nova meta</value>
+  </data>
+  <data name="Tutorial.Metas.Nova.Texto" xml:space="preserve">
+    <value>Cria uma meta com nome, valor alvo e prazo.</value>
+  </data>
+  <data name="Tutorial.Relatorios.Intro.Titulo" xml:space="preserve">
+    <value>Relatórios</value>
+  </data>
+  <data name="Tutorial.Relatorios.Intro.Texto" xml:space="preserve">
+    <value>Consulta lançamentos de um intervalo e exporta o resultado.</value>
+  </data>
+  <data name="Tutorial.Relatorios.Filtros.Titulo" xml:space="preserve">
+    <value>Filtros</value>
+  </data>
+  <data name="Tutorial.Relatorios.Filtros.Texto" xml:space="preserve">
+    <value>Período, tipo e categoria. Gerar monta o resumo; exportar baixa o CSV.</value>
+  </data>
+  <data name="Tutorial.Relatorios.Resultado.Titulo" xml:space="preserve">
+    <value>Resultado</value>
+  </data>
+  <data name="Tutorial.Relatorios.Resultado.Texto" xml:space="preserve">
+    <value>Totais de receitas, despesas e saldo, seguidos da lista do intervalo.</value>
+  </data>
+  <data name="Tutorial.Perfil.Intro.Titulo" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Tutorial.Perfil.Intro.Texto" xml:space="preserve">
+    <value>Seu nome e sua foto aparecem no menu e nas boas-vindas.</value>
+  </data>
+  <data name="Tutorial.Perfil.Foto.Titulo" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="Tutorial.Perfil.Foto.Texto" xml:space="preserve">
+    <value>Tire uma selfie, escolha da galeria, gire ou remova a foto.</value>
+  </data>
+  <data name="Tutorial.Perfil.Dados.Titulo" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Tutorial.Perfil.Dados.Texto" xml:space="preserve">
+    <value>Nome e apelido usados na saudação. Salvar grava neste aparelho.</value>
+  </data>
+  <data name="Tutorial.Config.Intro.Titulo" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Tutorial.Config.Intro.Texto" xml:space="preserve">
+    <value>Idioma, moeda, tema, avisos e o tutorial. Tudo fica neste aparelho.</value>
+  </data>
+  <data name="Tutorial.Config.Preferencias.Titulo" xml:space="preserve">
+    <value>Preferências</value>
+  </data>
+  <data name="Tutorial.Config.Preferencias.Texto" xml:space="preserve">
+    <value>Idioma da interface, símbolo da moeda, tema claro ou escuro e o botão para rever este tour.</value>
+  </data>
+  <data name="Tutorial.Config.Abas.Titulo" xml:space="preserve">
+    <value>Mais ajustes</value>
+  </data>
+  <data name="Tutorial.Config.Abas.Texto" xml:space="preserve">
+    <value>Notificações, armazenamento da base e a inteligência artificial da leitura de comprovantes.</value>
+  </data>
+</root>

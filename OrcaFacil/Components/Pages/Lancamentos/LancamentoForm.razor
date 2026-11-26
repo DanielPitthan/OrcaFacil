@@ -13,6 +13,7 @@
 @inject IDialogService DialogService
 @inject CascoNavegacao Casco
 @inject RascunhoLancamento Rascunho
+@inject IStringLocalizer<Textos> T
 
 @if (_carregando)
 {
@@ -22,21 +23,23 @@ else if (UsarLayoutFatura)
 {
     <EditForm Model="_modelo" OnSubmit="SalvarSePermitidoAsync">
         <DataAnnotationsValidator />
+        <div data-tour="lanc-form">
         <FaturaCartaoPainel @ref="_painel" Modelo="_modelo" Data="_data" DataChanged="AlterarDataFaturaAsync"
                             PeriodoBloqueado="PeriodoBloqueado" MensagemPeriodo="@MensagemPeriodo"
                             Categorias="_categorias" Cartoes="CartoesCreditoDisponiveis"
                             OnCancelar="Voltar" OnAlterouCartao="AtualizarCasco" />
+        </div>
     </EditForm>
 }
 else
 {
     <div class="d-flex justify-space-between align-center mb-4">
-        <MudText Typo="Typo.h5">@(Id.HasValue ? "Editar Lançamento" : "Novo Lançamento")</MudText>
+        <MudText Typo="Typo.h5">@(Id.HasValue ? T["Lanc.EditarTitulo"] : T["Lanc.NovoTitulo"])</MudText>
         @if (Id.HasValue)
         {
-            <MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" AriaLabel="Ações do lançamento"
+            <MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" AriaLabel="@T["Lanc.AcoesLancamento"]"
                      AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
-                <MudMenuItem Disabled="@(!PodeExcluir)" OnClick="ExcluirAsync">Excluir</MudMenuItem>
+                <MudMenuItem Disabled="@(!PodeExcluir)" OnClick="ExcluirAsync">@T["Comum.Excluir"]</MudMenuItem>
             </MudMenu>
         }
     </div>
@@ -45,44 +48,38 @@ else
 {
     <MudAlert Severity="Severity.Warning" Icon="@Icons.Material.Filled.Lock" Dense="true" Class="mb-3">
         @(_periodoOriginalFechado
-            ? $"Este lançamento pertence a um mês fechado ({_dataOriginal:MM/yyyy}). Reabra o período na tela de Lançamentos para alterá-lo."
-            : $"O mês {_data:MM/yyyy} está fechado. Escolha outra data ou reabra o período.")
+            ? T["Lanc.PeriodoOriginalFechado", _dataOriginal]
+            : T["Lanc.PeriodoDataFechado", _data])
     </MudAlert>
 }
 
-<EditForm Model="_modelo" OnValidSubmit="SalvarAsync">
+<EditForm Model="_modelo" OnValidSubmit="SalvarAsync" data-tour="lanc-form">
     <DataAnnotationsValidator />
 
     @if (MostrarItens)
     {
         <MudPaper Class="pa-4" Elevation="2">
-            <MudSelect T="int" Value="_modelo.CategoriaId" ValueChanged="OnCategoriaChanged" Label="Categoria" For="@(() => _modelo.CategoriaId)" Class="mb-3">
+            <MudSelect T="int" Value="_modelo.CategoriaId" ValueChanged="OnCategoriaChanged" Label="@T["Lanc.Categoria"]" For="@(() => _modelo.CategoriaId)" Class="mb-3">
+                <MudSelectItem T="int" Value="0" Disabled="true" Style="display:none">@string.Empty</MudSelectItem>
                 @foreach (var categoria in CategoriasFiltradas)
                 {
                     <MudSelectItem T="int" Value="@categoria.Id">@categoria.Icone @categoria.Nome</MudSelectItem>
                 }
             </MudSelect>
 
-            <div class="of-lancamento-topo mb-3">
-                <div class="of-lancamento-descricao">
-                    <MudTextField T="string" Label="Descrição" @bind-Value="_modelo.Descricao" For="@(() => _modelo.Descricao)" />
-                </div>
-                <div class="of-lancamento-data">
-                    <MudDatePicker Label="Data" @bind-Date="_data" @bind-Date:after="VerificarPeriodoAsync" />
-                </div>
-            </div>
+            <MudDatePicker Label="@T["Lanc.Data"]" @bind-Date="_data" @bind-Date:after="VerificarPeriodoAsync" Class="mb-3" />
 
             @if (EhCartaoCredito)
             {
                 @if (CartoesCreditoDisponiveis.Count == 0)
                 {
                     <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">
-                        Cadastre seus cartões em Cartões para associar esta fatura a um cartão.
+                        @T["Lanc.CadastreCartoes"]
                     </MudAlert>
                 }
                 else
                 {
-                    <MudSelect T="int?" @bind-Value="_modelo.CartaoId" Label="Cartão de crédito" Class="mb-3" AnchorOrigin="Origin.BottomCenter">
+                    <MudSelect T="int?" @bind-Value="_modelo.CartaoId" Label="@T["Lanc.CartaoCredito"]" Class="mb-3" AnchorOrigin="Origin.BottomCenter">
                         @foreach (var cartao in CartoesCreditoDisponiveis)
                         {
                             <MudSelectItem T="int?" Value="@((int?)cartao.Id)">@cartao.Rotulo</MudSelectItem>
@@ -92,47 +89,47 @@ else
             }
 
             @* Passar item, como no caixa. Cada inclusão é uma linha nova, mesmo repetindo a categoria. *@
-            <MudText Typo="Typo.subtitle2">Passar item</MudText>
-            <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-2">A categoria pode se repetir. Use o descritivo para dizer onde foi cada compra.</MudText>
-            <MudSelect T="int" @bind-Value="_itemCategoriaId" Label="Despesa" Class="mb-2" AnchorOrigin="Origin.BottomCenter">
+            <MudText Typo="Typo.subtitle2">@T["Lanc.PassarItem"]</MudText>
+            <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-2">@T["Lanc.PassarItemDica"]</MudText>
+            <MudSelect T="int" @bind-Value="_itemCategoriaId" Label="@T["Lanc.Despesa"]" Class="mb-2" AnchorOrigin="Origin.BottomCenter">
                 @foreach (var categoria in CategoriasDosItens)
                 {
                     <MudSelectItem T="int" Value="@categoria.Id">@categoria.Icone @categoria.Nome</MudSelectItem>
                 }
             </MudSelect>
-            <MudTextField T="string" @bind-Value="_itemDescritivo" Label="Descritivo (opcional)"
-                          Placeholder="Ex.: McDonald's, Big Steak, Netflix"
+            <MudTextField T="string" @bind-Value="_itemDescritivo" Label="@T["Lanc.DescritivoOpcional"]"
+                          Placeholder="@T["Lanc.DescritivoExemplo"]"
                           MaxLength="@ItensFaturaInclusao.DescritivoMaximo" Counter="@ItensFaturaInclusao.DescritivoMaximo"
                           Immediate="true" Class="mb-2" />
             <div class="of-linha-valor mb-2">
                 <div class="of-linha-valor-campo">
-                    <CampoNumerico @ref="_valorCampo" TNumber="decimal" @bind-Value="_itemValor" Label="Valor"
-                                    Adornment="Adornment.Start" AdornmentText="R$" />
+                    <CampoNumerico @ref="_valorCampo" TNumber="decimal" @bind-Value="_itemValor" Label="@T["Lanc.Valor"]"
+                                    Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" />
                 </div>
-                <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="Incluir item" Color="Color.Success"
+                <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="@T["Lanc.IncluirItem"]" Color="Color.Success"
                                Variant="Variant.Filled" Size="Size.Medium" OnClick="IncluirItemAsync" />
             </div>
 
-            <MudText Typo="Typo.caption" Color="Color.Secondary">Natureza</MudText>
+            <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Lanc.Natureza"]</MudText>
             <MudChipSet T="NaturezaItemLancamento" SelectedValue="_itemNatureza" SelectedValueChanged="AlterarNatureza"
                         SelectionMode="SelectionMode.SingleSelection" CheckMark="false" Class="mb-2">
-                <MudChip T="NaturezaItemLancamento" Value="NaturezaItemLancamento.Avulsa" Text="Avulsa" Color="Color.Primary" Variant="Variant.Outlined" />
-                <MudChip T="NaturezaItemLancamento" Value="NaturezaItemLancamento.Parcelada" Text="Parcelada" Color="Color.Primary" Variant="Variant.Outlined" />
-                <MudChip T="NaturezaItemLancamento" Value="NaturezaItemLancamento.Assinatura" Text="Assinatura" Color="Color.Primary" Variant="Variant.Outlined" />
+                <MudChip T="NaturezaItemLancamento" Value="NaturezaItemLancamento.Avulsa" Text="@T["Lanc.Avulsa"]" Color="Color.Primary" Variant="Variant.Outlined" />
+                <MudChip T="NaturezaItemLancamento" Value="NaturezaItemLancamento.Parcelada" Text="@T["Lanc.Parcelada"]" Color="Color.Primary" Variant="Variant.Outlined" />
+                <MudChip T="NaturezaItemLancamento" Value="NaturezaItemLancamento.Assinatura" Text="@T["Lanc.Assinatura"]" Color="Color.Primary" Variant="Variant.Outlined" />
             </MudChipSet>
             @if (_itemNatureza == NaturezaItemLancamento.Parcelada)
             {
                 <div class="d-flex align-center ga-2 mb-2">
-                    <MudNumericField T="int?" @bind-Value="_itemParcelaAtual" Label="Parcela" Min="1" Style="flex:1;"
+                    <MudNumericField T="int?" @bind-Value="_itemParcelaAtual" Label="@T["Lanc.Parcela"]" Min="1" Style="flex:1;"
                                      InputMode="InputMode.numeric" UserAttributes="@AtributosInteiro" />
                     <MudText Typo="Typo.h6">/</MudText>
-                    <MudNumericField T="int?" @bind-Value="_itemTotalParcelas" Label="de" Min="1" Style="flex:1;"
+                    <MudNumericField T="int?" @bind-Value="_itemTotalParcelas" Label="@T["Lanc.De"]" Min="1" Style="flex:1;"
                                      InputMode="InputMode.numeric" UserAttributes="@AtributosInteiro" />
                 </div>
             }
             else if (_itemNatureza == NaturezaItemLancamento.Assinatura)
             {
-                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-2">Repete na fatura seguinte ao trazer o mês anterior.</MudText>
+                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-2">@T["Lanc.AssinaturaDica"]</MudText>
             }
 
             @if (_erroItem is not null)
@@ -143,11 +140,11 @@ else
             @* Lista de itens passados *@
             @if (_modelo.Itens.Count == 0)
             {
-                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">Nenhum item ainda. Inclua um por vez, como no caixa.</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">@T["Lanc.NenhumItem"]</MudText>
             }
             else
             {
-                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-1">@_modelo.Itens.Count @(_modelo.Itens.Count == 1 ? "item" : "itens")</MudText>
+                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-1">@_modelo.Itens.Count @(_modelo.Itens.Count == 1 ? T["Lanc.ItemUm"] : T["Lanc.ItemVarios"])</MudText>
                 @foreach (var item in _modelo.Itens)
                 {
                     var categoria = _categorias.FirstOrDefault(c => c.Id == item.CategoriaId);
@@ -155,12 +152,12 @@ else
                         <div class="of-item-fatura-texto">
                             @if (_linhaEditando == item)
                             {
-                                <MudTextField T="string" @bind-Value="item.Descritivo" Label="Descritivo (opcional)"
-                                              Placeholder="Ex.: McDonald's, Netflix"
+                                <MudTextField T="string" @bind-Value="item.Descritivo" Label="@T["Lanc.DescritivoOpcional"]"
+                                              Placeholder="@T["Lanc.DescritivoExemploCurto"]"
                                               MaxLength="@ItensFaturaInclusao.DescritivoMaximo" Counter="@ItensFaturaInclusao.DescritivoMaximo"
                                               Immediate="true" Class="mb-1" />
-                                <CampoNumerico TNumber="decimal" @bind-Value="item.Valor" Label="Valor"
-                                                Adornment="Adornment.Start" AdornmentText="R$" />
+                                <CampoNumerico TNumber="decimal" @bind-Value="item.Valor" Label="@T["Lanc.Valor"]"
+                                                Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" />
                             }
                             else
                             {
@@ -173,7 +170,7 @@ else
                         @if (_linhaEditando == item)
                         {
                             <MudIconButton Icon="@Icons.Material.Filled.Check" Color="Color.Success" Size="Size.Small"
-                                           aria-label="Confirmar item" OnClick="@(() => ConfirmarEdicao(item))" />
+                                           aria-label="@T["Lanc.ConfirmarItem"]" OnClick="@(() => ConfirmarEdicao(item))" />
                         }
                         else
                         {
@@ -181,7 +178,7 @@ else
                                 <MudText Typo="Typo.body2">@item.Valor.ToString("C")</MudText>
                             </div>
                         }
-                        <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Error" Size="Size.Small" aria-label="Remover item"
+                        <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Error" Size="Size.Small" aria-label="@T["Lanc.RemoverItem"]"
                                        OnClick="@(() => RemoverLinha(item))" />
                     </div>
                 }
@@ -189,70 +186,69 @@ else
             }
 
             @* Pagamento, só no fim *@
-            <MudText Typo="Typo.subtitle2" Class="mb-2">Pagamento</MudText>
-            <CampoNumerico TNumber="decimal" Label="Total da fatura" @bind-Value="_modelo.Valor" For="@(() => _modelo.Valor)"
-                            Adornment="Adornment.Start" AdornmentText="R$" Class="mb-2" />
+            <MudText Typo="Typo.subtitle2" Class="mb-2">@T["Lanc.Pagamento"]</MudText>
+            <CampoNumerico TNumber="decimal" Label="@T["Lanc.TotalFatura"]" @bind-Value="_modelo.Valor" For="@(() => _modelo.Valor)"
+                            Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mb-2" />
 
             @if (_modelo.Itens.Count > 0)
             {
                 <MudProgressLinear Value="@PercentualClassificado" Color="@(SomaEstoura ? Color.Error : Color.Primary)"
                                    Rounded="true" Size="Size.Small" Class="mb-1" />
                 <div class="d-flex justify-space-between mb-1">
-                    <MudText Typo="Typo.caption">Itens somam @SomaItens.ToString("C")</MudText>
+                    <MudText Typo="Typo.caption">@(T["Lanc.ItensSomam", SomaItens.ToString("C")])</MudText>
                     <MudText Typo="Typo.caption" Color="@(SomaEstoura ? Color.Error : Color.Secondary)">
-                        @(SomaEstoura ? $"Excede o total em {(-Restante):C}" : $"Restante {_categoriaSelecionada?.Nome}: {Restante:C}")
+                        @(SomaEstoura ? T["Lanc.ExcedeTotal", (-Restante).ToString("C")] : T["Lanc.RestanteCategoria", _categoriaSelecionada?.Nome, Restante.ToString("C")])
                     </MudText>
                 </div>
             }
             @if (SomaEstoura)
             {
-                <MudAlert Severity="Severity.Error" Dense="true" Class="mb-2">A soma dos itens não pode passar do total da fatura.</MudAlert>
+                <MudAlert Severity="Severity.Error" Dense="true" Class="mb-2">@T["Lanc.SomaEstoura"]</MudAlert>
             }
 
-            <MudCheckBox T="bool" @bind-Value="_modelo.Pago" Label="Pago" Class="mb-2" />
+            <MudTextField T="string" Label="@T["Lanc.Descricao"]" @bind-Value="_modelo.Descricao" For="@(() => _modelo.Descricao)" Class="mb-2" />
 
-            <MudSelect T="TipoRecorrencia" @bind-Value="_modelo.Recorrencia" Label="Recorrência" Class="mb-2">
-                <MudSelectItem Value="TipoRecorrencia.Unica">Única</MudSelectItem>
-                <MudSelectItem Value="TipoRecorrencia.Semanal">Semanal</MudSelectItem>
-                <MudSelectItem Value="TipoRecorrencia.Mensal">Mensal</MudSelectItem>
-                <MudSelectItem Value="TipoRecorrencia.Anual">Anual</MudSelectItem>
+            <MudSelect T="TipoRecorrencia" @bind-Value="_modelo.Recorrencia" Label="@T["Lanc.Recorrencia"]" Class="mb-2">
+                <MudSelectItem Value="TipoRecorrencia.Unica">@T["Lanc.RecorrenciaUnica"]</MudSelectItem>
+                <MudSelectItem Value="TipoRecorrencia.Semanal">@T["Lanc.RecorrenciaSemanal"]</MudSelectItem>
+                <MudSelectItem Value="TipoRecorrencia.Mensal">@T["Lanc.RecorrenciaMensal"]</MudSelectItem>
+                <MudSelectItem Value="TipoRecorrencia.Anual">@T["Lanc.RecorrenciaAnual"]</MudSelectItem>
             </MudSelect>
 
             <div class="of-form-acoes">
-                <MudButton Variant="Variant.Text" OnClick="Voltar">Cancelar</MudButton>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit" Disabled="@(PeriodoBloqueado || SomaEstoura)">Salvar</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="Voltar">@T["Comum.Cancelar"]</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit" Disabled="@(PeriodoBloqueado || SomaEstoura)" data-tour="lanc-salvar">@T["Comum.Salvar"]</MudButton>
             </div>
         </MudPaper>
     }
     else
     {
         <MudPaper Class="pa-4" Elevation="2">
-            <MudSelect T="int" Value="_modelo.CategoriaId" ValueChanged="OnCategoriaChanged" Label="Categoria" For="@(() => _modelo.CategoriaId)" Class="mb-3">
+            <MudSelect T="int" Value="_modelo.CategoriaId" ValueChanged="OnCategoriaChanged" Label="@T["Lanc.Categoria"]" For="@(() => _modelo.CategoriaId)" Class="mb-3">
+                <MudSelectItem T="int" Value="0" Disabled="true" Style="display:none">@string.Empty</MudSelectItem>
                 @foreach (var categoria in CategoriasFiltradas)
                 {
                     <MudSelectItem T="int" Value="@categoria.Id">@categoria.Icone @categoria.Nome</MudSelectItem>
                 }
             </MudSelect>
 
-            <MudTextField T="string" Label="Descrição" @bind-Value="_modelo.Descricao" For="@(() => _modelo.Descricao)" Class="mb-3" />
+            <CampoNumerico TNumber="decimal" Label="@T["Lanc.Valor"]" @bind-Value="_modelo.Valor" For="@(() => _modelo.Valor)"
+                            Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mb-3" />
 
-            <MudDatePicker Label="Data" @bind-Date="_data" @bind-Date:after="VerificarPeriodoAsync" Class="mb-3" />
+            <MudDatePicker Label="@T["Lanc.Data"]" @bind-Date="_data" @bind-Date:after="VerificarPeriodoAsync" Class="mb-3" />
 
-            <CampoNumerico TNumber="decimal" Label="Valor" @bind-Value="_modelo.Valor" For="@(() => _modelo.Valor)"
-                            Adornment="Adornment.Start" AdornmentText="R$" Class="mb-3" />
+            <MudTextField T="string" Label="@T["Lanc.Descricao"]" @bind-Value="_modelo.Descricao" For="@(() => _modelo.Descricao)" Class="mb-3" />
 
-            <MudCheckBox T="bool" @bind-Value="_modelo.Pago" Label="Pago" Class="mb-3" />
-
-            <MudSelect T="TipoRecorrencia" @bind-Value="_modelo.Recorrencia" Label="Recorrência" Class="mb-3">
-                <MudSelectItem Value="TipoRecorrencia.Unica">Única</MudSelectItem>
-                <MudSelectItem Value="TipoRecorrencia.Semanal">Semanal</MudSelectItem>
-                <MudSelectItem Value="TipoRecorrencia.Mensal">Mensal</MudSelectItem>
-                <MudSelectItem Value="TipoRecorrencia.Anual">Anual</MudSelectItem>
+            <MudSelect T="TipoRecorrencia" @bind-Value="_modelo.Recorrencia" Label="@T["Lanc.Recorrencia"]" Class="mb-3">
+                <MudSelectItem Value="TipoRecorrencia.Unica">@T["Lanc.RecorrenciaUnica"]</MudSelectItem>
+                <MudSelectItem Value="TipoRecorrencia.Semanal">@T["Lanc.RecorrenciaSemanal"]</MudSelectItem>
+                <MudSelectItem Value="TipoRecorrencia.Mensal">@T["Lanc.RecorrenciaMensal"]</MudSelectItem>
+                <MudSelectItem Value="TipoRecorrencia.Anual">@T["Lanc.RecorrenciaAnual"]</MudSelectItem>
             </MudSelect>
 
             <div class="of-form-acoes">
-                <MudButton Variant="Variant.Text" OnClick="Voltar">Cancelar</MudButton>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit" Disabled="@PeriodoBloqueado">Salvar</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="Voltar">@T["Comum.Cancelar"]</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit" Disabled="@PeriodoBloqueado" data-tour="lanc-salvar">@T["Comum.Salvar"]</MudButton>
             </div>
         </MudPaper>
     }
@@ -316,13 +312,13 @@ else
     private bool PodeDuplicar => Id.HasValue;
 
     private string SubtituloCartao =>
-        CartoesCreditoDisponiveis.FirstOrDefault(c => c.Id == _modelo.CartaoId)?.Rotulo ?? "Sem cartão vinculado";
+        CartoesCreditoDisponiveis.FirstOrDefault(c => c.Id == _modelo.CartaoId)?.Rotulo ?? T["Lanc.SemCartao"].Value;
 
     private string? MensagemPeriodo => !PeriodoBloqueado
         ? null
         : _periodoOriginalFechado
-            ? $"Este lançamento pertence a um mês fechado ({_dataOriginal:MM/yyyy}). Reabra o período na tela de Lançamentos para alterá-lo."
-            : $"O mês {_data:MM/yyyy} está fechado. Escolha outra data ou reabra o período.";
+            ? T["Lanc.PeriodoOriginalFechado", _dataOriginal].Value
+            : T["Lanc.PeriodoDataFechado", _data].Value;
 
     private RenderFragment BarraFatura => @<BarraFaturaCartao Subtitulo="@SubtituloCartao" PodeExcluir="@PodeExcluir"
                                                               PodeDuplicar="@PodeDuplicar" OnVoltar="Voltar"
@@ -387,7 +383,7 @@ else
                 FluxoLancamento.IniciarNovo(_modelo, DateTime.Today);
                 _data = _modelo.Data;
                 GarantirCategoriaValida();
-                Snackbar.Add("Lançamento não encontrado.", Severity.Warning);
+                Snackbar.Add(T["Lanc.NaoEncontrado"].Value, Severity.Warning);
                 Voltar();
                 return;
             }
@@ -398,7 +394,7 @@ else
             if (copia is not null)
             {
                 AplicarModelo(copia);
-                Snackbar.Add("Cópia da fatura pronta. Revise e salve.", Severity.Info);
+                Snackbar.Add(T["Lanc.CopiaPronta"].Value, Severity.Info);
             }
             else
             {
@@ -457,19 +453,19 @@ else
             return;
 
         var confirmado = await DialogService.ShowMessageBoxAsync(
-            "Excluir lançamento", "Tem certeza que deseja excluir este lançamento?", yesText: "Excluir", cancelText: "Cancelar");
+            T["Lanc.ExcluirTitulo"].Value, T["Lanc.ExcluirCorpo"].Value, yesText: T["Comum.Excluir"].Value, cancelText: T["Comum.Cancelar"].Value);
         if (confirmado != true)
             return;
 
         try
         {
             await TransacaoService.ExcluirAsync(Id.Value);
-            Snackbar.Add("Lançamento excluído", Severity.Success);
+            Snackbar.Add(T["Lanc.Excluido"].Value, Severity.Success);
             Voltar();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
@@ -489,7 +485,8 @@ else
         {
             if (_cascoLigado)
             {
-                Casco.Definir(null);
+                if (_barraCache is not null)
+                    Casco.LimparSeDono(_barraCache);
                 _cascoLigado = false;
             }
 
@@ -511,8 +508,8 @@ else
 
     public void Dispose()
     {
-        if (_cascoLigado)
-            Casco.Definir(null);
+        if (_cascoLigado && _barraCache is not null)
+            Casco.LimparSeDono(_barraCache);
     }
 
     private async Task VerificarPeriodoAsync()
@@ -592,7 +589,7 @@ else
     private double PercentualClassificado =>
         FaturaCartaoEditor.PercentualClassificado(_modelo.Valor, SomaItens);
 
-    private static string LegendaItem(ItemLancamentoFormModel item, Categoria? categoria)
+    private string LegendaItem(ItemLancamentoFormModel item, Categoria? categoria)
     {
         var natureza = RotuloNatureza(item);
         var nome = categoria?.Nome;
@@ -602,11 +599,11 @@ else
         return $"{nome} · {natureza}";
     }
 
-    private static string RotuloNatureza(ItemLancamentoFormModel item) => item.Natureza switch
+    private string RotuloNatureza(ItemLancamentoFormModel item) => item.Natureza switch
     {
-        NaturezaItemLancamento.Parcelada => $"Parcela {item.ParcelaAtual}/{item.TotalParcelas}",
-        NaturezaItemLancamento.Assinatura => "Assinatura",
-        _ => "Avulsa"
+        NaturezaItemLancamento.Parcelada => T["Lanc.ParcelaAtualDeTotal", item.ParcelaAtual, item.TotalParcelas].Value,
+        NaturezaItemLancamento.Assinatura => T["Lanc.Assinatura"].Value,
+        _ => T["Lanc.Avulsa"].Value
     };
 
     private void AlterarNatureza(NaturezaItemLancamento natureza)
@@ -629,13 +626,13 @@ else
 
         if (_itemCategoriaId <= 0)
         {
-            _erroItem = "Selecione a despesa.";
+            _erroItem = T["Lanc.ErroSelecioneDespesa"].Value;
             return;
         }
 
         if (_itemValor <= 0)
         {
-            _erroItem = "Informe o valor do item.";
+            _erroItem = T["Lanc.ErroValorItem"].Value;
             await _valorCampo.FocusAsync();
             return;
         }
@@ -643,7 +640,7 @@ else
         if (_itemNatureza == NaturezaItemLancamento.Parcelada
             && (_itemParcelaAtual is not > 0 || _itemTotalParcelas is not > 0 || _itemParcelaAtual > _itemTotalParcelas))
         {
-            _erroItem = "Informe a parcela atual e o total, por exemplo 2 de 12.";
+            _erroItem = T["Lanc.ErroParcela"].Value;
             return;
         }
 
@@ -662,7 +659,7 @@ else
         }
         catch (InvalidOperationException ex)
         {
-            _erroItem = ex.Message;
+            _erroItem = Textos.TraduzirExcecao(ex.Message);
             return;
         }
 
@@ -683,7 +680,7 @@ else
     {
         if (item.Valor <= 0)
         {
-            _erroItem = "Informe o valor do item.";
+            _erroItem = T["Lanc.ErroValorItem"].Value;
             return;
         }
 
@@ -693,7 +690,7 @@ else
         }
         catch (InvalidOperationException ex)
         {
-            _erroItem = ex.Message;
+            _erroItem = Textos.TraduzirExcecao(ex.Message);
             return;
         }
 
@@ -723,16 +720,16 @@ else
             else
                 await TransacaoService.CriarAsync(_modelo);
 
-            Snackbar.Add("Lançamento salvo com sucesso", Severity.Success);
+            Snackbar.Add(T["Lanc.Salvo"].Value, Severity.Success);
             Voltar();
         }
         catch (UnauthorizedAccessException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Error);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Error);
         }
         catch (DbUpdateException ex)
         {

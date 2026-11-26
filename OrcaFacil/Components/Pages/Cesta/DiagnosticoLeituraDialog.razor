@@ -1,12 +1,13 @@
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
 <MudDialog>
     <DialogContent>
         <p class="of-leitura-texto" style="white-space:pre-wrap;word-break:break-word;">@Texto</p>
     </DialogContent>
     <DialogActions>
-        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Copiar">Copiar</MudButton>
-        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Fechar">Fechar</MudButton>
+        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Copiar">@T["Cesta.Copiar"]</MudButton>
+        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Fechar">@T["Cesta.Fechar"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -22,11 +23,11 @@
         try
         {
             await Clipboard.Default.SetTextAsync(Texto);
-            Snackbar.Add("Diagnóstico copiado.", Severity.Success);
+            Snackbar.Add(T["Cesta.DiagnosticoCopiado"].Value, Severity.Success);
         }
         catch (Exception)
         {
-            Snackbar.Add("Não foi possível copiar o diagnóstico.", Severity.Error);
+            Snackbar.Add(T["Cesta.DiagnosticoCopiaFalha"].Value, Severity.Error);
         }
     }
 }

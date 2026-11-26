@@ -1,21 +1,22 @@
 @using OrcaFacil.Core.Lancamentos
+@inject IStringLocalizer<Textos> T
 
 <ItemSheet TItem="ItemLancamentoFormModel" Aberto="Aberto" AbertoChanged="AoFechar" Titulo="@Titulo"
            Valor="_valor" ValorChanged="AlterarValor" Erro="@_erro"
-           Dica="@(Semente is null ? "Este valor abate o total da fatura." : "A diferença ajusta o total da fatura.")"
+           Dica="@(Semente is null ? T["Lanc.EstornoDicaNovo"] : T["Lanc.EstornoDicaEdicao"])"
            MostrarOutro="false" MostrarCancelar="true"
-           TextoConfirmar="Confirmar" TextoCancelar="Cancelar"
+           TextoConfirmar="@T["Lanc.Confirmar"]" TextoCancelar="@T["Comum.Cancelar"]"
            OnConfirmar="ConfirmarAsync">
     <div class="of-estorno-campos">
         @if (Categorias.Count == 0)
         {
-            <p class="of-apoio">Não há outra categoria de despesa para os itens.</p>
+            <p class="of-apoio">@T["Lanc.SemOutraCategoria"]</p>
         }
         else
         {
             <div class="of-cat-select">
                 <MudSelect T="int" Value="_categoriaId" ValueChanged="EscolherCategoria"
-                           Label="Categoria" Variant="Variant.Outlined" Dense="true"
+                           Label="@T["Lanc.Categoria"]" Variant="Variant.Outlined" Dense="true"
                            AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopCenter"
                            MaxHeight="280">
                     @foreach (var categoria in Categorias)
@@ -28,8 +29,8 @@
             </div>
         }
 
-        <MudTextField T="string" @bind-Value="_descritivo" Label="Descrição"
-                      Placeholder="Ex.: Devolução loja X" Immediate="true" Variant="Variant.Outlined"
+        <MudTextField T="string" @bind-Value="_descritivo" Label="@T["Lanc.Descricao"]"
+                      Placeholder="@T["Lanc.EstornoDescricaoExemplo"]" Immediate="true" Variant="Variant.Outlined"
                       MaxLength="@ItensFaturaInclusao.DescritivoMaximo" Counter="@ItensFaturaInclusao.DescritivoMaximo" />
     </div>
 </ItemSheet>
@@ -125,7 +126,7 @@
             }
             catch (InvalidOperationException ex)
             {
-                _erro = ex.Message;
+                _erro = Textos.TraduzirExcecao(ex.Message);
                 return;
             }
 
@@ -135,7 +136,7 @@
             }
             catch (InvalidOperationException ex)
             {
-                _erro = ex.Message;
+                _erro = Textos.TraduzirExcecao(ex.Message);
             }
         }
         finally

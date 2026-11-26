@@ -1,3 +1,5 @@
+@inject IStringLocalizer<Textos> T
+
 <div class="of-empty-state @(Legivel ? "of-empty-legivel" : null)">
     @if (Ilustracao is not null)
     {
@@ -7,7 +9,7 @@
     {
         <MudIcon Icon="@Icon" Size="Size.Large" Color="Color.Secondary" aria-hidden="true" />
     }
-    <MudText Typo="Typo.subtitle1" Class="mt-2">@Mensagem</MudText>
+    <MudText Typo="Typo.subtitle1" Class="mt-2">@(Mensagem ?? T["Comp.NadaPorAqui"])</MudText>
     @if (!string.IsNullOrWhiteSpace(Subtitulo))
     {
         <MudText Typo="Typo.body2" Color="Color.Secondary">@Subtitulo</MudText>
@@ -23,7 +25,7 @@
 
 @code {
     [Parameter] public string Icon { get; set; } = MudBlazor.Icons.Material.Filled.Inbox;
-    [Parameter] public string Mensagem { get; set; } = "Nada por aqui ainda";
+    [Parameter] public string? Mensagem { get; set; }
     [Parameter] public string? Subtitulo { get; set; }
     [Parameter] public RenderFragment? Ilustracao { get; set; }
     [Parameter] public string? TextoAcao { get; set; }

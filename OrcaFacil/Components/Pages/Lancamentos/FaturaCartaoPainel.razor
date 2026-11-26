@@ -5,6 +5,7 @@
 @inject ITransacaoService TransacaoService
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
 <div class="of-fatura">
     @if (!string.IsNullOrWhiteSpace(MensagemPeriodo))
@@ -16,7 +17,7 @@
 
     <div class="of-fatura-miolo">
         <div class="of-fatura-bloco">
-            <SummaryCard Rotulo="Total da fatura" Valor="@Modelo.Valor" Contexto="@Contexto"
+            <SummaryCard Rotulo="@T["Lanc.TotalFatura"]" Valor="@Modelo.Valor" Contexto="@Contexto"
                          Status="@FaturaCartaoEditor.RotuloStatus(StatusAtual)" TomStatus="@TomStatus"
                          Progresso="@ResumoAtual.Percentual" ProgressoCritico="@Estoura" Legendas="@Legendas" />
         </div>
@@ -24,29 +25,29 @@
         @if (Estoura)
         {
             <div class="of-fatura-bloco">
-                <MudAlert Severity="Severity.Error" Dense="true">A soma dos itens não pode passar do total da fatura.</MudAlert>
+                <MudAlert Severity="Severity.Error" Dense="true">@T["Lanc.SomaEstoura"]</MudAlert>
             </div>
         }
 
         <div class="of-fatura-bloco">
-            <ReadOnlyChips Chips="@ChipsDerivados" AriaLabel="Tipo e categoria" />
+            <ReadOnlyChips Chips="@ChipsDerivados" AriaLabel="@T["Lanc.TipoECategoria"]" />
         </div>
 
         <div class="of-fatura-bloco">
-        <FormSection Titulo="Fatura">
-            <FormRow Icone="@Icons.Material.Outlined.Notes" Rotulo="Descrição">
+        <FormSection Titulo="@T["Lanc.Fatura"]">
+            <FormRow Icone="@Icons.Material.Outlined.Notes" Rotulo="@T["Lanc.Descricao"]">
                 <MudTextField T="string" @bind-Value="Modelo.Descricao" For="@(() => Modelo.Descricao)"
                               Variant="Variant.Text" Margin="Margin.Dense" Immediate="true"
-                              Placeholder="Ex.: Cartão Itaú" />
+                              Placeholder="@T["Lanc.DescricaoFaturaExemplo"]" />
             </FormRow>
-            <FormRow Icone="@Icons.Material.Outlined.Event" Rotulo="Vencimento">
+            <FormRow Icone="@Icons.Material.Outlined.Event" Rotulo="@T["Lanc.Vencimento"]">
                 <MudDatePicker Date="Data" DateChanged="AlterarDataAsync" Variant="Variant.Text" Margin="Margin.Dense" />
             </FormRow>
             @if (Cartoes.Count == 0)
             {
                 <div class="of-secao-bloco">
                     <MudAlert Severity="Severity.Info" Dense="true">
-                        Cadastre seus cartões em Cartões para associar esta fatura a um cartão.
+                        @T["Lanc.CadastreCartoes"]
                     </MudAlert>
                 </div>
             }
@@ -57,7 +58,7 @@
                              TransformOrigin="Origin.TopCenter" MaxHeight="320">
                         <ActivatorContent Context="menu">
                             <div class="of-seletor-toque" @onclick="menu.ToggleAsync">
-                                <FormRow Icone="@Icons.Material.Outlined.CreditCard" Rotulo="Cartão"
+                                <FormRow Icone="@Icons.Material.Outlined.CreditCard" Rotulo="@T["Lanc.Cartao"]"
                                          Valor="@CartaoAtual?.Rotulo" Chevron="true" Embutido="true" />
                             </div>
                         </ActivatorContent>
@@ -74,32 +75,28 @@
         </div>
 
         <div class="of-fatura-bloco">
-        <FormSection Titulo="Itens">
+        <FormSection Titulo="@T["Lanc.Itens"]">
             <ItemList TItem="ItemLancamentoFormModel" Itens="@ItensVisiveis" Contagem="@Contagem" SomaFormatada="@Moeda(Soma)"
                       Titulo="TituloItem" Subtitulo="SubtituloItem" Valor="ValorItem" Icone="IconeItem" Cor="CorItem"
                       EhCredito="EhCreditoItem" ChaveItem="ChaveItem"
                       OnEditar="EditarItem" OnRemover="RemoverItem" OnAdicionar="AbrirNovo"
-                      OnEstorno="AbrirEstornoNovo" EstornoDesabilitado="@PeriodoBloqueado" TextoEstorno="Estorno"
+                      OnEstorno="AbrirEstornoNovo" EstornoDesabilitado="@PeriodoBloqueado" TextoEstorno="@T["Lanc.Estorno"]"
                       OnImportar="AbrirImportacaoAsync" TextoImportar="@ImportacaoFaturaCsvApresentacao.TextoAcao" />
         </FormSection>
         </div>
 
         <div class="of-fatura-bloco">
-        <FormSection Titulo="Pagamento">
-            <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="Total da fatura">
+        <FormSection Titulo="@T["Lanc.Pagamento"]">
+            <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="@T["Lanc.TotalFatura"]">
                 <CampoNumerico TNumber="decimal" @bind-Value="Modelo.Valor" For="@(() => Modelo.Valor)"
-                                Adornment="Adornment.Start" AdornmentText="R$" />
+                                Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" />
             </FormRow>
-            <div class="of-secao-bloco">
-                <MudSwitch T="bool" @bind-Value="Modelo.Pago" Color="Color.Success" Label="Pago" />
-                <p class="of-apoio">@FaturaCartaoEditor.TextoApoioPago(Modelo.Pago)</p>
-            </div>
             <div class="of-seletor">
                 <MudMenu ActivationEvent="@MouseEvent.LeftClick" AnchorOrigin="Origin.BottomCenter"
                          TransformOrigin="Origin.TopCenter">
                     <ActivatorContent Context="menu">
                         <div class="of-seletor-toque" @onclick="menu.ToggleAsync">
-                            <FormRow Icone="@Icons.Material.Outlined.Repeat" Rotulo="Recorrência"
+                            <FormRow Icone="@Icons.Material.Outlined.Repeat" Rotulo="@T["Lanc.Recorrencia"]"
                                      Valor="@FaturaCartaoEditor.RotuloRecorrencia(Modelo.Recorrencia)"
                                      Chevron="true" Embutido="true" />
                         </div>
@@ -118,24 +115,24 @@
         </div>
     </div>
 
-    <StickyActionBar TextoCancelar="Cancelar" TextoPrimario="Salvar fatura" OnCancelar="OnCancelar"
-                     PrimarioDesabilitado="@SalvarDesabilitado" TipoPrimario="ButtonType.Submit" />
+    <StickyActionBar TextoCancelar="@T["Comum.Cancelar"]" TextoPrimario="@T["Lanc.SalvarFatura"]" OnCancelar="OnCancelar"
+                     PrimarioDesabilitado="@SalvarDesabilitado" TipoPrimario="ButtonType.Submit" TourPrimario="lanc-salvar" />
 </div>
 
 <ItemSheet TItem="ItemLancamentoFormModel" @ref="_sheet" @bind-Aberto="_sheetAberto" Item="_editando"
-           Titulo="@(_editando is null ? "Adicionar item" : "Editar item")"
+           Titulo="@(_editando is null ? T["Lanc.AdicionarItem"] : T["Lanc.EditarItem"])"
            Valor="_itemValor" ValorChanged="AlterarValorItem" Dica="@Dica" DicaCritica="@DicaCritica" Erro="@_erroItem"
-           MostrarOutro="@(_editando is null)" TextoConfirmar="@(_editando is null ? "Adicionar" : "Salvar")"
-           TextoOutro="Adicionar outro" OnConfirmar="ConfirmarAsync" OnConfirmarOutro="ConfirmarOutroAsync">
+           MostrarOutro="@(_editando is null)" TextoConfirmar="@(_editando is null ? T["Lanc.Adicionar"] : T["Comum.Salvar"])"
+           TextoOutro="@T["Lanc.AdicionarOutro"]" OnConfirmar="ConfirmarAsync" OnConfirmarOutro="ConfirmarOutroAsync">
     @if (CategoriasItem.Count == 0)
     {
-        <p class="of-apoio">Não há outra categoria de despesa para os itens.</p>
+        <p class="of-apoio">@T["Lanc.SemOutraCategoria"]</p>
     }
     else
     {
         <div class="of-cat-select">
             <MudSelect T="int" Value="_itemCategoriaId" ValueChanged="EscolherCategoria"
-                       Label="Categoria" Variant="Variant.Outlined" Dense="true"
+                       Label="@T["Lanc.Categoria"]" Variant="Variant.Outlined" Dense="true"
                        AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopCenter"
                        MaxHeight="280">
                 @foreach (var categoria in CategoriasItem)
@@ -148,36 +145,36 @@
         </div>
     }
 
-    <MudTextField T="string" @bind-Value="_itemDescritivo" Label="Descritivo (opcional)"
-                  Placeholder="Ex.: McDonald's, Netflix" Immediate="true" Variant="Variant.Outlined"
+    <MudTextField T="string" @bind-Value="_itemDescritivo" Label="@T["Lanc.DescritivoOpcional"]"
+                  Placeholder="@T["Lanc.DescritivoExemploCurto"]" Immediate="true" Variant="Variant.Outlined"
                   MaxLength="@ItensFaturaInclusao.DescritivoMaximo" Counter="@ItensFaturaInclusao.DescritivoMaximo" />
 
     <SegmentedControl T="NaturezaItemLancamento" Valor="_itemNatureza" ValorChanged="AlterarNatureza"
-                      Opcoes="@Naturezas" AriaLabel="Natureza" />
+                      Opcoes="@Naturezas" AriaLabel="@T["Lanc.Natureza"]" />
 
     @if (_itemNatureza == NaturezaItemLancamento.Parcelada)
     {
         <div class="of-steppers">
             <div class="of-stepper">
-                <span class="of-stepper-rotulo">Parcela atual</span>
+                <span class="of-stepper-rotulo">@T["Lanc.ParcelaAtual"]</span>
                 <div class="of-stepper-controles">
-                    <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="Diminuir parcela atual"
+                    <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="@T["Lanc.DiminuirParcelaAtual"]"
                                    Disabled="@(_itemParcelaAtual.GetValueOrDefault() <= 1)"
                                    OnClick="@(() => AlterarParcela(-1))" />
                     <span class="of-stepper-valor of-moeda">@_itemParcelaAtual</span>
-                    <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="Aumentar parcela atual"
+                    <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="@T["Lanc.AumentarParcelaAtual"]"
                                    Disabled="@(_itemParcelaAtual.GetValueOrDefault() >= _itemTotalParcelas.GetValueOrDefault())"
                                    OnClick="@(() => AlterarParcela(1))" />
                 </div>
             </div>
             <div class="of-stepper">
-                <span class="of-stepper-rotulo">Parcelas</span>
+                <span class="of-stepper-rotulo">@T["Lanc.Parcelas"]</span>
                 <div class="of-stepper-controles">
-                    <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="Diminuir parcelas"
+                    <MudIconButton Icon="@Icons.Material.Filled.Remove" aria-label="@T["Lanc.DiminuirParcelas"]"
                                    Disabled="@(_itemTotalParcelas.GetValueOrDefault() <= FaturaCartaoEditor.ParcelasMinimas)"
                                    OnClick="@(() => AlterarTotal(-1))" />
                     <span class="of-stepper-valor of-moeda">@_itemTotalParcelas</span>
-                    <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="Aumentar parcelas"
+                    <MudIconButton Icon="@Icons.Material.Filled.Add" aria-label="@T["Lanc.AumentarParcelas"]"
                                    OnClick="@(() => AlterarTotal(1))" />
                 </div>
             </div>
@@ -185,19 +182,19 @@
     }
     else if (_itemNatureza == NaturezaItemLancamento.Assinatura)
     {
-        <p class="of-apoio">Repete na fatura seguinte ao trazer o mês anterior.</p>
+        <p class="of-apoio">@T["Lanc.AssinaturaDica"]</p>
     }
 </ItemSheet>
 
-<EstornoDialog @bind-Aberto="_estornoAberto" Titulo="@_estornoTitulo" Categorias="@CategoriasItem"
+<EstornoDialog @bind-Aberto="_estornoAberto" Titulo="@EstornoTitulo" Categorias="@CategoriasItem"
                Semente="_estornoSemente" CategoriaSugerida="@_itemCategoriaId" OnConfirmar="ConfirmarEstornoAsync" />
 
 @code {
-    private static readonly IReadOnlyList<OpcaoSegmento<NaturezaItemLancamento>> Naturezas =
+    private IReadOnlyList<OpcaoSegmento<NaturezaItemLancamento>> Naturezas =>
     [
-        new(NaturezaItemLancamento.Avulsa, "Avulsa"),
-        new(NaturezaItemLancamento.Parcelada, "Parcelada"),
-        new(NaturezaItemLancamento.Assinatura, "Assinatura")
+        new(NaturezaItemLancamento.Avulsa, T["Lanc.Avulsa"].Value),
+        new(NaturezaItemLancamento.Parcelada, T["Lanc.Parcelada"].Value),
+        new(NaturezaItemLancamento.Assinatura, T["Lanc.Assinatura"].Value)
     ];
 
     private ItemSheet<ItemLancamentoFormModel>? _sheet;
@@ -207,7 +204,7 @@
     private ItemLancamentoFormModel? _editando;
     private ItemLancamentoFormModel? _estornoEditando;
     private PedidoEstorno? _estornoSemente;
-    private string _estornoTitulo = "Estorno";
+    private string? _estornoTitulo;
     private int _itemCategoriaId;
     private string? _itemDescritivo;
     private decimal _itemValor;
@@ -227,6 +224,8 @@
     [Parameter] public EventCallback OnAlterouCartao { get; set; }
 
     public bool SheetAberto => _sheetAberto || _estornoAberto;
+
+    private string EstornoTitulo => _estornoTitulo ?? T["Lanc.Estorno"].Value;
 
     private bool SalvarDesabilitado => PeriodoBloqueado || Estoura;
 
@@ -252,14 +251,14 @@
     private bool DicaCritica => Modelo.Valor > 0 && _itemValor > RestanteLista;
 
     private string Dica => DicaCritica
-        ? $"Passa do restante em {Moeda(_itemValor - RestanteLista)}"
-        : $"Restante {CategoriaFatura?.Nome}: {Moeda(RestanteLista)}";
+        ? T["Lanc.PassaDoRestante", Moeda(_itemValor - RestanteLista)].Value
+        : T["Lanc.RestanteCategoria", CategoriaFatura?.Nome, Moeda(RestanteLista)].Value;
 
     private bool Estoura => FaturaCartaoEditor.Estoura(Modelo.Itens.Count, Soma, Modelo.Valor);
 
     private string Contagem => FaturaCartaoEditor.ContagemItens(Modelo.Itens.Count);
 
-    private string Contexto => $"Vencimento {(Data ?? DateTime.Today):dd/MM/yyyy}";
+    private string Contexto => T["Lanc.VencimentoData", Data ?? DateTime.Today].Value;
 
     private StatusFaturaCartao StatusAtual =>
         FaturaCartaoEditor.Status(Modelo.Pago, Data ?? DateTime.Today, DateTime.Today);
@@ -273,13 +272,13 @@
 
     private IReadOnlyList<LegendaResumo> Legendas =>
     [
-        new("Detalhado", Moeda(ResumoAtual.SomaAssinada), TomResumo.Primario),
-        new("A detalhar", Moeda(ResumoAtual.ADetalhar), TomResumo.Alerta)
+        new(T["Lanc.Detalhado"].Value, Moeda(ResumoAtual.SomaAssinada), TomResumo.Primario),
+        new(T["Lanc.ADetalhar"].Value, Moeda(ResumoAtual.ADetalhar), TomResumo.Alerta)
     ];
 
     private IReadOnlyList<ChipSomenteLeitura> ChipsDerivados =>
     [
-        new(Modelo.Tipo == TipoTransacao.Receita ? "Receita" : "Despesa"),
+        new(Modelo.Tipo == TipoTransacao.Receita ? T["Lanc.Receita"].Value : T["Lanc.Despesa"].Value),
         new(CategoriaFatura?.Nome ?? "Cartão de Crédito", CategoriaFatura?.Icone)
     ];
 
@@ -373,7 +372,7 @@
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
@@ -422,7 +421,7 @@
         _editando = null;
         _estornoEditando = null;
         _estornoSemente = null;
-        _estornoTitulo = "Estorno";
+        _estornoTitulo = T["Lanc.Estorno"].Value;
         _estornoAberto = true;
     }
 
@@ -436,7 +435,7 @@
             item.Valor,
             item.CategoriaId,
             EstornoFaturaRascunho.TextoParaEdicao(item, categoria));
-        _estornoTitulo = "Editar estorno";
+        _estornoTitulo = T["Lanc.EditarEstorno"].Value;
         _estornoAberto = true;
     }
 
@@ -568,7 +567,7 @@
         }
         catch (InvalidOperationException ex)
         {
-            _erroItem = ex.Message;
+            _erroItem = Textos.TraduzirExcecao(ex.Message);
             return false;
         }
 

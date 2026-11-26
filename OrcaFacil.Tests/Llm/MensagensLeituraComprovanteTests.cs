@@ -1,4 +1,6 @@
+using System.Globalization;
 using OrcaFacil.Core.Entities;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Llm;
 using OrcaFacil.Tests.Tema;
 
@@ -63,7 +65,7 @@ public class MensagensLeituraComprovanteTests
 
         Assert.Equal(SituacaoLeituraComprovante.SemUrlModeloOuChave, exibicao.Situacao);
         Assert.Equal(MensagensLeituraComprovante.TextoSemUrlModeloOuChave, exibicao.Mensagem);
-        Assert.Contains("Inteligência artificial", exibicao.Mensagem, StringComparison.Ordinal);
+        Assert.Contains("aba IA", exibicao.Mensagem, StringComparison.Ordinal);
         Assert.True(exibicao.LevaParaInteligenciaArtificial);
         Assert.True(exibicao.PodeTentarDeNovo);
         Assert.DoesNotContain("R$", exibicao.Mensagem, StringComparison.Ordinal);
@@ -150,7 +152,7 @@ public class MensagensLeituraComprovanteTests
             ["notificacoes", "armazenamento", MensagensLeituraComprovante.ConsultaAba],
             abas.Select(aba => aba.Consulta).ToArray());
         Assert.Equal(
-            ["Notificações", "Armazenamento", "Inteligência artificial"],
+            ["Notificações", "Armazenamento", "IA"],
             abas.Select(aba => aba.Titulo).ToArray());
         Assert.Equal(abas.Count - 1, MensagensLeituraComprovante.IndiceDoAtalho("ia"));
         Assert.Equal(MensagensLeituraComprovante.IndiceDoAtalho("ia"), MensagensLeituraComprovante.IndiceDoAtalho("IA"));
@@ -162,14 +164,14 @@ public class MensagensLeituraComprovanteTests
 
         var iaPrimeiro = new AbaConfiguracao[]
         {
-            new(MensagensLeituraComprovante.ConsultaAba, "Inteligência artificial"),
+            new(MensagensLeituraComprovante.ConsultaAba, "IA"),
             new("notificacoes", "Notificações"),
             new("armazenamento", "Armazenamento")
         };
         var iaNoMeio = new AbaConfiguracao[]
         {
             new("notificacoes", "Notificações"),
-            new(MensagensLeituraComprovante.ConsultaAba, "Inteligência artificial"),
+            new(MensagensLeituraComprovante.ConsultaAba, "IA"),
             new("armazenamento", "Armazenamento")
         };
 
@@ -302,7 +304,7 @@ public class MensagensLeituraComprovanteTests
         Assert.Equal(SituacaoLeituraComprovante.ModeloSemVisao, exibicao.Situacao);
         Assert.Equal(ResultadoMensagem.TextoModeloSemVisao, exibicao.Mensagem);
         Assert.Contains("Troque o modelo", exibicao.Mensagem, StringComparison.Ordinal);
-        Assert.Contains("Inteligência artificial", exibicao.Mensagem, StringComparison.Ordinal);
+        Assert.Contains("aba IA", exibicao.Mensagem, StringComparison.Ordinal);
         Assert.True(exibicao.LevaParaInteligenciaArtificial);
         Assert.True(exibicao.PodeTentarDeNovo);
         Assert.DoesNotContain(Chave, exibicao.Mensagem, StringComparison.Ordinal);
@@ -450,7 +452,9 @@ public class MensagensLeituraComprovanteTests
         Assert.DoesNotContain("Alibaba", aviso, StringComparison.Ordinal);
         Assert.DoesNotContain("AvisoPrivacidadeAlibaba", aviso, StringComparison.Ordinal);
         Assert.DoesNotContain("Como não há URL gravada", aviso, StringComparison.Ordinal);
-        Assert.Contains(texto, mensagens, StringComparison.Ordinal);
+        // O texto do aviso vive no catálogo (uma fonte só), lido por MensagensLeituraComprovante.
+        Assert.Contains("\"Leitura.AvisoPrivacidade\"", mensagens, StringComparison.Ordinal);
+        Assert.Equal(texto, Textos.Obter("Leitura.AvisoPrivacidade", CultureInfo.GetCultureInfo("pt-BR")));
         Assert.DoesNotContain("ComplementoPrivacidade", mensagens, StringComparison.Ordinal);
         Assert.DoesNotContain("Como não há URL gravada", mensagens, StringComparison.Ordinal);
         Assert.DoesNotContain("sede na China", mensagens, StringComparison.Ordinal);
@@ -494,6 +498,7 @@ public class MensagensLeituraComprovanteTests
     private static string[] TitulosDeAbas(string razor)
     {
         const string marca = "<MudTabPanel Text=\"";
+        const string prefixoLocalizado = "@T[\"";
         var titulos = new List<string>();
         var indice = 0;
         while (true)
@@ -503,11 +508,36 @@ public class MensagensLeituraComprovanteTests
                 return titulos.ToArray();
 
             var inicio = indice + marca.Length;
-            var fim = razor.IndexOf('"', inicio);
-            Assert.True(fim > inicio);
-            titulos.Add(razor[inicio..fim]);
-            indice = fim;
+            string valor;
+            if (razor.IndexOf(prefixoLocalizado, inicio, StringComparison.Ordinal) == inicio)
+            {
+                // Text="@T["Chave"]": a aspa final é a que fecha o atributo, depois do ']'.
+                var fimLocalizado = razor.IndexOf("\"]", inicio, StringComparison.Ordinal);
+                Assert.True(fimLocalizado > inicio);
+                valor = razor[inicio..(fimLocalizado + 2)];
+                indice = fimLocalizado + 2;
+            }
+            else
+            {
+                var fim = razor.IndexOf('"', inicio);
+                Assert.True(fim > inicio);
+                valor = razor[inicio..fim];
+                indice = fim;
+            }
+
+            titulos.Add(ResolverTitulo(valor));
         }
+    }
+
+    /// <summary>Text="@T["Chave"]" resolve no catálogo pt-BR; texto literal passa como está.</summary>
+    private static string ResolverTitulo(string valor)
+    {
+        const string prefixo = "@T[\"";
+        if (!valor.StartsWith(prefixo, StringComparison.Ordinal) || !valor.EndsWith("\"]", StringComparison.Ordinal))
+            return valor;
+
+        var chave = valor[prefixo.Length..^2];
+        return Textos.Obter(chave, CultureInfo.GetCultureInfo("pt-BR"));
     }
 
     private static string ExtrairBloco(string fonte, string assinatura)

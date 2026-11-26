@@ -7,7 +7,6 @@ public class TransacaoFormModel
 {
     public int? Id { get; set; }
 
-    [Required(ErrorMessage = "Informe uma descrição")]
     [MaxLength(120, ErrorMessage = "Máximo de 120 caracteres")]
     public string Descricao { get; set; } = string.Empty;
 

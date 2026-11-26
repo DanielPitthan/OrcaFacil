@@ -1,6 +1,7 @@
 using System.Globalization;
 using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Services;
 
 namespace OrcaFacil.Core.Lancamentos;
@@ -73,27 +74,27 @@ public sealed class GuardaToque
 /// </summary>
 public static class ImportacaoFaturaCsvApresentacao
 {
-    public const string TextoAcao = "Importar CSV";
-    public const string TextoBaixarModelo = "Baixar modelo";
-    public const string TextoEscolherArquivo = "Escolher arquivo";
-    public const string TextoConfirmar = "Confirmar importação";
-    public const string TextoLendo = "Lendo o arquivo…";
-    public const string TextoImportando = "Importando…";
-    public const string Titulo = "Importar CSV";
-    public const string TituloCompartilharModelo = "Modelo de fatura OrcaFacil";
+    public static string TextoAcao => Textos.Obter("Csv.AcaoImportar");
+    public static string TextoBaixarModelo => Textos.Obter("Csv.BaixarModelo");
+    public static string TextoEscolherArquivo => Textos.Obter("Csv.EscolherArquivo");
+    public static string TextoConfirmar => Textos.Obter("Csv.ConfirmarImportacao");
+    public static string TextoLendo => Textos.Obter("Csv.LendoArquivo");
+    public static string TextoImportando => Textos.Obter("Csv.Importando");
+    public static string Titulo => Textos.Obter("Csv.Titulo");
+    public static string TituloCompartilharModelo => Textos.Obter("Csv.TituloCompartilharModelo");
 
-    public const string MensagemSalvarAntes = "Salve a fatura antes de importar o CSV.";
-    public const string MensagemMesFechado = "O mês desta fatura está fechado. Reabra o período para importar.";
-    public const string MensagemNadaSelecionado = "Selecione ao menos uma linha para importar.";
-    public const string MensagemSemLinhas = "Nenhuma linha para importar. As linhas de exemplo do modelo são ignoradas.";
-    public const string MensagemLinhasComErro = "O arquivo tem linhas com erro. Nada foi importado.";
-    public const string MensagemIncluirDuplicata = "Incluir uma duplicata recusa a importação inteira. Desmarque para ignorar.";
-    public const string MensagemEscolhaArquivo = "Baixe o modelo ou escolha um arquivo CSV.";
-    public const string MensagemFalha = "Não foi possível importar o CSV. Tente de novo.";
-    public const string MensagemSeletor = "Não foi possível abrir o seletor de arquivos.";
+    public static string MensagemSalvarAntes => Textos.Obter("Csv.SalvarAntes");
+    public static string MensagemMesFechado => Textos.Obter("Csv.MesFechado");
+    public static string MensagemNadaSelecionado => Textos.Obter("Csv.NadaSelecionado");
+    public static string MensagemSemLinhas => Textos.Obter("Csv.SemLinhas");
+    public static string MensagemLinhasComErro => Textos.Obter("Erro.ArquivoComErros");
+    public static string MensagemIncluirDuplicata => Textos.Obter("Csv.IncluirDuplicata");
+    public static string MensagemEscolhaArquivo => Textos.Obter("Csv.EscolhaArquivo");
+    public static string MensagemFalha => Textos.Obter("Csv.FalhaImportacao");
+    public static string MensagemSeletor => Textos.Obter("Cesta.SeletorArquivosFalha");
 
     public static string MensagemFalhaModelo(string detalhe)
-        => $"Não foi possível compartilhar o modelo. {detalhe}";
+        => Textos.Obter("Csv.FalhaModelo", Textos.TraduzirExcecao(detalhe));
 
     public static byte[] BytesDoModelo()
         => FaturaCsvLayout.Codificar(FaturaCsvLayout.GerarModelo());
@@ -142,7 +143,7 @@ public static class ImportacaoFaturaCsvApresentacao
             MontarTotais(incluiDuplicata ? [] : importaveis, cultura),
             bloqueio,
             aviso,
-            classificadas.Count == 0 ? "" : $"{marcadas} de {classificadas.Count} linhas selecionadas",
+            classificadas.Count == 0 ? "" : Textos.Obter("Csv.LinhasSelecionadas", marcadas, classificadas.Count),
             PodeConfirmar: bloqueio is null);
     }
 
@@ -176,11 +177,13 @@ public static class ImportacaoFaturaCsvApresentacao
 
     public static string Resumo(int gravados, int duplicatasIgnoradas)
     {
-        var itens = gravados == 1 ? "1 item importado" : $"{gravados} itens importados";
+        var itens = gravados == 1
+            ? Textos.Obter("Csv.ResumoItemUm")
+            : Textos.Obter("Csv.ResumoItens", gravados);
         var duplicatas = duplicatasIgnoradas == 1
-            ? "1 duplicata ignorada"
-            : $"{duplicatasIgnoradas} duplicatas ignoradas";
-        return $"{itens}, {duplicatas}";
+            ? Textos.Obter("Csv.ResumoDuplicataUm")
+            : Textos.Obter("Csv.ResumoDuplicatas", duplicatasIgnoradas);
+        return Textos.Obter("Csv.ResumoFormato", itens, duplicatas);
     }
 
     public static string ResumoDaConfirmacao(
@@ -272,7 +275,7 @@ public static class ImportacaoFaturaCsvApresentacao
         {
             return new MensagemImportacaoFaturaCsv(
                 string.IsNullOrWhiteSpace(previa.ErroArquivo)
-                    ? "O arquivo não pôde ser lido. Nada foi importado."
+                    ? Textos.Obter("Csv.ArquivoIlegivel")
                     : previa.ErroArquivo,
                 TomMensagemImportacaoFatura.Erro);
         }
@@ -347,21 +350,21 @@ public static class ImportacaoFaturaCsvApresentacao
         var data = linha.Data.ToString("dd/MM/yyyy", cultura);
         string? escolha = null;
         var aria = classificacao.Selecionada
-            ? $"Remover a linha {linha.Numero} da importação"
-            : $"Incluir a linha {linha.Numero} na importação";
+            ? Textos.Obter("Csv.AriaRemoverLinha", linha.Numero)
+            : Textos.Obter("Csv.AriaIncluirLinha", linha.Numero);
         if (classificacao.DuplicataEfetiva)
         {
-            escolha = classificacao.Selecionada ? "Incluir" : "Ignorar";
+            escolha = classificacao.Selecionada ? Textos.Obter("Csv.Incluir") : Textos.Obter("Csv.Ignorar");
             aria = classificacao.Selecionada
-                ? $"Incluir a duplicata da linha {linha.Numero}"
-                : $"Ignorar a duplicata da linha {linha.Numero}";
+                ? Textos.Obter("Csv.AriaIncluirDuplicata", linha.Numero)
+                : Textos.Obter("Csv.AriaIgnorarDuplicata", linha.Numero);
         }
 
         return new LinhaImportacaoFaturaCsvTela(
             linha.Numero,
             linha.CategoriaId,
             titulo,
-            $"Linha {linha.Numero} · {data} · {detalhe}",
+            Textos.Obter("Csv.SubtituloLinha", linha.Numero, data, detalhe),
             FormatadorMoeda.FormatarItemFatura(linha.Valor, linha.EhEstorno, cultura),
             linha.EhEstorno,
             classificacao.DuplicataEfetiva,
@@ -375,7 +378,7 @@ public static class ImportacaoFaturaCsvApresentacao
             erro.Numero,
             erro.Coluna,
             erro.Mensagem,
-            $"Linha {erro.Numero} · {erro.Coluna}: {erro.Mensagem}");
+            Textos.Obter("Csv.TextoErroLinha", erro.Numero, erro.Coluna, erro.Mensagem));
 
     private static TotaisImportacaoFaturaCsvTela MontarTotais(
         IReadOnlyList<LinhaPreviaImportacaoFaturaCsv> importaveis,

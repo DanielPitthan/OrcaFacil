@@ -24,15 +24,179 @@
     <title>Pro Orçamento</title>
     <base href="/" />
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/abertura-fonts.css" />
     <link rel="stylesheet" href="css/orcafacil-theme.css" />
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="OrcaFacil.styles.css" />
     <link rel="icon" href="data:,">
+    <style>
+        /* Shell pré-Blazor: usa a mesma paleta clara/escura da interface. */
+        #app.of-boot-shell {
+            --shell-bg: light-dark(#EFF3F7, #12151B);
+            --shell-surface: light-dark(#FFFFFF, #1B1F27);
+            --shell-text: light-dark(#1E2A33, #E8EAF0);
+            --shell-muted: light-dark(#5A6B78, #C9D1DD);
+            --shell-primary: light-dark(#426785, #6EA8FE);
+            --shell-track: light-dark(rgba(66, 103, 133, 0.14), rgba(232, 234, 240, 0.12));
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(28px + env(safe-area-inset-top, 0px)) 24px calc(28px + env(safe-area-inset-bottom, 0px));
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            isolation: isolate;
+            background:
+                radial-gradient(circle at 50% 32%, rgba(101, 158, 205, 0.18), transparent 34%),
+                var(--shell-bg);
+            color: var(--shell-text);
+            font-family: Manrope, "Segoe UI", sans-serif;
+            text-align: center;
+        }
+        #app.of-boot-shell::before,
+        #app.of-boot-shell::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        #app.of-boot-shell::before {
+            width: min(72vw, 420px);
+            height: min(72vw, 420px);
+            left: -18%;
+            top: 8%;
+            background: radial-gradient(circle at 35% 35%, rgba(101, 158, 205, 0.2), transparent 68%);
+        }
+        #app.of-boot-shell::after {
+            width: min(64vw, 360px);
+            height: min(64vw, 360px);
+            right: -14%;
+            bottom: 6%;
+            background: radial-gradient(circle at 60% 40%, rgba(162, 185, 79, 0.13), transparent 70%);
+        }
+        #app.of-boot-shell .of-boot-shell-miolo {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 28rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #app.of-boot-shell .of-boot-shell-anel {
+            width: 7.5rem;
+            height: 7.5rem;
+            margin-bottom: 1.35rem;
+            padding: 14px;
+            border-radius: 28px;
+            box-sizing: border-box;
+            background: var(--shell-surface);
+            border: 1px solid rgba(101, 158, 205, 0.2);
+            box-shadow: 0 14px 38px rgba(30, 42, 51, 0.14);
+        }
+        #app.of-boot-shell .of-boot-shell-anel svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        #app.of-boot-shell .of-boot-shell-trilha,
+        #app.of-boot-shell .of-boot-shell-arco,
+        #app.of-boot-shell .of-boot-shell-arco-b {
+            fill: none;
+            stroke-width: 7;
+        }
+        #app.of-boot-shell .of-boot-shell-trilha { stroke: var(--shell-track); }
+        #app.of-boot-shell .of-boot-shell-arco {
+            stroke: #659ECD;
+            stroke-linecap: round;
+            stroke-dasharray: 90 200;
+            animation: of-boot-shell-giro 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        #app.of-boot-shell .of-boot-shell-arco-b {
+            stroke: #A8C98A;
+            stroke-linecap: round;
+            stroke-dasharray: 42 248;
+            stroke-dashoffset: 70;
+            animation: of-boot-shell-giro 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite reverse;
+        }
+        #app.of-boot-shell .of-boot-shell-nucleo {
+            fill: var(--shell-primary);
+            transform-origin: 60px 60px;
+            transform: rotate(90deg);
+        }
+        #app.of-boot-shell .of-boot-shell-nome {
+            margin: 0;
+            font-family: Manrope, "Segoe UI", sans-serif;
+            font-size: clamp(1.9rem, 6vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+        }
+        #app.of-boot-shell .of-boot-shell-slogan {
+            margin: 0.65rem 0 0;
+            font-family: Manrope, "Segoe UI", sans-serif;
+            font-size: clamp(0.95rem, 3.2vw, 1.08rem);
+            font-weight: 500;
+            color: var(--shell-muted);
+        }
+        #app.of-boot-shell .of-boot-shell-status {
+            margin: 1.55rem 0 0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--shell-primary);
+        }
+        #app.of-boot-shell .of-boot-shell-barra {
+            width: min(100%, 11rem);
+            height: 3px;
+            margin-top: 1.5rem;
+            border-radius: 999px;
+            overflow: hidden;
+            background: var(--shell-track);
+        }
+        #app.of-boot-shell .of-boot-shell-barra span {
+            display: block;
+            width: 42%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #659ECD, #A2B94F);
+            animation: of-boot-shell-barra 1.6s ease-in-out infinite;
+        }
+        @keyframes of-boot-shell-giro { to { stroke-dashoffset: -290; } }
+        @keyframes of-boot-shell-barra {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(280%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #app.of-boot-shell .of-boot-shell-arco,
+            #app.of-boot-shell .of-boot-shell-arco-b,
+            #app.of-boot-shell .of-boot-shell-barra span { animation: none; }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div id="app">Carregando...</div>
+    <div id="app" class="of-boot-shell">
+        <div class="of-boot-shell-miolo">
+            <div class="of-boot-shell-anel" aria-hidden="true">
+                <svg viewBox="0 0 120 120" focusable="false">
+                    <circle class="of-boot-shell-trilha" cx="60" cy="60" r="46"></circle>
+                    <circle class="of-boot-shell-arco" cx="60" cy="60" r="46"></circle>
+                    <circle class="of-boot-shell-arco-b" cx="60" cy="60" r="46"></circle>
+                    <circle class="of-boot-shell-nucleo" cx="60" cy="60" r="18"></circle>
+                </svg>
+            </div>
+            <p class="of-boot-shell-nome">Pro Orçamento</p>
+            <p class="of-boot-shell-slogan">Clareza sobre o seu dinheiro.</p>
+            <p class="of-boot-shell-status">Preparando…</p>
+            <div class="of-boot-shell-barra" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
 
     <div id="blazor-error-ui" data-nosnippet>
         Ocorreu um erro inesperado.
@@ -45,6 +209,7 @@
     <script src="js/teclado.js"></script>
     <script src="js/menuFoco.js"></script>
     <script src="js/tema.js"></script>
+    <script src="js/tutorial.js"></script>
     <script src="_framework/blazor.webview.js" autostart="false"></script>
 
 </body>

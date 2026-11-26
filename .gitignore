@@ -14,6 +14,12 @@ obj/
 ## Test results
 TestResults/
 
+## Pacotes de publicação (AAB, mapping.txt)
+artifacts/
+
+## Rascunho da geração das artes da Play Store (bancos e prefs do emulador)
+docs/playstore/tmp/
+
 ## SQLite dev artifacts
 *.db
 *.db-shm

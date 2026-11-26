@@ -1,5 +1,6 @@
 using System.Globalization;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Cesta;
 
@@ -36,10 +37,10 @@ public static class CestaDespesaRegras
             return new PagamentoSaldo(saldo, 0);
 
         if (dinheiro < 0 || cartao < 0)
-            throw new InvalidOperationException("Os valores do pagamento não podem ser negativos.");
+            throw new InvalidOperationException(Textos.Obter("Erro.PagamentoNegativo"));
 
         if (dinheiro + cartao != saldo)
-            throw new InvalidOperationException("Dinheiro e cartão de crédito precisam somar o saldo da compra.");
+            throw new InvalidOperationException(Textos.Obter("Erro.PagamentoSomaSaldo"));
 
         return new PagamentoSaldo(dinheiro, cartao);
     }
@@ -47,13 +48,13 @@ public static class CestaDespesaRegras
     public static void ValidarBeneficio(decimal total, decimal beneficio, TipoCartaoBeneficio? tipo)
     {
         if (beneficio < 0)
-            throw new InvalidOperationException("O valor do benefício não pode ser negativo.");
+            throw new InvalidOperationException(Textos.Obter("Erro.BeneficioNegativo"));
 
         if (beneficio > total)
-            throw new InvalidOperationException("O benefício não pode ser maior que o total da cesta.");
+            throw new InvalidOperationException(Textos.Obter("Erro.BeneficioMaiorQueTotal"));
 
         if (beneficio > 0 && tipo is null)
-            throw new InvalidOperationException("Informe o tipo do cartão de benefício.");
+            throw new InvalidOperationException(Textos.Obter("Erro.InformeTipoBeneficio"));
     }
 
     public static List<ParcelaRateio> Ratear(IReadOnlyList<ItemPrecoCategoria> itens, decimal beneficio)
@@ -132,7 +133,7 @@ public static class CestaDespesaRegras
 
     public static string Descricao(string localNome)
     {
-        var texto = $"Cesta básica — {localNome.Trim()}";
+        var texto = Textos.Obter("Cesta.DescricaoCompra", localNome.Trim());
         return texto.Length <= 120 ? texto : texto[..120];
     }
 
@@ -143,18 +144,18 @@ public static class CestaDespesaRegras
         decimal dinheiro = 0,
         decimal cartao = 0)
     {
-        var linhas = new List<string> { $"Total da cesta: {total.ToString("C", Cultura)}" };
+        var linhas = new List<string> { Textos.Obter("Cesta.ObsTotal", total.ToString("C", Cultura)) };
         if (beneficio > 0 && tipo is not null)
         {
-            linhas.Add($"{tipo.Value.Rotulo()}: {beneficio.ToString("C", Cultura)} (desconto)");
-            linhas.Add($"Custo de bolso: {CustoDeBolso(total, beneficio).ToString("C", Cultura)}");
-            linhas.Add($"Aproveitamento do benefício: {AproveitamentoPercentual(total, beneficio).ToString("0.##", Cultura)}%");
+            linhas.Add(Textos.Obter("Cesta.ObsDesconto", tipo.Value.Rotulo(), beneficio.ToString("C", Cultura)));
+            linhas.Add(Textos.Obter("Cesta.ObsCustoBolso", CustoDeBolso(total, beneficio).ToString("C", Cultura)));
+            linhas.Add(Textos.Obter("Cesta.ObsAproveitamento", AproveitamentoPercentual(total, beneficio).ToString("0.##", Cultura)));
         }
 
         if (dinheiro > 0)
-            linhas.Add($"Dinheiro: {dinheiro.ToString("C", Cultura)}");
+            linhas.Add(Textos.Obter("Cesta.ObsDinheiro", dinheiro.ToString("C", Cultura)));
         if (cartao > 0)
-            linhas.Add($"Cartão de crédito: {cartao.ToString("C", Cultura)}");
+            linhas.Add(Textos.Obter("Cesta.ObsCartao", cartao.ToString("C", Cultura)));
 
         var texto = string.Join('\n', linhas);
         return texto.Length <= 500 ? texto : texto[..500];

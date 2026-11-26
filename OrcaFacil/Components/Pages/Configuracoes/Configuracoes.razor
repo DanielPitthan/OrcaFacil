@@ -1,28 +1,90 @@
 @page "/configuracoes"
 @using OrcaFacil.Core.Llm
+@implements IDisposable
 @inject IConfiguracaoService Configuracao
 @inject INotificationSchedulerService NotificationScheduler
+@inject IIdiomaAppService IdiomaApp
+@inject IMoedaAppService MoedaApp
+@inject ITemaAppService TemaApp
+@inject IStringLocalizer<Textos> T
 @inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject IPreferenciasSimples Preferencias
+@inject TutorialSessao Tutorial
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Configurações</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Config.Titulo"]</b></MudText>
     </div>
 </div>
 
+<MudPaper Class="pa-4 mb-4" Elevation="2" data-tour="config-preferencias">
+    <MudText Typo="Typo.subtitle2" Class="mb-1">@T["Config.Idioma"]</MudText>
+    <div class="d-flex flex-wrap ga-2 mb-3">
+        @foreach (var opcao in _opcoesIdioma)
+        {
+            <MudButton Variant="@(IdiomaApp.Atual == opcao.Codigo ? Variant.Filled : Variant.Outlined)"
+                       Color="Color.Primary" Size="Size.Small" OnClick="() => IdiomaApp.Definir(opcao.Codigo)">
+                @opcao.Rotulo
+            </MudButton>
+        }
+    </div>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-1">@T["Config.Moeda"]</MudText>
+    <div class="d-flex flex-wrap ga-2 mb-2">
+        @foreach (var opcao in Moedas.Principais)
+        {
+            <MudButton Variant="@(MoedaApp.Atual == opcao.Simbolo ? Variant.Filled : Variant.Outlined)"
+                       Color="Color.Primary" Size="Size.Small" OnClick="() => EscolherMoeda(opcao.Simbolo)">
+                @($"{T[opcao.ChaveRotulo].Value} {opcao.Simbolo}")
+            </MudButton>
+        }
+    </div>
+    <div class="d-flex align-center ga-2 mb-3">
+        <MudTextField @bind-Value="_simboloOutro" Label="@T["Config.MoedaOutro"]" Variant="Variant.Outlined"
+                      Margin="Margin.Dense" MaxLength="5" Style="max-width:220px;" Immediate="true"
+                      HelperText="@(_simboloInvalido ? T["Config.MoedaInvalida"].Value : null)"
+                      Error="_simboloInvalido" />
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" OnClick="AplicarSimboloOutro">
+            @T["Config.MoedaAplicar"]
+        </MudButton>
+    </div>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-1">@T["Config.Tema"]</MudText>
+    <div class="d-flex flex-wrap ga-2">
+        @foreach (var opcao in _opcoesTema)
+        {
+            <MudButton Variant="@(Configuracao.Tema == opcao.Tema ? Variant.Filled : Variant.Outlined)"
+                       Color="Color.Primary" Size="Size.Small" OnClick="() => TemaApp.DefinirEAplicar(opcao.Tema)">
+                @T[opcao.Chave]
+            </MudButton>
+        }
+    </div>
+
+    <MudDivider Class="my-4" />
+
+    <MudText Typo="Typo.subtitle2" Class="mb-1">@T["Tutorial.Secao"]</MudText>
+    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mb-2">@T["Tutorial.SecaoDescricao"]</MudText>
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
+               StartIcon="@Icons.Material.Filled.School" OnClick="ReverTutorial">
+        @T["Tutorial.Rever"]
+    </MudButton>
+</MudPaper>
+
+<div data-tour="config-abas">
 <MudTabs Elevation="1" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pt-4" @bind-ActivePanelIndex="_aba">
-    <MudTabPanel Text="Notificações" Icon="@Icons.Material.Filled.Notifications">
+    <MudTabPanel Text="@T["Config.AbaNotificacoes"]" Icon="@Icons.Material.Filled.Notifications">
         <MudPaper Class="pa-4" Elevation="2">
-            <MudSwitch T="bool" @bind-Value="_notificacoesAtivas" Color="Color.Primary" Label="Ativar notificações de despesas" />
-            <MudSwitch T="bool" @bind-Value="_somAtivo" Color="Color.Primary" Label="Emitir som na notificação"
+            <MudSwitch T="bool" @bind-Value="_notificacoesAtivas" Color="Color.Primary" Label="@T["Config.NotificacoesAtivas"]" />
+            <MudSwitch T="bool" @bind-Value="_somAtivo" Color="Color.Primary" Label="@T["Config.SomAtivo"]"
                        Disabled="!_notificacoesAtivas" />
 
             <MudDivider Class="my-3" />
 
-            <MudText Typo="Typo.subtitle2" Class="mb-1">Quando avisar sobre despesas não pagas</MudText>
-            <MudText Typo="Typo.caption" Color="Color.Secondary">Os avisos são disparados às 09:00.</MudText>
+            <MudText Typo="Typo.subtitle2" Class="mb-1">@T["Config.QuandoAvisar"]</MudText>
+            <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Config.AvisoHorario"]</MudText>
 
-            @foreach (var opcao in _opcoesPrazo)
+            @foreach (var opcao in OpcoesPrazo)
             {
                 <MudCheckBox T="bool" Value="_prazos.HasFlag(opcao.Prazo)" Disabled="!_notificacoesAtivas" Color="Color.Primary"
                              ValueChanged="@(marcado => AlternarPrazo(opcao.Prazo, marcado))" Label="@opcao.Rotulo" Dense="true" />
@@ -30,37 +92,54 @@
 
             <div class="d-flex justify-end mt-3">
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync" Disabled="_salvando">
-                    Salvar
+                    @T["Comum.Salvar"]
                 </MudButton>
             </div>
         </MudPaper>
     </MudTabPanel>
 
-    <MudTabPanel Text="Armazenamento" Icon="@Icons.Material.Filled.Storage">
+    <MudTabPanel Text="@T["Config.AbaArmazenamento"]" Icon="@Icons.Material.Filled.Storage">
         <ArmazenamentoPanel />
         <ExportarPlanilhaPanel />
     </MudTabPanel>
 
-    <MudTabPanel Text="Inteligência artificial" Icon="@Icons.Material.Filled.AutoAwesome">
+    <MudTabPanel Text="@T["Config.AbaIA"]" Icon="@Icons.Material.Filled.AutoAwesome">
         <InteligenciaArtificialPanel />
     </MudTabPanel>
 </MudTabs>
+</div>
 
 @code {
-    private static readonly (PrazoAviso Prazo, string Rotulo)[] _opcoesPrazo =
+    private static readonly (string Codigo, string Rotulo)[] _opcoesIdioma =
     {
-        (PrazoAviso.TresDiasAntes, "3 dias antes do vencimento"),
-        (PrazoAviso.UmDiaAntes, "1 dia antes do vencimento"),
-        (PrazoAviso.NoDia, "No dia do vencimento"),
-        (PrazoAviso.UmDiaDepois, "1 dia depois do vencimento"),
-        (PrazoAviso.Vencidas, "Diariamente enquanto estiver vencida (até 7 dias)")
+        (Idiomas.Padrao, "Português"),
+        ("en", "English"),
+        ("es", "Español")
     };
+
+    private static readonly (TemaPreferido Tema, string Chave)[] _opcoesTema =
+    {
+        (TemaPreferido.Claro, "Tema.Claro"),
+        (TemaPreferido.Escuro, "Tema.Escuro"),
+        (TemaPreferido.Automatico, "Tema.Automatico")
+    };
+
+    private (PrazoAviso Prazo, string Rotulo)[] OpcoesPrazo =>
+    [
+        (PrazoAviso.TresDiasAntes, T["Config.PrazoTresAntes"]),
+        (PrazoAviso.UmDiaAntes, T["Config.PrazoUmAntes"]),
+        (PrazoAviso.NoDia, T["Config.PrazoNoDia"]),
+        (PrazoAviso.UmDiaDepois, T["Config.PrazoUmDepois"]),
+        (PrazoAviso.Vencidas, T["Config.PrazoVencidas"])
+    ];
 
     private bool _notificacoesAtivas;
     private bool _somAtivo;
     private PrazoAviso _prazos;
     private bool _salvando;
     private int _aba;
+    private string _simboloOutro = "";
+    private bool _simboloInvalido;
 
     [SupplyParameterFromQuery(Name = "aba")]
     public string? AbaConsulta { get; set; }
@@ -76,6 +155,40 @@
         _notificacoesAtivas = Configuracao.NotificacoesAtivas;
         _somAtivo = Configuracao.SomAtivo;
         _prazos = Configuracao.PrazosAviso;
+        _simboloOutro = Moedas.EhPrincipal(MoedaApp.Atual) ? "" : MoedaApp.Atual;
+        IdiomaApp.Alterado += OnIdiomaAlterado;
+    }
+
+    private void EscolherMoeda(string simbolo)
+    {
+        _simboloInvalido = false;
+        _simboloOutro = "";
+        MoedaApp.Definir(simbolo);
+    }
+
+    private void AplicarSimboloOutro()
+    {
+        var texto = _simboloOutro.Trim();
+        if (Moedas.Normalizar(texto) != texto)
+        {
+            _simboloInvalido = true;
+            return;
+        }
+
+        _simboloInvalido = false;
+        MoedaApp.Definir(texto);
+    }
+
+    private void OnIdiomaAlterado() => _ = InvokeAsync(StateHasChanged);
+
+    private void ReverTutorial()
+    {
+        TutorialProgresso.ResetarTodos(Preferencias);
+        Snackbar.Add(T["Tutorial.Reiniciado"].Value, Severity.Success);
+        if (TutorialCatalogo.TelaDaRota(Navigation.ToBaseRelativePath(Navigation.Uri)) == TutorialCatalogo.Inicio)
+            Tutorial.SolicitarReinicio();
+        else
+            Navigation.NavigateTo("/");
     }
 
     private void AlternarPrazo(PrazoAviso prazo, bool marcado)
@@ -90,11 +203,13 @@
             Configuracao.SomAtivo = _somAtivo;
             Configuracao.PrazosAviso = _prazos;
             await NotificationScheduler.ReagendarTodasAsync();
-            Snackbar.Add("Configurações salvas", Severity.Success);
+            Snackbar.Add(T["Config.Salvas"].Value, Severity.Success);
         }
         finally
         {
             _salvando = false;
         }
     }
+
+    public void Dispose() => IdiomaApp.Alterado -= OnIdiomaAlterado;
 }

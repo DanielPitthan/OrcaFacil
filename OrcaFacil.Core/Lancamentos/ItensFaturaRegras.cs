@@ -1,6 +1,7 @@
 using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Lancamentos;
 
@@ -8,9 +9,10 @@ public static class ItensFaturaRegras
 {
     public const decimal TotalMinimo = 0.01m;
 
-    public const string MensagemTotalMinimo = "O total líquido da fatura precisa ser de pelo menos R$ 0,01.";
+    public static string MensagemTotalMinimo
+        => Textos.Obter("Erro.FaturaTotalMinimo", TotalMinimo.ToString("C", CulturaMoeda.Atual));
 
-    public const string MensagemSomaAcimaDoTotal = "A soma dos itens não pode passar do total da fatura.";
+    public static string MensagemSomaAcimaDoTotal => Textos.Obter("Lanc.SomaEstoura");
 
     /// <summary>Compra entra positiva; estorno, com a mesma magnitude e sinal negativo.</summary>
     public static decimal ValorAssinado(ItemLancamento item)
@@ -38,7 +40,7 @@ public static class ItensFaturaRegras
             throw new InvalidOperationException("Informe a descrição de cada item da fatura.");
 
         if (itens.Any(i => i.Descritivo is not null && i.Descritivo.Trim().Length > ItensFaturaInclusao.DescritivoMaximo))
-            throw new InvalidOperationException($"O descritivo pode ter no máximo {ItensFaturaInclusao.DescritivoMaximo} caracteres.");
+            throw new InvalidOperationException(Idioma.Textos.Obter("Erro.DescritivoMaximo", ItensFaturaInclusao.DescritivoMaximo));
 
         if (itens.Any(i => i.Valor <= 0))
             throw new InvalidOperationException("Cada item da fatura precisa de um valor maior que zero.");

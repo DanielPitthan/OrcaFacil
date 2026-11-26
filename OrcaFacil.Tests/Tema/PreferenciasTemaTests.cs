@@ -175,6 +175,38 @@ public class PreferenciasTemaTests
         Assert.Equal(TemaPreferido.Automatico, preferencias.Tema);
     }
 
+    [Fact]
+    public async Task Redefinir_PreservaIdiomaEMarcaDaAbertura()
+    {
+        var memoria = new PreferenciasEmMemoria();
+        var preferencias = new PreferenciasTema(memoria, CofreChaveVazio.Instancia);
+        memoria.Definir(Core.Idioma.Idiomas.ChavePreferencia, "en");
+        memoria.Definir(Core.Idioma.Moedas.ChavePreferencia, "$");
+        Core.Idioma.AberturaInicial.MarcarConfigurada(memoria);
+        memoria.Definir("Config.NotificacoesAtivas", "false");
+
+        Assert.True(await preferencias.Redefinir());
+
+        // "Limpar tudo" não pode perder o idioma nem repetir o assistente da primeira vez.
+        Assert.Equal("en", memoria.ValorOuNulo(Core.Idioma.Idiomas.ChavePreferencia));
+        Assert.Equal("$", memoria.ValorOuNulo(Core.Idioma.Moedas.ChavePreferencia));
+        Assert.True(Core.Idioma.AberturaInicial.EstaConfigurada(memoria));
+        Assert.False(memoria.Contem("Config.NotificacoesAtivas"));
+    }
+
+    [Fact]
+    public async Task Redefinir_SemIdiomaNemMarca_NaoCriaAsChaves()
+    {
+        var memoria = new PreferenciasEmMemoria();
+        var preferencias = new PreferenciasTema(memoria, CofreChaveVazio.Instancia);
+
+        Assert.True(await preferencias.Redefinir());
+
+        Assert.False(memoria.Contem(Core.Idioma.Idiomas.ChavePreferencia));
+        Assert.False(memoria.Contem(Core.Idioma.Moedas.ChavePreferencia));
+        Assert.False(memoria.Contem(Core.Idioma.AberturaInicial.ChavePreferencia));
+    }
+
     private sealed class CofreChaveFalso : ICofreChaveApi
     {
         public int Remocoes { get; private set; }

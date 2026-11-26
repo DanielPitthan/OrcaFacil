@@ -1,26 +1,28 @@
+@inject IStringLocalizer<Textos> T
+
 <EditForm Model="Modelo" OnValidSubmit="Salvar">
     <DataAnnotationsValidator />
     <MudDialog>
         <DialogContent>
-            <MudTextField T="string" Label="Nome" @bind-Value="Modelo.Nome" For="@(() => Modelo.Nome)" Class="mb-3" />
+            <MudTextField T="string" Label="@T["Comum.Nome"]" @bind-Value="Modelo.Nome" For="@(() => Modelo.Nome)" Class="mb-3" />
 
-            <MudText Typo="Typo.body2" Class="mb-1">Ícone</MudText>
+            <MudText Typo="Typo.body2" Class="mb-1">@T["Comum.Icone"]</MudText>
             <EmojiPicker @bind-Value="Modelo.Icone" />
 
-            <CampoNumerico TNumber="decimal" Label="Valor alvo" @bind-Value="Modelo.ValorAlvo" For="@(() => Modelo.ValorAlvo)"
-                            Adornment="Adornment.Start" AdornmentText="R$" Class="mt-3 mb-3" />
+            <CampoNumerico TNumber="decimal" Label="@T["Meta.ValorAlvo"]" @bind-Value="Modelo.ValorAlvo" For="@(() => Modelo.ValorAlvo)"
+                            Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mt-3 mb-3" />
 
             @if (Modelo.Id is null)
             {
-                <CampoNumerico TNumber="decimal" Label="Valor inicial (opcional)" @bind-Value="Modelo.ValorAtual"
-                                Adornment="Adornment.Start" AdornmentText="R$" Class="mb-3" />
+                <CampoNumerico TNumber="decimal" Label="@T["Meta.ValorInicial"]" @bind-Value="Modelo.ValorAtual"
+                                Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mb-3" />
             }
 
-            <MudDatePicker Label="Prazo (opcional)" @bind-Date="_prazo" Class="mb-1" />
+            <MudDatePicker Label="@T["Meta.PrazoOpcional"]" @bind-Date="_prazo" Class="mb-1" />
         </DialogContent>
         <DialogActions>
-            <MudButton Variant="Variant.Text" OnClick="Cancelar">Cancelar</MudButton>
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit">Salvar</MudButton>
+            <MudButton Variant="Variant.Text" OnClick="Cancelar">@T["Comum.Cancelar"]</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit">@T["Comum.Salvar"]</MudButton>
         </DialogActions>
     </MudDialog>
 </EditForm>

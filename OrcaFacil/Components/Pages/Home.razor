@@ -1,190 +1,184 @@
 @page "/"
 @using System.Globalization
 @implements IDisposable
-@inject INoticiaService Noticias
 @inject ITransacaoService TransacaoService
 @inject IOrcamentoService OrcamentoService
 @inject IMetaService MetaService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 @inject CascoNavegacao Casco
+@inject VisibilidadeValoresService Valores
+@inject IStringLocalizer<Textos> T
 
-<div class="of-inicio">
-    @if (_painel is null)
+<div class="of-dashboard @(Valores.Visiveis ? null : "of-valores-ocultos")">
+    @if (_erro is not null && _painel is null)
     {
-        <MudSkeleton Height="180px" Class="of-inicio-esqueleto" />
-        <MudSkeleton Height="72px" Class="of-inicio-esqueleto" />
+        <p class="of-dashboard-erro">@_erro</p>
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="CarregarAsync">@T["Home.TentarDeNovo"]</MudButton>
+    }
+    else if (_painel is null)
+    {
+        <MudSkeleton Height="220px" Class="of-dashboard-esqueleto" />
+        <MudSkeleton Height="120px" Class="of-dashboard-esqueleto" />
+        <MudSkeleton Height="180px" Class="of-dashboard-esqueleto" />
     }
     else
     {
-        <MonthSummaryCard Compact="true" Sobra="@_painel.Saldo" TextoSobra="@_painel.TextoSaldo"
+        <div data-tour="inicio-resumo">
+        <MonthSummaryCard Sobra="@_painel.Saldo" TextoSobra="@_painel.TextoSaldo"
                           RotuloSaldo="@_painel.RotuloSaldo" RotuloAcessivel="@_painel.RotuloAcessivelResumo"
                           TextoReceitas="@_painel.TextoReceitas" TextoDespesas="@_painel.TextoDespesas"
-                          TextoAPagar="@_painel.TextoAPagar"
+                          TextoPagas="@_painel.TextoPagas" TextoAPagar="@_painel.TextoAPagar"
                           TextoReceitaComprometida="@_painel.TextoReceitaComprometida"
-                          ProgressoReceita="@_painel.ProgressoReceita" ReceitaCritica="@_painel.ReceitaCritica" />
+                          TextoDespesasPagas="@_painel.TextoDespesasPagas"
+                          ProgressoReceita="@_painel.ProgressoReceita" ReceitaCritica="@_painel.ReceitaCritica"
+                          ProgressoPagas="@_painel.ProgressoPagas" ExibirPagamento="@_painel.ExibirPagamento">
+            <ConteudoTopo>
+                <div data-tour="inicio-periodo">
+                    <PeriodSelector Valor="_periodo" ValorChanged="AlterarPeriodo" />
+                </div>
+            </ConteudoTopo>
+        </MonthSummaryCard>
+        </div>
 
-        <BudgetAlertBanner Visivel="@_painel.ExibirAlertaOrcamento"
-                           Titulo="@_painel.TextoResumoOrcamentos" Resumo="@_painel.ResumoAlerta" />
+        <div data-tour="inicio-detalhes">
+        <SectionHeader Titulo="@T["Home.Orcamentos"]" Valor="@_painel.TextoContagemOrcamentos" />
+        <BudgetProgressList Itens="@_painel.Orcamentos" />
 
-        @if (_painel.MetaDestaque is { } meta)
+        <SectionHeader Titulo="@T["Home.DespesasPorCategoria"]" Valor="@_painel.TextoTotalCategorias" />
+        <CategoryBreakdown Visiveis="@_painel.CategoriasVisiveis" Ocultas="@_painel.CategoriasOcultas"
+                           Barra="@_painel.FatiasBarra" Outras="@_painel.Outras"
+                           RotuloAcessivel="@_painel.RotuloAcessivelCategorias" />
+
+        <SectionHeader Titulo="@T["Home.ReceitasXDespesas"]" />
+        <MonthlyComparisonChart Meses="@_painel.Meses" DestacarUltimo="@_painel.DestacarUltimoRotulo"
+                                NotaLacuna="@_painel.NotaLacuna" PassoEixoY="@_painel.PassoEixoY"
+                                OcultarValores="@(!Valores.Visiveis)"
+                                RotuloAcessivel="@_painel.RotuloAcessivelGrafico" />
+
+        <SectionHeader Titulo="@T["Home.MetasEconomia"]" />
+        @if (_painel.Metas.Count == 0)
         {
-            <GoalProgress Compact="true" Nome="@meta.Nome" TextoPercentual="@meta.TextoPercentual"
-                          Progresso="@meta.Progresso" />
+            <EmptyState Icon="@Icons.Material.Outlined.Flag" Mensagem="@T["Home.NenhumaMeta"]" />
         }
+        else
+        {
+            @foreach (var meta in _painel.Metas)
+            {
+                <GoalProgress Nome="@meta.Nome" TextoPercentual="@meta.TextoPercentual" Progresso="@meta.Progresso" />
+            }
+        }
+        </div>
     }
-
-    <NewsFeed Escopo="_escopo" EscopoChanged="AlterarEscopo" Itens="_noticias" Carregando="_carregandoNoticias"
-              Erro="@_erro" Aviso="@_aviso" Atualizar="AtualizarAsync" AoAbrir="AbrirAsync" />
 </div>
 
-<div class="of-inicio-fab">
+<div class="of-inicio-fab" data-tour="inicio-novo">
     <MudFab Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
-            aria-label="Novo lançamento" OnClick="NovoLancamento" />
+            aria-label="@T["Lanc.NovoLancamento"]" OnClick="NovoLancamento" />
 </div>
 
 @code {
-    private const string MensagemFalha = "Não foi possível carregar as notícias. Verifique a conexão.";
-
-    private bool _carregandoNoticias = true;
     private bool _cascoLigado;
-    private EscopoNoticia _escopo = EscopoNoticia.Brasil;
-    private PainelInicio? _painel;
-    private List<Noticia> _brasil = [];
-    private List<Noticia> _mundo = [];
-    private string? _erroBrasil;
-    private string? _erroMundo;
-    private string? _avisoBrasil;
-    private string? _avisoMundo;
-    private IReadOnlyList<LinhaNoticia> _noticias = [];
+    private RenderFragment? _barraCache;
     private string? _erro;
-    private string? _aviso;
+    private PeriodoResumo _periodo = PeriodoResumo.EsteMes;
+    private PainelInicio? _painel;
+    private ResumoMensalDto _mes = new();
+    private ResumoAcumuladoDto _acumulado = new();
+    private List<Transacao> _despesas = [];
+    private List<TendenciaMensalDto> _tendencia = [];
+    private List<AlertaOrcamentoDto> _alertas = [];
+    private List<Meta> _metas = [];
 
     private RenderFragment Barra => @<text>
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
-                       aria-label="Abrir menu" OnClick="AbrirMenu" />
+                       aria-label="@T["Comum.AbrirMenu"]" data-tour="menu" OnClick="AbrirMenu" />
         <span class="of-appbar-titulos">
-            <span class="of-appbar-titulo">Início</span>
+            <span class="of-appbar-titulo">@T["Menu.Inicio"]</span>
             <span class="of-appbar-sub">@_painel?.NomeMes</span>
         </span>
+        <MudSpacer />
+        <MudIconButton Icon="@(Valores.Visiveis ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff)"
+                       Color="Color.Inherit" Edge="Edge.End"
+                       aria-label="@(Valores.Visiveis ? T["Comum.OcultarValores"] : T["Comum.MostrarValores"])"
+                       aria-pressed="@Valores.Visiveis" OnClick="AlternarValores" />
     </text>;
 
     protected override async Task OnInitializedAsync()
     {
-        Casco.Definir(Barra);
+        // Mesma instância no Definir e no Dispose: o casco só limpa se o dono for esta tela.
+        _barraCache ??= Barra;
+        Casco.Definir(_barraCache);
         _cascoLigado = true;
-        await Task.WhenAll(CarregarResumoAsync(), CarregarNoticiasAsync(forcar: false));
+        Valores.Alterado += AoAlternarVisibilidade;
+        await CarregarAsync();
     }
 
-    private async Task CarregarResumoAsync()
+    private void AlternarValores() => Valores.Alternar();
+
+    private void AoAlternarVisibilidade()
     {
-        var hoje = DateTime.Today;
-        var mes = new ResumoMensalDto();
-        var alertas = new List<AlertaOrcamentoDto>();
-        var metas = new List<Meta>();
+        Casco.Atualizar();
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task CarregarAsync()
+    {
+        _erro = null;
+        _painel = null;
         try
         {
-            mes = await TransacaoService.ObterResumoMensalAsync(hoje.Month, hoje.Year);
-            alertas = await OrcamentoService.ObterAlertasAsync(hoje.Month, hoje.Year);
-            metas = await MetaService.ListarAsync();
+            var hoje = DateTime.Today;
+            _mes = await TransacaoService.ObterResumoMensalAsync(hoje.Month, hoje.Year);
+            _acumulado = await TransacaoService.ObterResumoAcumuladoAsync();
+            _despesas = await TransacaoService.ListarAsync(new FiltroLancamentoDto { Tipo = TipoTransacao.Despesa });
+            _tendencia = await TransacaoService.ObterTendenciaMensalAsync(PainelInicio.MaximoMesesGrafico);
+            _alertas = await OrcamentoService.ObterAlertasAsync(hoje.Month, hoje.Year);
+            _metas = await MetaService.ListarAsync();
+            Remontar();
         }
         catch (Exception)
         {
-            Snackbar.Add("Não foi possível carregar o resumo.", Severity.Error);
+            _erro = T["Home.ErroCarregar"].Value;
         }
+    }
 
+    private void AlterarPeriodo(PeriodoResumo periodo)
+    {
+        if (periodo == _periodo)
+            return;
+        _periodo = periodo;
+        Remontar();
+    }
+
+    private void Remontar()
+    {
         _painel = PainelInicio.Montar(new EntradaPainelInicio(
-            PeriodoResumo.EsteMes,
-            mes,
-            new ResumoAcumuladoDto(),
-            [],
-            [],
-            alertas,
-            metas,
-            hoje), CultureInfo.CurrentCulture);
+            _periodo,
+            _mes,
+            _acumulado,
+            CategoriasDoPeriodo(),
+            _tendencia,
+            _alertas,
+            _metas,
+            DateTime.Today), Idiomas.CulturaAtual);
         Casco.Atualizar();
     }
 
-    private Task AtualizarAsync() => CarregarNoticiasAsync(forcar: true);
-
-    private async Task CarregarNoticiasAsync(bool forcar)
+    private IReadOnlyList<EntradaCategoria> CategoriasDoPeriodo()
     {
-        _carregandoNoticias = true;
-        try
+        IEnumerable<Transacao> fonte = _despesas;
+        if (_periodo == PeriodoResumo.EsteMes)
         {
-            await Task.WhenAll(
-                CarregarEscopoAsync(EscopoNoticia.Brasil, forcar),
-                CarregarEscopoAsync(EscopoNoticia.Mundo, forcar));
+            var inicio = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            var fim = inicio.AddMonths(1).AddTicks(-1);
+            fonte = _despesas.Where(t => t.Data >= inicio && t.Data <= fim);
         }
-        finally
-        {
-            _carregandoNoticias = false;
-            PublicarNoticias();
-        }
-    }
 
-    private async Task CarregarEscopoAsync(EscopoNoticia escopo, bool forcar)
-    {
-        var lista = Lista(escopo);
-        try
-        {
-            var resultado = await Noticias.ListarAsync(escopo, forcar);
-            Definir(escopo, resultado.Itens.ToList(), erro: null, resultado.Aviso);
-        }
-        catch (Exception)
-        {
-            if (lista.Count == 0)
-                Definir(escopo, lista, MensagemFalha, aviso: null);
-            else
-                Definir(escopo, lista, erro: null, NoticiaService.AvisoListaAnterior);
-        }
-    }
-
-    private void AlterarEscopo(EscopoNoticia escopo)
-    {
-        if (escopo == _escopo)
-            return;
-        _escopo = escopo;
-        PublicarNoticias();
-    }
-
-    private void PublicarNoticias()
-    {
-        var lista = Lista(_escopo);
-        _erro = _escopo == EscopoNoticia.Brasil ? _erroBrasil : _erroMundo;
-        _aviso = _escopo == EscopoNoticia.Brasil ? _avisoBrasil : _avisoMundo;
-        _noticias = PainelInicio.FormatarNoticias(lista, DateTimeOffset.Now);
-    }
-
-    private List<Noticia> Lista(EscopoNoticia escopo) =>
-        escopo == EscopoNoticia.Brasil ? _brasil : _mundo;
-
-    private void Definir(EscopoNoticia escopo, List<Noticia> itens, string? erro, string? aviso)
-    {
-        if (escopo == EscopoNoticia.Brasil)
-        {
-            _brasil = itens;
-            _erroBrasil = erro;
-            _avisoBrasil = aviso;
-        }
-        else
-        {
-            _mundo = itens;
-            _erroMundo = erro;
-            _avisoMundo = aviso;
-        }
-    }
-
-    private async Task AbrirAsync(string link)
-    {
-        try
-        {
-            await Browser.Default.OpenAsync(link, BrowserLaunchMode.SystemPreferred);
-        }
-        catch (Exception)
-        {
-            Snackbar.Add("Não foi possível abrir a notícia.", Severity.Error);
-        }
+        return PainelInicio.Classificar(fonte.Select(t => new LancamentoCategoria(
+            t.Categoria?.Nome ?? "Sem categoria",
+            t.Valor,
+            t.Itens?.Select(i => new EntradaCategoria(i.Categoria?.Nome ?? "Sem categoria", i.Valor, i.EhEstorno)).ToList())));
     }
 
     private void NovoLancamento() => Navigation.NavigateTo("/lancamentos/novo");
@@ -193,7 +187,8 @@
 
     public void Dispose()
     {
-        if (_cascoLigado)
-            Casco.Definir(null);
+        Valores.Alterado -= AoAlternarVisibilidade;
+        if (_cascoLigado && _barraCache is not null)
+            Casco.LimparSeDono(_barraCache);
     }
 }

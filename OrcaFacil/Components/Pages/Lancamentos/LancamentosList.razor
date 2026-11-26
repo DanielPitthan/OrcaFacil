@@ -8,41 +8,45 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 @inject CascoNavegacao Casco
+@inject VisibilidadeValoresService Valores
+@inject IStringLocalizer<Textos> T
 
-<div class="of-lancamentos">
+<div class="of-lancamentos @(Valores.Visiveis ? null : "of-valores-ocultos")">
     @if (_buscaAberta)
     {
         <div class="of-busca">
             <MudTextField @bind-Value="_busca" @bind-Value:after="AtualizarPainel" Immediate="true"
-                          Variant="Variant.Outlined" Margin="Margin.Dense" Placeholder="Descrição"
+                          Variant="Variant.Outlined" Margin="Margin.Dense" Placeholder="@T["Lanc.Descricao"]"
                           Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Search"
-                          aria-label="Buscar por descrição" />
+                          aria-label="@T["Lanc.BuscarDescricao"]" />
         </div>
     }
 
     @if (_painel is null)
     {
-        <MudProgressCircular Indeterminate="true" aria-label="Carregando lançamentos" />
+        <MudProgressCircular Indeterminate="true" aria-label="@T["Lanc.Carregando"]" />
     }
     else
     {
+        <div data-tour="lanc-mes">
         <MonthSwitcher Nome="@_painel.NomeMes" Aberto="@(!_fechado)" MesAlterado="MudarMes">
             <Acoes>
                 @if (_despesasComAviso.Count > 0)
                 {
                     <MudIconButton Icon="@Icons.Material.Filled.NotificationsActive"
-                                   aria-label="@($"{_despesasComAviso.Count} despesas com aviso")"
+                                   aria-label="@(T["Lanc.AvisoContagem", _despesasComAviso.Count])"
                                    Color="Color.Warning" OnClick="@(() => _mostrarAvisos = !_mostrarAvisos)" />
                 }
-                <MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" AriaLabel="Ações do mês"
+                <MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" AriaLabel="@T["Lanc.AcoesMes"]"
                          AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
-                    <MudMenuItem Disabled="@(_fechado || !_temDespesasParaTrazer)" OnClick="TrazerDespesasAsync">Trazer mês anterior</MudMenuItem>
-                    <MudMenuItem OnClick="AlternarFechamentoAsync">@(_fechado ? "Reabrir mês" : "Fechar mês")</MudMenuItem>
+                    <MudMenuItem Disabled="@(_fechado || !_temDespesasParaTrazer)" OnClick="TrazerDespesasAsync">@T["Lanc.TrazerMesAnterior"]</MudMenuItem>
+                    <MudMenuItem OnClick="AlternarFechamentoAsync">@(_fechado ? T["Lanc.ReabrirMes"] : T["Lanc.FecharMes"])</MudMenuItem>
                 </MudMenu>
             </Acoes>
         </MonthSwitcher>
+        </div>
 
-        @if (_mostrarAvisos && _despesasComAviso.Count > 0)
+        @if (_mostrarAvisos && _despesasComAviso.Count > 0 && Valores.Visiveis)
         {
             <div class="of-avisos">
             <MudAlert Severity="Severity.Warning" Dense="true" ShowCloseIcon="true"
@@ -53,12 +57,13 @@
                 }
                 @if (_despesasComAviso.Count > 5)
                 {
-                    <MudText Typo="Typo.caption">e mais @(_despesasComAviso.Count - 5) despesa(s)...</MudText>
+                    <MudText Typo="Typo.caption">@(T["Lanc.MaisDespesas", _despesasComAviso.Count - 5])</MudText>
                 }
             </MudAlert>
             </div>
         }
 
+        <div data-tour="lanc-resumo">
         <MonthSummaryCard Sobra="@_painel.Sobra" TextoSobra="@_painel.TextoSobra"
                           TextoReceitas="@_painel.TextoReceitas" TextoDespesas="@_painel.TextoDespesas"
                           TextoPagas="@_painel.TextoPagas" TextoAPagar="@_painel.TextoAPagar"
@@ -67,38 +72,44 @@
                           ProgressoReceita="@_painel.ProgressoReceitaComprometida"
                           ReceitaCritica="@_painel.ReceitaComprometidaCritica"
                           ProgressoPagas="@_painel.ProgressoDespesasPagas" />
+        </div>
 
-        <MonthEvolutionChart Dados="_painel" />
+        <MonthEvolutionChart Dados="_painel" OcultarValores="@(!Valores.Visiveis)" />
 
+        <div data-tour="lanc-filtros">
         <FilterChipBar T="FiltroListaLancamento" Valor="_filtro" ValorChanged="AlterarFiltro"
-                       Opcoes="_opcoesFiltro" AriaLabel="Filtrar por tipo"
+                       Opcoes="_opcoesFiltro" AriaLabel="@T["Lanc.FiltrarTipo"]"
                        Categorias="_opcoesCategoria" CategoriasSelecionadas="_categoriasFiltro"
                        CategoriasSelecionadasChanged="AlterarCategorias" />
+        </div>
 
+        <div data-tour="lanc-lista">
         <GroupedEntryList Grupos="_painel.Grupos" Quantidade="_painel.QuantidadeFiltrada"
                           MesSemLancamentos="_painel.MesSemLancamentos" NomeMes="@_painel.NomeMes"
                           PermiteAlterar="@(!_fechado)" NovoDesabilitado="_fechado"
                           OnAbrir="AbrirEdicao" OnExcluir="ExcluirAsync" OnAlternarPago="AlternarPagoAsync"
                           OnNovo="NovoLancamento" />
+        </div>
     }
 </div>
 
-<div class="of-fab">
+<div class="of-fab" data-tour="lanc-novo">
     <MudFab Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
-            Disabled="@(_carregando || _fechado)" OnClick="NovoLancamento" aria-label="Novo lançamento" />
+            Disabled="@(_carregando || _fechado)" OnClick="NovoLancamento" aria-label="@T["Lanc.NovoLancamento"]" />
 </div>
 
 @code {
-    private static readonly IReadOnlyList<OpcaoFiltro<FiltroListaLancamento>> _opcoesFiltro =
+    private IReadOnlyList<OpcaoFiltro<FiltroListaLancamento>> _opcoesFiltro =>
     [
-        new(FiltroListaLancamento.Todos, "Todos"),
-        new(FiltroListaLancamento.Despesas, "Despesas"),
-        new(FiltroListaLancamento.Receitas, "Receitas"),
-        new(FiltroListaLancamento.APagar, "A pagar")
+        new(FiltroListaLancamento.Todos, T["Lanc.FiltroTodos"].Value),
+        new(FiltroListaLancamento.Despesas, T["Lanc.FiltroDespesas"].Value),
+        new(FiltroListaLancamento.Receitas, T["Lanc.FiltroReceitas"].Value),
+        new(FiltroListaLancamento.APagar, T["Lanc.FiltroAPagar"].Value)
     ];
 
     private bool _carregando = true;
     private bool _cascoLigado;
+    private RenderFragment? _barraCache;
     private bool _buscaAberta;
     private bool _fechado;
     private bool _temDespesasParaTrazer;
@@ -120,17 +131,24 @@
 
     private RenderFragment BarraLancamentos => @<text>
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
-                       aria-label="Abrir menu" OnClick="AbrirMenu" />
-        <span class="of-appbar-titulo">Lançamentos</span>
+                       aria-label="@T["Comum.AbrirMenu"]" data-tour="menu" OnClick="AbrirMenu" />
+        <span class="of-appbar-titulo">@T["Menu.Lancamentos"]</span>
         <MudSpacer />
         <MudIconButton Icon="@Icons.Material.Filled.Search" Color="Color.Inherit"
-                       aria-label="Buscar por descrição" aria-pressed="@_buscaAberta" OnClick="AlternarBusca" />
+                       aria-label="@T["Lanc.BuscarDescricao"]" aria-pressed="@_buscaAberta" OnClick="AlternarBusca" />
+        <MudIconButton Icon="@(Valores.Visiveis ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff)"
+                       Color="Color.Inherit"
+                       aria-label="@(Valores.Visiveis ? T["Comum.OcultarValores"] : T["Comum.MostrarValores"])"
+                       aria-pressed="@Valores.Visiveis" OnClick="AlternarValores" />
     </text>;
 
     protected override async Task OnInitializedAsync()
     {
-        Casco.Definir(BarraLancamentos);
+        // Mesma instância no Definir e no Dispose: o casco só limpa se o dono for esta tela.
+        _barraCache ??= BarraLancamentos;
+        Casco.Definir(_barraCache);
         _cascoLigado = true;
+        Valores.Alterado += AoAlternarVisibilidade;
         _categorias = await CategoriaService.ListarAsync();
         _opcoesCategoria = _categorias
             .Select(c => new OpcaoCategoriaFiltro(c.Id, c.Nome, c.Icone))
@@ -204,6 +222,14 @@
 
     private void AbrirMenu() => Casco.SolicitarMenu();
 
+    private void AlternarValores() => Valores.Alternar();
+
+    private void AoAlternarVisibilidade()
+    {
+        Casco.Atualizar();
+        _ = InvokeAsync(StateHasChanged);
+    }
+
     private void AlternarBusca()
     {
         _buscaAberta = !_buscaAberta;
@@ -220,7 +246,7 @@
     {
         if (_fechado)
         {
-            Snackbar.Add("Mês fechado. Reabra o período para incluir lançamentos.", Severity.Info);
+            Snackbar.Add(T["Lanc.MesFechadoIncluir"].Value, Severity.Info);
             return;
         }
 
@@ -231,7 +257,7 @@
     {
         if (_fechado)
         {
-            Snackbar.Add("Mês fechado. Reabra o período para editar lançamentos.", Severity.Info);
+            Snackbar.Add(T["Lanc.MesFechadoEditar"].Value, Severity.Info);
             return;
         }
 
@@ -243,30 +269,30 @@
         try
         {
             var quantidade = await TransacaoService.TrazerDespesasDoMesAnteriorAsync(_mesReferencia.Month, _mesReferencia.Year);
-            Snackbar.Add(quantidade == 1 ? "1 despesa trazida do mês anterior" : $"{quantidade} despesas trazidas do mês anterior", Severity.Success);
+            Snackbar.Add(quantidade == 1 ? T["Lanc.TrazidaUma"].Value : T["Lanc.TrazidasVarias", quantidade].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
     private async Task AlternarFechamentoAsync()
     {
-        var periodo = _mesReferencia.ToString("MMMM/yyyy");
+        var periodo = _mesReferencia.ToString("MMMM/yyyy", Idiomas.CulturaAtual);
         var confirmado = await DialogService.ShowMessageBoxAsync(
-            _fechado ? "Reabrir mês" : "Fechar mês",
+            _fechado ? T["Lanc.ReabrirMes"].Value : T["Lanc.FecharMes"].Value,
             _fechado
-                ? $"Reabrir {periodo}? Os lançamentos voltarão a poder ser alterados."
-                : $"Fechar {periodo}? Nenhum lançamento do período poderá ser incluído, alterado ou excluído até a reabertura.",
-            yesText: _fechado ? "Reabrir" : "Fechar", cancelText: "Cancelar");
+                ? T["Lanc.ReabrirMesCorpo", periodo].Value
+                : T["Lanc.FecharMesCorpo", periodo].Value,
+            yesText: _fechado ? T["Lanc.Reabrir"].Value : T["Lanc.Fechar"].Value, cancelText: T["Comum.Cancelar"].Value);
 
         if (confirmado != true)
             return;
 
         _fechado = await FechamentoService.AlternarAsync(_mesReferencia.Month, _mesReferencia.Year);
-        Snackbar.Add(_fechado ? $"{periodo} fechado" : $"{periodo} reaberto", Severity.Success);
+        Snackbar.Add(_fechado ? T["Lanc.MesFechado", periodo].Value : T["Lanc.MesReaberto", periodo].Value, Severity.Success);
     }
 
     private async Task AlternarPagoAsync(int id)
@@ -284,14 +310,14 @@
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
     private async Task ExcluirAsync(int id)
     {
         var confirmado = await DialogService.ShowMessageBoxAsync(
-            "Excluir lançamento", "Tem certeza que deseja excluir este lançamento?", yesText: "Excluir", cancelText: "Cancelar");
+            T["Lanc.ExcluirTitulo"].Value, T["Lanc.ExcluirCorpo"].Value, yesText: T["Comum.Excluir"].Value, cancelText: T["Comum.Cancelar"].Value);
 
         if (confirmado != true)
             return;
@@ -299,18 +325,19 @@
         try
         {
             await TransacaoService.ExcluirAsync(id);
-            Snackbar.Add("Lançamento excluído", Severity.Success);
+            Snackbar.Add(T["Lanc.Excluido"].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
     public void Dispose()
     {
-        if (_cascoLigado)
-            Casco.Definir(null);
+        Valores.Alterado -= AoAlternarVisibilidade;
+        if (_cascoLigado && _barraCache is not null)
+            Casco.LimparSeDono(_barraCache);
     }
 }

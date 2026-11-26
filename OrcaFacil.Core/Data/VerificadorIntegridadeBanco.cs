@@ -9,6 +9,17 @@ using Microsoft.EntityFrameworkCore.Migrations.Operations;
 namespace OrcaFacil.Core.Data;
 
 /// <summary>
+/// Migration que remove colunas por SQL cru (rebuild de tabela) declara aqui o que
+/// sumiu. O <see cref="VerificadorIntegridadeBanco"/> reflete as operações do
+/// <c>Up()</c> e não enxerga <c>migrationBuilder.Sql</c>; sem esta declaração, a
+/// migration antiga que criou a coluna pareceria "pela metade".
+/// </summary>
+internal interface IEfeitosDeclaradosMigration
+{
+    IEnumerable<(string Tabela, string Coluna)> ColunasRemovidasPorSql { get; }
+}
+
+/// <summary>
 /// Compara o model do EF e as migrations conhecidas com o SQLite já existente.
 /// Só lê. Não migra, não grava e não apaga.
 /// </summary>
@@ -279,6 +290,12 @@ public static class VerificadorIntegridadeBanco
                         efeitos.RegistrarRemocao(new ObjetoSchema(TipoObjeto.Indice, indice.Table ?? "", indice.Name));
                         break;
                 }
+            }
+
+            if (migration is IEfeitosDeclaradosMigration declarada)
+            {
+                foreach (var (tabela, coluna) in declarada.ColunasRemovidasPorSql)
+                    efeitos.RegistrarRemocao(new ObjetoSchema(TipoObjeto.Coluna, tabela, coluna));
             }
 
             efeitos.Criados.RemoveAll(efeitos.Remove);

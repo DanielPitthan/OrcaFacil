@@ -1,17 +1,19 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
-        <MudText>@Mensagem</MudText>
+        <MudText>@(Mensagem ?? T["Comp.TemCerteza"])</MudText>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancelar">Cancelar</MudButton>
-        <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="Confirmar">@TextoConfirmar</MudButton>
+        <MudButton OnClick="Cancelar">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="Confirmar">@(TextoConfirmar ?? T["Comum.Excluir"])</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
-    [Parameter] public string Mensagem { get; set; } = "Tem certeza?";
-    [Parameter] public string TextoConfirmar { get; set; } = "Excluir";
+    [Parameter] public string? Mensagem { get; set; }
+    [Parameter] public string? TextoConfirmar { get; set; }
 
     private void Cancelar() => MudDialog.Cancel();
     private void Confirmar() => MudDialog.Close(DialogResult.Ok(true));

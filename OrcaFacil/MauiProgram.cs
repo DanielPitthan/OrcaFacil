@@ -1,11 +1,12 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using MudBlazor.Services;
-using OrcaFacil.Core.B3;
 using OrcaFacil.Core.Data;
 using OrcaFacil.Core.Exportacao;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Llm;
 using OrcaFacil.Core.Repositories;
 using OrcaFacil.Core.Services;
@@ -29,10 +30,16 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
-        // App em português (pt-BR): formatação de datas, moeda e números em todas as páginas.
-        var culturaPtBr = new CultureInfo("pt-BR");
-        CultureInfo.DefaultThreadCurrentCulture = culturaPtBr;
-        CultureInfo.DefaultThreadCurrentUICulture = culturaPtBr;
+        // Números e datas ficam no formato pt-BR; o símbolo da moeda é o gravado (padrão R$).
+        // Só a cultura de interface muda: preferência gravada, idioma do aparelho quando é
+        // um dos três, senão pt-BR.
+        CulturaMoeda.DefinirSimbolo(Preferences.Default.Get(Moedas.ChavePreferencia, ""));
+        CultureInfo.CurrentCulture = CulturaMoeda.Atual;
+        CultureInfo.DefaultThreadCurrentCulture = CulturaMoeda.Atual;
+        var idiomaInicial = Idiomas.ResolverInicial(
+            Preferences.Default.Get(Idiomas.ChavePreferencia, ""),
+            CultureInfo.CurrentUICulture);
+        Idiomas.Aplicar(idiomaInicial);
 
         // O log de arquivo precisa existir antes das notificações e da migração.
         // Uma falha aqui não pode derrubar a abertura: o logger fica só em memória.
@@ -48,6 +55,10 @@ public static class MauiProgram
 
         builder.Services.AddMauiBlazorWebView();
         builder.Services.AddMudServices();
+        builder.Services.AddLocalization();
+        // O IStringLocalizer<Textos> dos componentes lê Idiomas.CulturaAtual (estática),
+        // não a cultura da thread — ver TextosLocalizer.
+        builder.Services.AddSingleton<IStringLocalizer<Textos>, TextosLocalizer>();
 #if ANDROID
         builder.Services.AddSingleton<IVoltarPaleta, VoltarPaletaAndroid>();
 #else
@@ -55,16 +66,6 @@ public static class MauiProgram
 #endif
         builder.Services.AddScoped<CascoNavegacao>();
         builder.Services.AddScoped<RascunhoLancamento>();
-        builder.Services.AddHttpClient(NoticiaService.HttpClientName, client =>
-        {
-            client.Timeout = TimeSpan.FromSeconds(15);
-            client.DefaultRequestHeaders.UserAgent.ParseAdd(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
-            client.DefaultRequestHeaders.Accept.ParseAdd("application/rss+xml");
-            client.DefaultRequestHeaders.Accept.ParseAdd("application/xml");
-            client.DefaultRequestHeaders.Accept.ParseAdd("text/xml");
-        });
-
 #if DEBUG
         builder.Services.AddBlazorWebViewDeveloperTools();
 #endif
@@ -102,15 +103,12 @@ public static class MauiProgram
         builder.Services.AddSingleton<IFechamentoRepository, FechamentoRepository>();
         builder.Services.AddSingleton<ILogEventoRepository, LogEventoRepository>();
         builder.Services.AddSingleton<IManutencaoDadosRepository, ManutencaoDadosRepository>();
-        builder.Services.AddSingleton<IAtivoFinanceiroRepository, AtivoFinanceiroRepository>();
-        builder.Services.AddSingleton<IOperacaoAtivoRepository, OperacaoAtivoRepository>();
         builder.Services.AddSingleton<ICestaRepository, CestaRepository>();
         builder.Services.AddSingleton<ICartaoRepository, CartaoRepository>();
 
         // Serviços de negócio
         builder.Services.AddSingleton<CopiaDespesasMesService>();
         builder.Services.AddSingleton<EstornoFaturaService>();
-        builder.Services.AddSingleton<RendaFixaService>();
         builder.Services.AddSingleton<ImportacaoFaturaCsvService>();
         builder.Services.AddScoped<IFechamentoService, FechamentoService>();
         builder.Services.AddScoped<ITransacaoService, TransacaoService>();
@@ -120,12 +118,6 @@ public static class MauiProgram
         builder.Services.AddScoped<IRelatorioService, RelatorioService>();
         builder.Services.AddScoped<ICsvExportService, CsvExportService>();
         builder.Services.AddScoped<IArmazenamentoService, ArmazenamentoService>();
-        builder.Services.AddSingleton<ResultadoRealizadoService>();
-        builder.Services.AddSingleton<ProventoService>();
-        builder.Services.AddSingleton<IParserExtratoB3, ParserExtratoB3>();
-        builder.Services.AddSingleton<ImportacaoExtratoB3Service>();
-        builder.Services.AddScoped<IAtivoService, AtivoService>();
-        builder.Services.AddScoped<IOperacaoAtivoService, OperacaoAtivoService>();
         builder.Services.AddScoped<ICestaService, CestaService>();
         builder.Services.AddScoped<ICartaoService, CartaoService>();
         builder.Services.AddSingleton<INotificationSchedulerService, NotificationSchedulerService>();
@@ -133,12 +125,15 @@ public static class MauiProgram
         builder.Services.AddSingleton<IPerfilContext, PerfilContext>();
         builder.Services.AddSingleton<IFotoPerfilService, FotoPerfilService>();
         builder.Services.AddSingleton<IPreferenciasSimples, PreferenciasMaui>();
+        builder.Services.AddSingleton<VisibilidadeValoresService>();
+        builder.Services.AddSingleton<TutorialSessao>();
+        builder.Services.AddSingleton<IIdiomaAppService, IdiomaAppService>();
+        builder.Services.AddSingleton<IMoedaAppService, MoedaAppService>();
         RegistroServicosPastaEspelho.Registrar(builder.Services);
         builder.Services.AddSingleton<ICofreChaveApi, CofreChaveApiSecureStorage>();
         builder.Services.AddSingleton<PreferenciasTema>();
         builder.Services.AddSingleton<IConfiguracaoService, ConfiguracaoService>();
         builder.Services.AddSingleton<ITemaAppService, TemaAppService>();
-        builder.Services.AddSingleton<INoticiaService, NoticiaService>();
         // Produção da IA nasce só em Criar: sem redirect e com o prazo no token de 60 s.
         builder.Services.AddSingleton(_ => ClienteMensagens.Criar());
         builder.Services.AddSingleton<InicializacaoApp>();

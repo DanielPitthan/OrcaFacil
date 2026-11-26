@@ -1,4 +1,5 @@
 @typeparam TItem
+@inject IStringLocalizer<Textos> L
 
 <div class="of-lista">
     <div class="of-lista-cabeca">
@@ -8,7 +9,7 @@
 
     @if (Itens.Count == 0)
     {
-        <p class="of-lista-vazia">@TextoVazio</p>
+        <p class="of-lista-vazia">@(TextoVazio ?? L["Comp.NenhumItem"])</p>
     }
     else
     {
@@ -23,7 +24,7 @@
                     {
                         <button type="button" class="of-lista-marca" role="checkbox"
                                 aria-checked="@(Marcado?.Invoke(item) == true ? "true" : "false")"
-                                aria-label="@(AriaMarcacao?.Invoke(item) ?? "Marcar item")"
+                                aria-label="@(AriaMarcacao?.Invoke(item) ?? L["Comp.MarcarItem"].Value)"
                                 @onclick="() => OnAlternarMarcacao.InvokeAsync(item)">
                             @(Marcado?.Invoke(item) == true ? "✓" : "")
                         </button>
@@ -41,8 +42,8 @@
                     {
                         <MudMenu Icon="@Icons.Material.Filled.MoreVert" AriaLabel="@AriaMenu(item)" Size="Size.Medium"
                                  AnchorOrigin="Origin.BottomLeft" TransformOrigin="Origin.TopRight">
-                            <MudMenuItem OnClick="@(() => OnEditar.InvokeAsync(item))">Editar</MudMenuItem>
-                            <MudMenuItem OnClick="@(() => OnRemover.InvokeAsync(item))">Remover</MudMenuItem>
+                            <MudMenuItem OnClick="@(() => OnEditar.InvokeAsync(item))">@L["Comp.Editar"]</MudMenuItem>
+                            <MudMenuItem OnClick="@(() => OnRemover.InvokeAsync(item))">@L["Comp.Remover"]</MudMenuItem>
                         </MudMenu>
                     }
                 </li>
@@ -55,19 +56,19 @@
         <div class="of-lista-acoes">
             <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
                        Class="of-lista-acao" OnClick="OnAdicionar">
-                @TextoAdicionar
+                @TextoAdicionarEfetivo
             </MudButton>
             <MudButton Variant="Variant.Text" Color="Color.Success" StartIcon="@Icons.Material.Filled.Undo"
                        Class="of-lista-acao" Disabled="@EstornoDesabilitado" OnClick="OnEstorno"
-                       aria-label="@TextoEstorno">
-                @TextoEstorno
+                       aria-label="@TextoEstornoEfetivo">
+                @TextoEstornoEfetivo
             </MudButton>
             @if (OnImportar.HasDelegate)
             {
                 <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Filled.UploadFile"
                            Class="of-lista-acao of-lista-acao-larga" ButtonType="ButtonType.Button"
-                           OnClick="OnImportar" aria-label="@TextoImportar">
-                    @TextoImportar
+                           OnClick="OnImportar" aria-label="@TextoImportarEfetivo">
+                    @TextoImportarEfetivo
                 </MudButton>
             }
         </div>
@@ -76,7 +77,7 @@
     {
         <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
                    Class="of-lista-adicionar" OnClick="OnAdicionar">
-            @TextoAdicionar
+            @TextoAdicionarEfetivo
         </MudButton>
     }
 </div>
@@ -85,8 +86,8 @@
     [Parameter] public IReadOnlyList<TItem> Itens { get; set; } = [];
     [Parameter] public string Contagem { get; set; } = "";
     [Parameter] public string SomaFormatada { get; set; } = "";
-    [Parameter] public string TextoVazio { get; set; } = "Nenhum item ainda. Inclua um por vez.";
-    [Parameter] public string TextoAdicionar { get; set; } = "Adicionar item";
+    [Parameter] public string? TextoVazio { get; set; }
+    [Parameter] public string? TextoAdicionar { get; set; }
     [Parameter, EditorRequired] public Func<TItem, string> Titulo { get; set; } = null!;
     [Parameter, EditorRequired] public Func<TItem, string> Subtitulo { get; set; } = null!;
     [Parameter, EditorRequired] public Func<TItem, string> Valor { get; set; } = null!;
@@ -99,9 +100,9 @@
     [Parameter] public EventCallback OnAdicionar { get; set; }
     [Parameter] public EventCallback OnEstorno { get; set; }
     [Parameter] public bool EstornoDesabilitado { get; set; }
-    [Parameter] public string TextoEstorno { get; set; } = "Estorno";
+    [Parameter] public string? TextoEstorno { get; set; }
     [Parameter] public EventCallback OnImportar { get; set; }
-    [Parameter] public string TextoImportar { get; set; } = "Importar CSV";
+    [Parameter] public string? TextoImportar { get; set; }
 
     /// <summary>Opcional. Sem o delegate, a lista continua igual às telas atuais.</summary>
     [Parameter] public Func<TItem, bool>? EmErro { get; set; }
@@ -128,6 +129,10 @@
     /// <summary>Opcional. Falso esconde o menu de editar e remover. O padrão mantém as telas atuais.</summary>
     [Parameter] public bool MostrarMenu { get; set; } = true;
 
+    private string TextoAdicionarEfetivo => TextoAdicionar ?? L["Comp.AdicionarItem"].Value;
+    private string TextoEstornoEfetivo => TextoEstorno ?? L["Comp.Estorno"].Value;
+    private string TextoImportarEfetivo => TextoImportar ?? L["Comp.ImportarCsv"].Value;
+
     private object Chave(TItem item) => ChaveItem?.Invoke(item) ?? (object)item!;
 
     private string? Fundo(TItem item)
@@ -140,8 +145,8 @@
     {
         var extra = ComplementoAriaMenu?.Invoke(item);
         return string.IsNullOrWhiteSpace(extra)
-            ? $"Ações de {Titulo(item)}"
-            : $"Ações de {Titulo(item)}, {extra}";
+            ? L["Comp.AcoesDe", Titulo(item)].Value
+            : L["Comp.AcoesDeComplemento", Titulo(item), extra].Value;
     }
 
     private string ClasseItem(TItem item, bool emErro)

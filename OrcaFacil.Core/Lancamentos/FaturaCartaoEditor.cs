@@ -2,6 +2,7 @@ using System.Globalization;
 using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Lancamentos;
 
@@ -57,7 +58,7 @@ public static class FaturaCartaoEditor
         if (ehEstorno)
         {
             var reserva = string.IsNullOrWhiteSpace(descricao) ? categoria : descricao;
-            return ItensFaturaInclusao.Titulo(descritivo, string.IsNullOrWhiteSpace(reserva) ? "Estorno" : reserva);
+            return ItensFaturaInclusao.Titulo(descritivo, string.IsNullOrWhiteSpace(reserva) ? Textos.Obter("Lanc.Estorno") : reserva);
         }
 
         return ItensFaturaInclusao.Titulo(descritivo, categoria ?? descricao ?? "");
@@ -74,7 +75,7 @@ public static class FaturaCartaoEditor
             return Subtitulo(categoria, natureza, parcelaAtual, totalParcelas);
 
         var nome = string.IsNullOrWhiteSpace(categoria) ? "Sem categoria" : categoria.Trim();
-        return $"{nome} · Estorno";
+        return Textos.Obter("Lanc.SubtituloEstorno", nome);
     }
 
     public static decimal Soma(IEnumerable<ItemLancamento> itens)
@@ -124,13 +125,13 @@ public static class FaturaCartaoEditor
 
     public static string RotuloNatureza(NaturezaItemLancamento natureza, int? parcelaAtual, int? totalParcelas) => natureza switch
     {
-        NaturezaItemLancamento.Parcelada => $"Parcela {parcelaAtual}/{totalParcelas}",
-        NaturezaItemLancamento.Assinatura => "Assinatura",
-        _ => "Avulsa"
+        NaturezaItemLancamento.Parcelada => Textos.Obter("Lanc.ParcelaAtualDeTotal", parcelaAtual, totalParcelas),
+        NaturezaItemLancamento.Assinatura => Textos.Obter("Lanc.Assinatura"),
+        _ => Textos.Obter("Lanc.Avulsa")
     };
 
     public static string TextoApoioPago(bool pago)
-        => pago ? "A fatura entra como paga." : "A fatura continua pendente até o pagamento.";
+        => Textos.Obter(pago ? "Lanc.ApoioFaturaPaga" : "Lanc.ApoioFaturaPendente");
 
     public static string? ValidarItem(
         int categoriaId,
@@ -141,18 +142,18 @@ public static class FaturaCartaoEditor
         bool ehEstorno = false)
     {
         if (categoriaId <= 0)
-            return "Selecione a despesa.";
+            return Textos.Obter("Lanc.ErroSelecioneDespesa");
 
         if (valor <= 0)
-            return "Informe o valor do item.";
+            return Textos.Obter("Lanc.ErroValorItem");
 
         if (ehEstorno && natureza != NaturezaItemLancamento.Avulsa)
-            return "Estorno só pode ser avulso.";
+            return Textos.Obter("Erro.EstornoSoAvulso");
 
         if (natureza == NaturezaItemLancamento.Parcelada
             && (parcelaAtual is not > 0 || totalParcelas is not > 0 || parcelaAtual > totalParcelas))
         {
-            return "Informe a parcela atual e o total, por exemplo 2 de 12.";
+            return Textos.Obter("Lanc.ErroParcela");
         }
 
         return null;
@@ -314,17 +315,17 @@ public static class FaturaCartaoEditor
 
     public static string RotuloRecorrencia(TipoRecorrencia recorrencia) => recorrencia switch
     {
-        TipoRecorrencia.Semanal => "Semanal",
-        TipoRecorrencia.Mensal => "Mensal",
-        TipoRecorrencia.Anual => "Anual",
-        _ => "Única"
+        TipoRecorrencia.Semanal => Textos.Obter("Lanc.RecorrenciaSemanal"),
+        TipoRecorrencia.Mensal => Textos.Obter("Lanc.RecorrenciaMensal"),
+        TipoRecorrencia.Anual => Textos.Obter("Lanc.RecorrenciaAnual"),
+        _ => Textos.Obter("Lanc.RecorrenciaUnica")
     };
 
     public static string ContagemItens(int quantidade) => quantidade switch
     {
-        0 => "Nenhum item",
-        1 => "1 item",
-        _ => $"{quantidade} itens"
+        0 => Textos.Obter("Cesta.ContagemNenhum"),
+        1 => Textos.Obter("Cesta.ContagemUm"),
+        _ => Textos.Obter("Cesta.ContagemVarios", quantidade)
     };
 
     private static ItemLancamentoFormModel ClonarItem(ItemLancamentoFormModel item) => new()

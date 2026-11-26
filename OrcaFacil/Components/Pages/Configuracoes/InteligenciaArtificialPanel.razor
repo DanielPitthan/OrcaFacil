@@ -3,10 +3,11 @@
 @inject IConfiguracaoService Configuracao
 @inject ICofreChaveApi CofreChave
 @inject ClienteMensagens Cliente
+@inject IStringLocalizer<Textos> T
 @inject ISnackbar Snackbar
 
 <div class="of-ia">
-    <FormSection Titulo="Provedor">
+    <FormSection Titulo="@T["Ia.Provedor"]">
         <div class="of-secao-bloco">
             <MudChipSet T="ProvedorIa?" SelectedValue="_provedor" SelectedValueChanged="EscolherProvedor"
                         SelectionMode="SelectionMode.SingleSelection" CheckMark="false" Class="of-ia-chips">
@@ -20,24 +21,24 @@
         </div>
     </FormSection>
 
-    <FormSection Titulo="Conexão">
-        <FormRow Icone="@Icons.Material.Outlined.Link" Rotulo="URL da API">
+    <FormSection Titulo="@T["Ia.Conexao"]">
+        <FormRow Icone="@Icons.Material.Outlined.Link" Rotulo="@T["Ia.Url"]">
             <MudTextField T="string" @bind-Value="_url" Immediate="true" Variant="Variant.Text" Margin="Margin.Dense"
                           Placeholder="@ChipsInteligencia.UrlAlibaba" />
         </FormRow>
         <div class="of-secao-bloco">
             <p class="of-apoio">@ChipsInteligencia.TextoAjudaAlibaba</p>
         </div>
-        <FormRow Icone="@Icons.Material.Outlined.Memory" Rotulo="Modelo">
+        <FormRow Icone="@Icons.Material.Outlined.Memory" Rotulo="@T["Ia.Modelo"]">
             <MudTextField T="string" @bind-Value="_modelo" Immediate="true" Variant="Variant.Text" Margin="Margin.Dense" />
         </FormRow>
-        <FormRow Icone="@Icons.Material.Outlined.Notes" Rotulo="Máximo de tokens">
+        <FormRow Icone="@Icons.Material.Outlined.Notes" Rotulo="@T["Ia.MaxTokens"]">
             <MudNumericField T="int" @bind-Value="_maxTokens" Immediate="true" Variant="Variant.Text" Margin="Margin.Dense"
                              Min="@PedidoMensagem.MaxTokensMinimo" Max="@PedidoMensagem.MaxTokensMaximo"
                              InputMode="InputMode.numeric" UserAttributes="@AtributosTokens" />
         </FormRow>
         <div class="of-secao-bloco">
-            <p class="of-apoio">Entre @PedidoMensagem.MaxTokensMinimo e @PedidoMensagem.MaxTokensMaximo. O padrão é @PedidoMensagem.MaxTokens.</p>
+            <p class="of-apoio">@T["Ia.MaxTokensAjuda", PedidoMensagem.MaxTokensMinimo, PedidoMensagem.MaxTokensMaximo, PedidoMensagem.MaxTokens]</p>
         </div>
         @if (AvisoMapeamento is not null)
         {
@@ -51,7 +52,7 @@
                 <p class="of-apoio">@RotuloModelo</p>
             </div>
         }
-        <FormRow Icone="@Icons.Material.Outlined.VpnKey" Rotulo="Chave">
+        <FormRow Icone="@Icons.Material.Outlined.VpnKey" Rotulo="@T["Ia.Chave"]">
             <MudTextField T="string" @bind-Value="_chaveDigitada" InputType="InputType.Password"
                           Immediate="true" Variant="Variant.Text" Margin="Margin.Dense"
                           Placeholder="@PlaceholderChave" UserAttributes="@AtributosChave" />
@@ -59,12 +60,12 @@
         @if (_temChave && string.IsNullOrEmpty(_chaveDigitada))
         {
             <div class="of-secao-bloco">
-                <p class="of-apoio">Uma chave já está salva neste aparelho. Digite outra só para substituir.</p>
+                <p class="of-apoio">@T["Ia.ChaveSalvaDetalhe"]</p>
             </div>
         }
     </FormSection>
 
-    <p class="of-ia-aviso">A foto do comprovante sai do aparelho para o provedor da URL.</p>
+    <p class="of-ia-aviso">@T["Ia.AvisoFoto"]</p>
 
     @if (!string.IsNullOrEmpty(_resultadoTeste))
     {
@@ -73,10 +74,10 @@
 
     <div class="of-ia-acoes">
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="TestarAsync" Disabled="_ocupado">
-            @(_ocupado && _testando ? "Testando…" : "Testar conexão")
+            @(_ocupado && _testando ? T["Ia.Testando"] : T["Ia.Testar"])
         </MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync" Disabled="_ocupado">
-            Salvar
+            @T["Comum.Salvar"]
         </MudButton>
     </div>
 </div>
@@ -89,12 +90,12 @@
         ["inputmode"] = "numeric"
     };
 
-    private static readonly Dictionary<string, object?> AtributosChave = new()
+    private Dictionary<string, object?> AtributosChave => new()
     {
         ["autocomplete"] = "off",
         ["autocapitalize"] = "off",
         ["spellcheck"] = "false",
-        ["aria-label"] = "Chave da API"
+        ["aria-label"] = T["Ia.ChaveAria"].Value
     };
 
     private ProvedorIa? _provedor;
@@ -112,7 +113,7 @@
 
     private string? RotuloModelo => ChipsInteligencia.RotuloDoModelo(_url, _modelo);
 
-    private string PlaceholderChave => _temChave ? "Chave já salva neste aparelho" : "";
+    private string PlaceholderChave => _temChave ? T["Ia.ChavePlaceholder"].Value : "";
 
     private string ClasseResultado => _testeOk ? "of-ia-ok" : "of-ia-erro";
 
@@ -196,11 +197,11 @@
                 _chaveDigitada = "";
             }
 
-            Snackbar.Add("Configurações salvas", Severity.Success);
+            Snackbar.Add(T["Config.Salvas"].Value, Severity.Success);
         }
         catch (Exception)
         {
-            Snackbar.Add("Não foi possível salvar a chave neste aparelho.", Severity.Error);
+            Snackbar.Add(T["Ia.SalvarFalha"].Value, Severity.Error);
         }
         finally
         {

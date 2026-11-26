@@ -1,11 +1,13 @@
+@inject IStringLocalizer<Textos> T
+
 <div class="of-swipe">
     @if (PermiteAlterar && Linha.PodeAlternarPago)
     {
-        <span class="of-swipe-pago" aria-hidden="true">Pago</span>
+        <span class="of-swipe-pago" aria-hidden="true">@T["Comp.Pago"]</span>
     }
     @if (PermiteAlterar)
     {
-        <span class="of-swipe-excluir" aria-hidden="true">Excluir</span>
+        <span class="of-swipe-excluir" aria-hidden="true">@T["Comum.Excluir"]</span>
     }
     <button type="button" class="of-linha" style="@Transformacao" aria-label="@Rotulo"
             @onpointerdown="Iniciar" @onpointermove="Mover" @onpointerup="Soltar" @onpointercancel="Cancelar"
@@ -46,8 +48,8 @@
 
     private string Rotulo
         => Linha.EhFaturaCartao
-            ? $"Editar fatura {Linha.Titulo}"
-            : $"Editar lançamento {Linha.Titulo}";
+            ? T["Comp.EditarFatura", Linha.Titulo].Value
+            : T["Comp.EditarLancamento", Linha.Titulo].Value;
 
     private string FundoTile
     {

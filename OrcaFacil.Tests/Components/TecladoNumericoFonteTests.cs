@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Numerico;
 
 namespace OrcaFacil.Tests.Components;
@@ -62,7 +64,6 @@ public class TecladoNumericoFonteTests
             (["OrcaFacil", "Components", "Pages", "Lancamentos", "LancamentoForm.razor"], "_itemParcelaAtual", "AtributosInteiro"),
             (["OrcaFacil", "Components", "Pages", "Lancamentos", "LancamentoForm.razor"], "_itemTotalParcelas", "AtributosInteiro"),
             (["OrcaFacil", "Components", "Pages", "Configuracoes", "InteligenciaArtificialPanel.razor"], "_maxTokens", "AtributosTokens"),
-            (["OrcaFacil", "Components", "Pages", "Configuracoes", "ExportarPlanilhaPanel.razor"], "_anoBase", "AtributosAno"),
             (["OrcaFacil", "Components", "Pages", "Cartoes", "CartaoDialog.razor"], "Modelo.UltimosDigitos", "AtributosDigitos")
         };
 
@@ -106,10 +107,8 @@ public class TecladoNumericoFonteTests
     public void QuantidadeEMetaAceitamFracaoPtBr_ENenhumaCasaFicaEmZero()
     {
         var orcamento = SemComentarios(Ler("OrcaFacil", "Components", "Pages", "Orcamento", "OrcamentoForm.razor"));
-        var operacao = SemComentarios(Ler("OrcaFacil", "Components", "Pages", "Ativos", "OperacaoForm.razor"));
         var campo = SemComentarios(Ler("OrcaFacil", "Components", "Shared", "CampoNumerico.razor"));
         var meta = Tag(orcamento, "Modelo.MetaReducaoPercentual");
-        var quantidade = Tag(operacao, "Modelo.Quantidade");
 
         Assert.Contains("CasasDecimais=\"1\"", meta, StringComparison.Ordinal);
         Assert.Contains("FracaoExplicita=\"true\"", meta, StringComparison.Ordinal);
@@ -118,25 +117,11 @@ public class TecladoNumericoFonteTests
         Assert.Contains("AdornmentText=\"%\"", meta, StringComparison.Ordinal);
         Assert.DoesNotContain("CasasDecimais=\"0\"", meta, StringComparison.Ordinal);
 
-        Assert.Contains("CasasDecimais=\"8\"", quantidade, StringComparison.Ordinal);
-        Assert.Contains("FracaoExplicita=\"true\"", quantidade, StringComparison.Ordinal);
-        Assert.Contains("TecladoCompleto=\"true\"", quantidade, StringComparison.Ordinal);
-        Assert.Contains("Class=\"mb-3\"", quantidade, StringComparison.Ordinal);
-        Assert.DoesNotContain("CasasDecimais=\"0\"", quantidade, StringComparison.Ordinal);
-
         Assert.DoesNotContain("FracaoExplicita", Tag(orcamento, "Modelo.ValorLimite"), StringComparison.Ordinal);
         Assert.DoesNotContain("TecladoCompleto", Tag(orcamento, "Modelo.ValorLimite"), StringComparison.Ordinal);
-        Assert.Contains("AdornmentText=\"R$\"", Tag(orcamento, "Modelo.ValorLimite"), StringComparison.Ordinal);
-        Assert.DoesNotContain("FracaoExplicita", Tag(operacao, "Modelo.PrecoUnitario"), StringComparison.Ordinal);
-        Assert.DoesNotContain("TecladoCompleto", Tag(operacao, "Modelo.PrecoUnitario"), StringComparison.Ordinal);
-        Assert.Contains("AdornmentText=\"R$\"", Tag(operacao, "Modelo.PrecoUnitario"), StringComparison.Ordinal);
-        Assert.DoesNotContain("FracaoExplicita", Tag(operacao, "Modelo.Custos"), StringComparison.Ordinal);
-        Assert.DoesNotContain("TecladoCompleto", Tag(operacao, "Modelo.Custos"), StringComparison.Ordinal);
+        Assert.Contains("AdornmentText=\"@CulturaMoeda.Simbolo\"", Tag(orcamento, "Modelo.ValorLimite"), StringComparison.Ordinal);
         Assert.Equal(
-            [
-                "OrcaFacil/Components/Pages/Ativos/OperacaoForm.razor:Modelo.Quantidade",
-                "OrcaFacil/Components/Pages/Orcamento/OrcamentoForm.razor:Modelo.MetaReducaoPercentual"
-            ],
+            ["OrcaFacil/Components/Pages/Orcamento/OrcamentoForm.razor:Modelo.MetaReducaoPercentual"],
             CamposComTecladoCompleto().OrderBy(item => item, StringComparer.Ordinal).ToArray());
         Assert.True(CampoUsaFracao(campo));
 
@@ -145,18 +130,6 @@ public class TecladoNumericoFonteTests
             "<!-- FracaoExplicita=\"true\" -->",
             StringComparison.Ordinal));
         Assert.DoesNotContain("FracaoExplicita=\"true\"", Tag(metaSemFracao, "Modelo.MetaReducaoPercentual"), StringComparison.Ordinal);
-
-        var quantidadeSemFracao = SemComentarios(Ler("OrcaFacil", "Components", "Pages", "Ativos", "OperacaoForm.razor").Replace(
-            "FracaoExplicita=\"true\"",
-            "/* FracaoExplicita=\"true\" */",
-            StringComparison.Ordinal));
-        Assert.False(Tag(quantidadeSemFracao, "Modelo.Quantidade").Contains("FracaoExplicita=\"true\"", StringComparison.Ordinal));
-
-        var quantidadeSemTeclado = SemComentarios(Ler("OrcaFacil", "Components", "Pages", "Ativos", "OperacaoForm.razor").Replace(
-            "TecladoCompleto=\"true\"",
-            "<!-- TecladoCompleto=\"true\" -->",
-            StringComparison.Ordinal));
-        Assert.DoesNotContain("TecladoCompleto=\"true\"", Tag(quantidadeSemTeclado, "Modelo.Quantidade"), StringComparison.Ordinal);
 
         var metaSemTeclado = SemComentarios(Ler("OrcaFacil", "Components", "Pages", "Orcamento", "OrcamentoForm.razor").Replace(
             "TecladoCompleto=\"true\"",
@@ -350,7 +323,7 @@ public class TecladoNumericoFonteTests
             var fonte = SemComentarios(File.ReadAllText(arquivo));
             var relativo = Relativo(arquivo);
             Assert.False(TemTipoNumber(fonte), relativo);
-            Assert.DoesNotContain("<input", fonte, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("<input", SemCheckbox(fonte), StringComparison.OrdinalIgnoreCase);
 
             foreach (var falta in CamposSemTeclado(fonte))
                 Assert.Fail(relativo + " sem inputmode: " + falta);
@@ -368,7 +341,6 @@ public class TecladoNumericoFonteTests
 
         Assert.Equal(
             [
-                "OrcaFacil/Components/Pages/Configuracoes/ExportarPlanilhaPanel.razor:_anoBase",
                 "OrcaFacil/Components/Pages/Configuracoes/InteligenciaArtificialPanel.razor:_maxTokens",
                 "OrcaFacil/Components/Pages/Lancamentos/LancamentoForm.razor:_itemParcelaAtual",
                 "OrcaFacil/Components/Pages/Lancamentos/LancamentoForm.razor:_itemTotalParcelas"
@@ -378,11 +350,6 @@ public class TecladoNumericoFonteTests
         Assert.Equal(
             ["OrcaFacil/Components/Pages/Cartoes/CartaoDialog.razor:Modelo.UltimosDigitos"],
             textos.OrderBy(item => item, StringComparer.Ordinal).ToArray());
-
-        var b3 = SemComentarios(Ler("OrcaFacil", "Components", "Pages", "Ativos", "ImportarExtratoB3.razor"));
-        Assert.Empty(Tags(b3, "MudNumericField"));
-        Assert.Empty(Tags(b3, "CampoNumerico"));
-        Assert.Empty(Tags(b3, "MudTextField"));
     }
 
     [Fact]
@@ -513,13 +480,6 @@ public class TecladoNumericoFonteTests
         Assert.DoesNotContain("IsDigit", rotuloLimpo, StringComparison.Ordinal);
         Assert.Empty(CamposSemTeclado(rotuloLimpo));
 
-        var painel = Ler("OrcaFacil", "Components", "Pages", "Configuracoes", "ExportarPlanilhaPanel.razor");
-        var anoComentado = SemComentarios(painel.Replace(
-            "InputMode=\"InputMode.numeric\" UserAttributes=\"@AtributosAno\"",
-            "/* InputMode=\"InputMode.numeric\" UserAttributes=\"@AtributosAno\" */",
-            StringComparison.Ordinal));
-        Assert.Contains("_anoBase", CamposSemTeclado(anoComentado));
-
         var cartao = Ler("OrcaFacil", "Components", "Pages", "Cartoes", "CartaoDialog.razor");
         var digitosComentados = SemComentarios(cartao.Replace(
             "InputMode=\"InputMode.numeric\" UserAttributes=\"@AtributosDigitos\"",
@@ -617,7 +577,7 @@ public class TecladoNumericoFonteTests
         var meta = Tag(fonte, "Modelo.MetaReducaoPercentual");
         return meta.Contains("For=\"@(() => Modelo.MetaReducaoPercentual)\"", StringComparison.Ordinal)
             && meta.Contains("Class=\"mb-3\"", StringComparison.Ordinal)
-            && meta.Contains("HelperText=\"Opcional, em relação ao gasto do mês anterior\"", StringComparison.Ordinal)
+            && meta.Contains("HelperText=\"@T[\"Orcam.MetaAjuda\"]\"", StringComparison.Ordinal)
             && meta.Contains("AdornmentText=\"%\"", StringComparison.Ordinal)
             && meta.Contains("ValorMaximo=\"100\"", StringComparison.Ordinal);
     }
@@ -847,7 +807,18 @@ public class TecladoNumericoFonteTests
 
         var inicio = encontrado.Index + encontrado.Length;
         var fim = tag.IndexOf('"', inicio);
-        return fim < 0 ? null : tag[inicio..fim];
+        if (fim < 0)
+            return null;
+
+        var valor = tag[inicio..fim];
+        return valor == "@T[" ? TextoDoCatalogo(tag, fim + 1) : valor;
+    }
+
+    /// <summary>Atributo como Label="@T["Area.Chave"]" resolve o texto no catálogo pt-BR.</summary>
+    private static string? TextoDoCatalogo(string tag, int inicioChave)
+    {
+        var fim = tag.IndexOf("\"]", inicioChave, StringComparison.Ordinal);
+        return fim < 0 ? null : Textos.Obter(tag[inicioChave..fim], CultureInfo.GetCultureInfo("pt-BR"));
     }
 
     private static bool ValidadoComoDigito(string fonte, string tag)
@@ -896,6 +867,14 @@ public class TecladoNumericoFonteTests
         => fonte.Contains("InputType.Number", StringComparison.Ordinal)
             || fonte.Contains("type=\"number\"", StringComparison.Ordinal)
             || fonte.Contains("type='number'", StringComparison.Ordinal);
+
+    /// <summary>Interruptores não abrem teclado; os demais inputs crus seguem proibidos.</summary>
+    private static string SemCheckbox(string fonte)
+        => Regex.Replace(
+            fonte,
+            "<input\\b[^>]*\\btype=\"checkbox\"[^>]*/?>",
+            "",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     private static bool TipoInteiro(string tag)
         => Regex.IsMatch(tag, "T=\"(sbyte|byte|short|ushort|int|uint|long|ulong)\\??\"");

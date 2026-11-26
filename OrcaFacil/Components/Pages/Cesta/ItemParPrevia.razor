@@ -1,4 +1,5 @@
 @using OrcaFacil.Core.Llm
+@inject IStringLocalizer<Textos> T
 
 <div class="of-par">
     <p class="of-par-nome">@Linha.Nome</p>
@@ -9,15 +10,15 @@
     <div class="of-par-acoes">
         <button type="button" class="of-par-botao" aria-expanded="@(_troca ? "true" : "false")"
                 aria-controls="@($"of-par-troca-{Linha.Id}")"
-                aria-label="@($"Trocar {Linha.Nome}")" @onclick="AbrirTroca">Trocar</button>
-        <button type="button" class="of-par-botao" aria-label="@($"Desfazer {Linha.Nome}")" @onclick="Desfazer">Desfazer</button>
+                aria-label="@T["Cesta.AriaTrocarProduto", Linha.Nome]" @onclick="AbrirTroca">@T["Cesta.Trocar"]</button>
+        <button type="button" class="of-par-botao" aria-label="@T["Cesta.AriaDesfazerProduto", Linha.Nome]" @onclick="Desfazer">@T["Cesta.Desfazer"]</button>
     </div>
     @if (_troca)
     {
         <div id="@($"of-par-troca-{Linha.Id}")" class="of-par-painel">
         @if (!Catalogo.Any())
         {
-            <p class="of-par-lido">Nenhum produto cadastrado.</p>
+            <p class="of-par-lido">@T["Cesta.NenhumProdutoCadastradoFrase"]</p>
         }
         else
         {

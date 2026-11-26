@@ -79,9 +79,9 @@ public class PreviaComprovanteTests
         Assert.False(previa.PodeConfirmar);
         Assert.Equal(PreviaComprovante.MensagemSemProdutoOuCategoria, previa.MensagemBloqueio);
 
-        var biscoito = Assert.Single(previa.Linhas, linha => linha.DescricaoLida == "BISC 12345");
-        Assert.Equal("Não identificado: BISC 12345", biscoito.Titulo);
-        Assert.Equal("BISC 12345", biscoito.NomeGravado);
+        var biscoito = Assert.Single(previa.Linhas, linha => linha.DescricaoLida == "BISC");
+        Assert.Equal("Não identificado: BISC", biscoito.Titulo);
+        Assert.Equal("BISC", biscoito.NomeGravado);
         Assert.NotEqual(biscoito.Rotulo, biscoito.NomeGravado);
         Assert.False(biscoito.NomeGravado.StartsWith(NormalizadorComprovante.PrefixoNaoIdentificado, StringComparison.Ordinal));
 
@@ -174,7 +174,7 @@ public class PreviaComprovanteTests
         Assert.NotNull(formulario);
         Assert.True(previa.CadastroPendente);
         Assert.Null(formulario.Id);
-        Assert.Equal("BISC 12345", formulario.Nome);
+        Assert.Equal("BISC", formulario.Nome);
         Assert.Equal(nomeAntes, biscoito.Nome);
         Assert.Equal(rotuloAntes, biscoito.Rotulo);
         Assert.Null(biscoito.ProdutoCestaId);
@@ -203,7 +203,7 @@ public class PreviaComprovanteTests
         Assert.Equal(3, biscoito.CategoriaId);
         Assert.Equal("Limpeza", biscoito.Subtitulo);
         Assert.Equal(4.5m, biscoito.Preco);
-        Assert.Equal("Biscoito cream cracker · novo, será criado ao confirmar · BISC 12345", biscoito.Titulo);
+        Assert.Equal("Biscoito cream cracker · novo, será criado ao confirmar · BISC", biscoito.Titulo);
         Assert.Equal("Biscoito cream cracker", biscoito.NomeGravado);
         Assert.False(biscoito.NaoIdentificado);
         Assert.False(biscoito.NomeGravado.StartsWith(NormalizadorComprovante.PrefixoNaoIdentificado, StringComparison.Ordinal));
@@ -535,7 +535,7 @@ public class PreviaComprovanteTests
         Assert.Equal(4, repetido.ProdutoCestaId);
         Assert.Equal("Açúcar", repetido.NomeGravado);
         Assert.True(sabao.NovoSeraCriado);
-        Assert.Equal("sabão  líquido", sabao.NomeGravado);
+        Assert.Equal("sabão líquido", sabao.NomeGravado);
         MarcarProdutos(previa);
         Assert.True(previa.PodeConfirmar);
         Assert.Contains(PreviaComprovante.EtiquetaSeraSomado, acucar.Titulo, StringComparison.Ordinal);
@@ -547,7 +547,7 @@ public class PreviaComprovanteTests
         var compra = Compra(previa);
         Assert.Equal(4, compra.Itens[0].ProdutoCestaId);
         var novo = Assert.Single(compra.ProdutosNovos);
-        Assert.Equal("sabão  líquido", novo.Nome);
+        Assert.Equal("sabão líquido", novo.Nome);
         Assert.Equal(9, novo.CategoriaId);
     }
 

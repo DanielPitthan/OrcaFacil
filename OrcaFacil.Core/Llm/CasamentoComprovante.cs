@@ -1,4 +1,5 @@
 using OrcaFacil.Core.Entities;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Llm;
 
@@ -11,8 +12,8 @@ public static class CasamentoComprovante
 {
     public const decimal CorteConfianca = 0.8m;
 
-    public const string MensagemConfirmacaoObrigatoria =
-        "Confirme cada item com produto antes de salvar.";
+    public static string MensagemConfirmacaoObrigatoria =>
+        Textos.Obter("Leitura.ConfirmacaoObrigatoria");
 
     public static IReadOnlyList<ItemSaidaComprovante> Casar(
         ComprovanteLido comprovante,

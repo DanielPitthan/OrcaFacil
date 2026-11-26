@@ -1,11 +1,13 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
-        <p class="of-leitura-texto">A foto pode vir da câmera ou da galeria. Cupons compridos aceitam várias fotos. Elas não ficam salvas no OrcaFacil.</p>
+        <p class="of-leitura-texto">@T["Cesta.OrigemFotoTexto"]</p>
     </DialogContent>
     <DialogActions>
-        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Cancelar">Cancelar</MudButton>
-        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Galeria">Galeria</MudButton>
-        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Camera">Câmera</MudButton>
+        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Cancelar">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Galeria">@T["Comum.Galeria"]</MudButton>
+        <MudButton Class="of-tentar" Variant="Variant.Outlined" Color="Color.Default" OnClick="Camera">@T["Cesta.Camera"]</MudButton>
     </DialogActions>
 </MudDialog>
 

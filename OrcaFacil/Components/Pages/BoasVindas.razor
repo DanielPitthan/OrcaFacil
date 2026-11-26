@@ -1,0 +1,233 @@
+@inject IIdiomaAppService IdiomaApp
+@inject IMoedaAppService MoedaApp
+@inject ITemaAppService TemaApp
+@inject IConfiguracaoService Configuracao
+@inject INotificationSchedulerService NotificationScheduler
+@inject IPerfilContext PerfilContext
+@inject IFotoPerfilService FotoPerfilService
+@inject IPreferenciasSimples Preferencias
+@inject IStringLocalizer<Textos> T
+
+<div class="of-wizard">
+    <div class="of-wizard-ceu" aria-hidden="true">
+        <span class="of-wizard-orbe of-wizard-orbe-a"></span>
+        <span class="of-wizard-orbe of-wizard-orbe-b"></span>
+    </div>
+
+    <header class="of-wizard-hero">
+        <div class="of-wizard-anel" aria-hidden="true">
+            <svg viewBox="0 0 72 72" focusable="false">
+                <circle class="of-wizard-anel-trilha" cx="36" cy="36" r="28" />
+                <circle class="of-wizard-anel-arco" cx="36" cy="36" r="28" />
+                <circle class="of-wizard-anel-nucleo" cx="36" cy="36" r="10" />
+            </svg>
+        </div>
+        <p class="of-wizard-marca">@T["App.Nome"]</p>
+        <p class="of-wizard-slogan">@T["App.Slogan"]</p>
+        <p class="of-wizard-saudacao">@T["Wizard.Saudacao"]</p>
+    </header>
+
+    <section class="of-wizard-card">
+        <p class="of-wizard-sub">@T["Wizard.Subtitulo"]</p>
+
+        <h2>@T["Wizard.Idioma"]</h2>
+        <div class="of-wizard-opcoes" role="radiogroup" aria-label="@T["Wizard.Idioma"]">
+            @foreach (var opcao in _opcoesIdioma)
+            {
+                <button type="button"
+                        class="of-wizard-opcao @(_idiomaEscolhido == opcao.Codigo ? "selecionada" : null)"
+                        aria-pressed="@(_idiomaEscolhido == opcao.Codigo)"
+                        @onclick="() => EscolherIdioma(opcao.Codigo)">
+                    @opcao.Rotulo
+                </button>
+            }
+        </div>
+        @if (_idiomaEscolhido is null)
+        {
+            <p class="of-wizard-dica">@T["Wizard.IdiomaObrigatorio"]</p>
+        }
+
+        <h2>@T["Wizard.Tema"]</h2>
+        <div class="of-wizard-opcoes" role="radiogroup" aria-label="@T["Wizard.Tema"]">
+            <button type="button" class="of-wizard-opcao @(_tema == TemaPreferido.Claro ? "selecionada" : null)"
+                    aria-pressed="@(_tema == TemaPreferido.Claro)" @onclick="() => _tema = TemaPreferido.Claro">
+                @T["Tema.Claro"]
+            </button>
+            <button type="button" class="of-wizard-opcao @(_tema == TemaPreferido.Escuro ? "selecionada" : null)"
+                    aria-pressed="@(_tema == TemaPreferido.Escuro)" @onclick="() => _tema = TemaPreferido.Escuro">
+                @T["Tema.Escuro"]
+            </button>
+            <button type="button" class="of-wizard-opcao @(_tema == TemaPreferido.Automatico ? "selecionada" : null)"
+                    aria-pressed="@(_tema == TemaPreferido.Automatico)" @onclick="() => _tema = TemaPreferido.Automatico">
+                @T["Tema.Automatico"]
+            </button>
+        </div>
+
+        <h2>@T["Wizard.Moeda"]</h2>
+        <div class="of-wizard-opcoes" role="radiogroup" aria-label="@T["Wizard.Moeda"]">
+            @foreach (var opcao in Moedas.Principais)
+            {
+                <button type="button"
+                        class="of-wizard-opcao @(_moeda == opcao.Simbolo ? "selecionada" : null)"
+                        aria-pressed="@(_moeda == opcao.Simbolo)"
+                        @onclick="() => _moeda = opcao.Simbolo">
+                    @($"{T[opcao.ChaveRotulo].Value} {opcao.Simbolo}")
+                </button>
+            }
+        </div>
+
+        <h2>@T["Wizard.Notificacoes"]</h2>
+        <label class="of-wizard-switch">
+            <input type="checkbox" @bind="_notificacoesAtivas" />
+            <span>@T["Wizard.NotificacoesDetalhe"]</span>
+        </label>
+
+        <h2>@T["Wizard.Foto"]</h2>
+        <div class="of-wizard-foto">
+            <span class="of-wizard-avatar">
+                @if (_fotoDataUrl is not null)
+                {
+                    <img src="@_fotoDataUrl" alt="" />
+                }
+                else
+                {
+                    @Iniciais
+                }
+            </span>
+            <div class="of-wizard-foto-botoes">
+                <button type="button" class="of-wizard-secundario" disabled="@_processandoFoto" @onclick="TirarSelfieAsync">
+                    @T["Comum.TirarSelfie"]
+                </button>
+                <button type="button" class="of-wizard-secundario" disabled="@_processandoFoto" @onclick="EscolherDaGaleriaAsync">
+                    @T["Comum.Galeria"]
+                </button>
+            </div>
+        </div>
+        @if (_avisoFoto is not null)
+        {
+            <p class="of-wizard-dica" role="alert">@_avisoFoto</p>
+        }
+
+        <div class="of-wizard-acoes">
+            <button type="button" class="of-wizard-secundario" disabled="@(!PodeConcluir || _concluindo)" @onclick="PularAsync">
+                @T["Wizard.Pular"]
+            </button>
+            <button type="button" class="of-wizard-primario" disabled="@(!PodeConcluir || _concluindo)" @onclick="ContinuarAsync">
+                @T["Wizard.Continuar"]
+            </button>
+        </div>
+    </section>
+</div>
+
+@code {
+    private static readonly (string Codigo, string Rotulo)[] _opcoesIdioma =
+    {
+        (Idiomas.Padrao, "Português"),
+        ("en", "English"),
+        ("es", "Español")
+    };
+
+    private string? _idiomaEscolhido;
+    private TemaPreferido _tema = TemaPreferido.Automatico;
+    private string _moeda = Moedas.Padrao;
+    private bool _notificacoesAtivas;
+    private string? _fotoPath;
+    private string? _fotoDataUrl;
+    private string? _avisoFoto;
+    private bool _processandoFoto;
+    private bool _concluindo;
+
+    [Parameter]
+    public EventCallback Concluido { get; set; }
+
+    private bool PodeConcluir => AberturaInicial.PodeConcluir(_idiomaEscolhido);
+
+    private string Iniciais
+    {
+        get
+        {
+            var nome = PerfilContext.Atual?.Nome;
+            return string.IsNullOrWhiteSpace(nome) ? "👤" : nome.Trim()[..1].ToUpperInvariant();
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        _tema = ConfiguracaoTemaAtual();
+        _moeda = MoedaApp.Atual;
+        _notificacoesAtivas = Configuracao.NotificacoesAtivas;
+    }
+
+    private TemaPreferido ConfiguracaoTemaAtual()
+        => MapeamentoTema.Interpretar(Preferencias.Obter(PreferenciasTema.Chave, MapeamentoTema.TextoAutomatico));
+
+    private void EscolherIdioma(string codigo)
+    {
+        _idiomaEscolhido = codigo;
+        IdiomaApp.Definir(codigo);
+    }
+
+    private Task TirarSelfieAsync() => ProcessarFotoAsync(FotoPerfilService.TirarSelfieAsync);
+
+    private Task EscolherDaGaleriaAsync() => ProcessarFotoAsync(FotoPerfilService.EscolherDaGaleriaAsync);
+
+    private async Task ProcessarFotoAsync(Func<Task<string?>> obterFoto)
+    {
+        _processandoFoto = true;
+        _avisoFoto = null;
+        try
+        {
+            var caminho = await obterFoto();
+            if (caminho is null)
+                return;
+
+            _fotoPath = caminho;
+            _fotoDataUrl = FotoPerfilService.ObterDataUrl(caminho);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or PermissionException or FeatureNotSupportedException)
+        {
+            _avisoFoto = Textos.TraduzirExcecao(ex.Message);
+        }
+        finally
+        {
+            _processandoFoto = false;
+        }
+    }
+
+    /// <summary>Pular grava só o idioma (já aplicado na escolha) e a marca.</summary>
+    private async Task PularAsync()
+    {
+        if (!PodeConcluir || _concluindo)
+            return;
+
+        _concluindo = true;
+        AberturaInicial.MarcarConfigurada(Preferencias);
+        await Concluido.InvokeAsync();
+    }
+
+    /// <summary>Continuar grava idioma, tema, moeda, notificações e a foto, se houver.</summary>
+    private async Task ContinuarAsync()
+    {
+        if (!PodeConcluir || _concluindo)
+            return;
+
+        _concluindo = true;
+        TemaApp.DefinirEAplicar(_tema);
+        MoedaApp.Definir(_moeda);
+
+        if (Configuracao.NotificacoesAtivas != _notificacoesAtivas)
+        {
+            Configuracao.NotificacoesAtivas = _notificacoesAtivas;
+            await NotificationScheduler.ReagendarTodasAsync();
+        }
+
+        if (_fotoPath is not null)
+        {
+            var atual = PerfilContext.Atual;
+            await PerfilContext.SalvarAsync(atual?.Nome ?? "Usuário", atual?.Apelido, _fotoPath);
+        }
+
+        AberturaInicial.MarcarConfigurada(Preferencias);
+        await Concluido.InvokeAsync();
+    }
+}

@@ -6,13 +6,13 @@ namespace OrcaFacil.Core.Exportacao;
 /// </summary>
 public static class MensagemExportacaoPlanilha
 {
-    public const string Generica = "Não foi possível exportar a planilha. Tente de novo.";
-    public const string Compartilhamento = "Não foi possível compartilhar a planilha. Tente de novo.";
+    public static string Generica => Idioma.Textos.Obter("Planilha.ErroGenerica");
+    public static string Compartilhamento => Idioma.Textos.Obter("Planilha.ErroCompartilhamento");
 
     /// <summary>
     /// A chamada do compartilhar terminou: a folha abriu. Não é confirmação de que o arquivo foi salvo.
     /// </summary>
-    public const string ProntaParaCompartilhar = "Arquivo pronto para compartilhar.";
+    public static string ProntaParaCompartilhar => Idioma.Textos.Obter("Planilha.ProntaParaCompartilhar");
 
     private static readonly string[] Prefixos =
     [

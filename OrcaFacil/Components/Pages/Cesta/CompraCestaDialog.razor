@@ -1,12 +1,13 @@
 @inject ICartaoService CartaoService
+@inject IStringLocalizer<Textos> T
 
 <MudDialog Gutters="false" TitleClass="of-cesta-titulo" ContentClass="of-cesta-conteudo" ActionsClass="of-cesta-acoes">
     <TitleContent>
         <div class="of-cesta-cabeca">
             <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Color="Color.Inherit" Edge="Edge.Start"
-                           aria-label="Voltar" OnClick="Cancelar" />
+                           aria-label="@T["Cesta.Voltar"]" OnClick="Cancelar" />
             <div class="of-appbar-titulos">
-                <span class="of-appbar-titulo">Cesta básica</span>
+                <span class="of-appbar-titulo">@T["Cesta.TituloDialogo"]</span>
                 <span class="of-appbar-sub">@Subtitulo</span>
             </div>
         </div>
@@ -15,18 +16,18 @@
         <div class="of-cesta">
             <div class="of-cesta-miolo">
                 <div class="of-cesta-bloco">
-                    <SummaryCard Rotulo="Total da cesta" Valor="@Total" Contexto="@Contexto"
+                    <SummaryCard Rotulo="@T["Cesta.TotalDaCesta"]" Valor="@Total" Contexto="@Contexto"
                                  Status="@RotuloStatus" TomStatus="@TomStatus"
                                  Progresso="@Percentual" ProgressoCritico="@BeneficioEstoura"
-                                 RotuloProgresso="Aproveitamento do benefício" Legendas="@Legendas" />
+                                 RotuloProgresso="@T["Cesta.AproveitamentoDoBeneficio"]" Legendas="@Legendas" />
                 </div>
 
                 <div class="of-cesta-bloco">
-                    <FormSection Titulo="Compra">
+                    <FormSection Titulo="@T["Cesta.Compra"]">
                         @if (Locais.Count == 0)
                         {
                             <div class="of-secao-bloco">
-                                <MudAlert Severity="Severity.Info" Dense="true">Cadastre um local de compra antes de registrar a cesta.</MudAlert>
+                                <MudAlert Severity="Severity.Info" Dense="true">@T["Cesta.CadastreLocalAntes"]</MudAlert>
                             </div>
                         }
                         else
@@ -35,9 +36,9 @@
                                 <MudMenu ActivationEvent="@MouseEvent.LeftClick" AnchorOrigin="Origin.BottomCenter"
                                          TransformOrigin="Origin.TopCenter" MaxHeight="320">
                                     <ActivatorContent>
-                                        <FormRow Icone="@Icons.Material.Outlined.Store" Rotulo="Local de compra"
+                                        <FormRow Icone="@Icons.Material.Outlined.Store" Rotulo="@T["Cesta.LocalDeCompra"]"
                                                  Valor="@LocalAtual?.Nome" Chevron="true" Embutido="true"
-                                                 AriaLabel="Selecionar local de compra" />
+                                                 AriaLabel="@T["Cesta.SelecionarLocalDeCompra"]" />
                                     </ActivatorContent>
                                     <ChildContent>
                                         @foreach (var local in Locais)
@@ -48,25 +49,25 @@
                                 </MudMenu>
                             </div>
                         }
-                        <FormRow Icone="@Icons.Material.Outlined.Event" Rotulo="Data">
+                        <FormRow Icone="@Icons.Material.Outlined.Event" Rotulo="@T["Cesta.Data"]">
                             <MudDatePicker Date="_data" DateChanged="AlterarData" Variant="Variant.Text" Margin="Margin.Dense" />
                         </FormRow>
                     </FormSection>
                 </div>
 
                 <div class="of-cesta-bloco">
-                    <FormSection Titulo="Itens">
+                    <FormSection Titulo="@T["Cesta.Itens"]">
                         <ItemList TItem="ItemCompraCestaFormModel" Itens="@_linhas" Contagem="@Contagem" SomaFormatada="@Total.ToString("C")"
                                   Titulo="TituloItem" Subtitulo="SubtituloItem" Valor="ValorItem" Icone="IconeItem" Cor="CorItem"
-                                  ChaveItem="ChaveItem" TextoVazio="Nenhum item ainda. Inclua um por vez, como no caixa."
+                                  ChaveItem="ChaveItem" TextoVazio="@T["Cesta.NenhumItemAinda"]"
                                   OnEditar="EditarItem" OnRemover="RemoverItem" OnAdicionar="AbrirNovo" />
                     </FormSection>
                 </div>
 
                 <div class="of-cesta-bloco">
-                    <FormSection Titulo="Pagamento">
+                    <FormSection Titulo="@T["Cesta.Pagamento"]">
                         <div class="of-secao-bloco">
-                            <MudSwitch T="bool" Value="_usarBeneficio" ValueChanged="AlterarBeneficio" Color="Color.Success" Label="Usar cartão de benefício" />
+                            <MudSwitch T="bool" Value="_usarBeneficio" ValueChanged="AlterarBeneficio" Color="Color.Success" Label="@T["Cesta.UsarCartaoBeneficio"]" />
                             <p class="of-cesta-apoio">@CompraCestaEditor.TextoApoioBeneficio(_usarBeneficio)</p>
                         </div>
 
@@ -76,7 +77,7 @@
                             {
                                 <div class="of-secao-bloco">
                                     <MudAlert Severity="Severity.Warning" Dense="true">
-                                        Cadastre um cartão de benefício em Cartões antes de usar este desconto.
+                                        @T["Cesta.CadastreCartaoBeneficio"]
                                     </MudAlert>
                                 </div>
                             }
@@ -86,15 +87,15 @@
                                     <MudMenu ActivationEvent="@MouseEvent.LeftClick" AnchorOrigin="Origin.BottomCenter"
                                              TransformOrigin="Origin.TopCenter" MaxHeight="320">
                                         <ActivatorContent>
-                                            <FormRow Icone="@Icons.Material.Outlined.CardGiftcard" Rotulo="Cartão de benefício"
+                                            <FormRow Icone="@Icons.Material.Outlined.CardGiftcard" Rotulo="@T["Cesta.CartaoDeBeneficio"]"
                                                      Valor="@RotuloCartaoBeneficio" Chevron="true" Embutido="true"
-                                                     AriaLabel="Selecionar cartão de benefício" />
+                                                     AriaLabel="@T["Cesta.SelecionarCartaoBeneficio"]" />
                                         </ActivatorContent>
                                         <ChildContent>
                                             @foreach (var cartao in _cartoesBeneficio)
                                             {
                                                 <MudMenuItem OnClick="@(() => OnCartaoBeneficioChangedAsync(cartao.Id))">
-                                                    @cartao.Rotulo (@(cartao.TipoBeneficio?.Rotulo() ?? "Benefício"))
+                                                    @cartao.Rotulo (@(cartao.TipoBeneficio?.Rotulo() ?? T["Cesta.Beneficio"].Value))
                                                 </MudMenuItem>
                                             }
                                         </ChildContent>
@@ -102,38 +103,38 @@
                                 </div>
                                 <div class="of-secao-bloco">
                                     <p class="of-cesta-dica @(SaldoBeneficioSelecionado < BeneficioInformado ? "of-cesta-dica-critica" : null)">
-                                        Saldo disponível: <b class="of-moeda">@SaldoBeneficioSelecionado.ToString("C")</b>
+                                        @T["Cesta.SaldoDisponivel"] <b class="of-moeda">@SaldoBeneficioSelecionado.ToString("C")</b>
                                     </p>
                                 </div>
                             }
-                            <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="Valor usado do benefício">
+                            <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="@T["Cesta.ValorUsadoBeneficio"]">
                                 <CampoNumerico TNumber="decimal" Value="_beneficio" ValueChanged="AlterarValorBeneficio"
-                                               Adornment="Adornment.Start" AdornmentText="R$" />
+                                               Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" />
                             </FormRow>
                         }
 
                         @if (BeneficioCobre)
                         {
                             <div class="of-secao-bloco">
-                                <MudAlert Severity="Severity.Success" Dense="true">O benefício cobre a compra. Nada a pagar do bolso.</MudAlert>
+                                <MudAlert Severity="Severity.Success" Dense="true">@T["Cesta.BeneficioCobreCompra"]</MudAlert>
                             </div>
                         }
                         else if (Saldo > 0)
                         {
                             <div class="of-secao-bloco">
-                                <p class="of-cesta-apoio">Saldo de <span class="of-moeda">@Saldo.ToString("C")</span></p>
+                                <p class="of-cesta-apoio">@T["Cesta.SaldoDe"] <span class="of-moeda">@Saldo.ToString("C")</span></p>
                                 <SegmentedControl T="ModoPagamentoCesta" Valor="_modo" ValorChanged="AlterarModo"
-                                                  Opcoes="@Modos" AriaLabel="Forma do saldo" Vertical="true" />
+                                                  Opcoes="@Modos" AriaLabel="@T["Cesta.FormaDoSaldo"]" Vertical="true" />
                             </div>
                             @if (_modo == ModoPagamentoCesta.Dividido)
                             {
-                                <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="Quanto em dinheiro">
+                                <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="@T["Cesta.QuantoEmDinheiro"]">
                                     <CampoNumerico TNumber="decimal" Value="_dinheiroInformado" ValueChanged="AlterarDinheiro"
-                                                   Adornment="Adornment.Start" AdornmentText="R$" />
+                                                   Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" />
                                 </FormRow>
                                 <div class="of-secao-bloco">
                                     <p class="of-cesta-dica @(CartaoEfetivo < 0 ? "of-cesta-dica-critica" : null)">
-                                        Restante no cartão de crédito: <span class="of-moeda">@Math.Max(0, CartaoEfetivo).ToString("C")</span>
+                                        @T["Cesta.RestanteNoCartao"] <span class="of-moeda">@Math.Max(0, CartaoEfetivo).ToString("C")</span>
                                     </p>
                                 </div>
                             }
@@ -144,7 +145,7 @@
                                 {
                                     <div class="of-secao-bloco">
                                         <MudAlert Severity="Severity.Warning" Dense="true">
-                                            Cadastre um cartão de crédito em Cartões para registrar o pagamento no crédito.
+                                            @T["Cesta.CadastreCartaoCredito"]
                                         </MudAlert>
                                     </div>
                                 }
@@ -154,9 +155,9 @@
                                         <MudMenu ActivationEvent="@MouseEvent.LeftClick" AnchorOrigin="Origin.BottomCenter"
                                                  TransformOrigin="Origin.TopCenter" MaxHeight="320">
                                             <ActivatorContent>
-                                                <FormRow Icone="@Icons.Material.Outlined.CreditCard" Rotulo="Cartão de crédito"
+                                                <FormRow Icone="@Icons.Material.Outlined.CreditCard" Rotulo="@T["Cesta.CartaoDeCredito"]"
                                                          Valor="@CartaoCreditoAtual?.Rotulo" Chevron="true" Embutido="true"
-                                                         AriaLabel="Selecionar cartão de crédito" />
+                                                         AriaLabel="@T["Cesta.SelecionarCartaoCredito"]" />
                                             </ActivatorContent>
                                             <ChildContent>
                                                 @foreach (var cartao in _cartoesCredito)
@@ -171,7 +172,7 @@
                                     {
                                         <div class="of-secao-bloco">
                                             <MudAlert Severity="Severity.Info" Dense="true">
-                                                Nenhuma fatura em aberto para este cartão. Uma nova fatura será criada nos lançamentos.
+                                                @T["Cesta.NenhumaFaturaAberta"]
                                             </MudAlert>
                                         </div>
                                     }
@@ -181,12 +182,12 @@
                                             <MudMenu ActivationEvent="@MouseEvent.LeftClick" AnchorOrigin="Origin.BottomCenter"
                                                      TransformOrigin="Origin.TopCenter" MaxHeight="320">
                                                 <ActivatorContent>
-                                                    <FormRow Icone="@Icons.Material.Outlined.Receipt" Rotulo="Lançamento da fatura"
+                                                    <FormRow Icone="@Icons.Material.Outlined.Receipt" Rotulo="@T["Cesta.LancamentoDaFatura"]"
                                                              Valor="@RotuloFatura" Chevron="true" Embutido="true"
-                                                             AriaLabel="Selecionar lançamento da fatura" />
+                                                             AriaLabel="@T["Cesta.SelecionarLancamentoFatura"]" />
                                                 </ActivatorContent>
                                                 <ChildContent>
-                                                    <MudMenuItem OnClick="@(() => _faturaTransacaoId = null)">Criar nova fatura</MudMenuItem>
+                                                    <MudMenuItem OnClick="@(() => _faturaTransacaoId = null)">@T["Cesta.CriarNovaFatura"]</MudMenuItem>
                                                     @foreach (var fatura in _faturasAbertas)
                                                     {
                                                         <MudMenuItem OnClick="@(() => _faturaTransacaoId = fatura.Id)">
@@ -211,24 +212,24 @@
         </div>
     </DialogContent>
     <DialogActions>
-        <StickyActionBar Contido="true" TextoCancelar="Cancelar" TextoPrimario="Salvar compra"
+        <StickyActionBar Contido="true" TextoCancelar="@T["Comum.Cancelar"]" TextoPrimario="@T["Cesta.SalvarCompra"]"
                          OnCancelar="Cancelar" OnPrimario="Salvar" TipoPrimario="ButtonType.Button" />
     </DialogActions>
 </MudDialog>
 
 <ItemSheet TItem="ItemCompraCestaFormModel" @ref="_sheet" @bind-Aberto="_sheetAberto" Item="_editando" AcimaDeDialogo="true"
-           Titulo="@(_editando is null ? "Adicionar item" : "Editar item")" RotuloValor="Preço"
+           Titulo="@(_editando is null ? T["Cesta.AdicionarItem"].Value : T["Cesta.EditarItem"].Value)" RotuloValor="@T["Cesta.Preco"]"
            Valor="_precoItem" ValorChanged="AlterarPreco" Dica="@DicaItem" Erro="@_erroItem"
-           MostrarOutro="@(_editando is null)" TextoConfirmar="@(_editando is null ? "Adicionar" : "Salvar")"
-           TextoOutro="Adicionar outro" OnConfirmar="ConfirmarAsync" OnConfirmarOutro="ConfirmarOutroAsync">
+           MostrarOutro="@(_editando is null)" TextoConfirmar="@(_editando is null ? T["Cesta.Adicionar"].Value : T["Comum.Salvar"].Value)"
+           TextoOutro="@T["Cesta.AdicionarOutro"]" OnConfirmar="ConfirmarAsync" OnConfirmarOutro="ConfirmarOutroAsync">
     @if (!Produtos.Any(p => p.Id > 0))
     {
-        <p class="of-cesta-apoio">Não há produto cadastrado para a cesta.</p>
+        <p class="of-cesta-apoio">@T["Cesta.SemProdutoCadastradoCesta"]</p>
     }
     else if (_listaCompleta)
     {
         <div class="of-cesta-cats">
-            <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="FecharLista">Principais</MudButton>
+            <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="FecharLista">@T["Cesta.Principais"]</MudButton>
             <MudList T="ProdutoCesta" Dense="true">
                 @foreach (var produto in Produtos.Where(p => p.Id > 0))
                 {
@@ -249,17 +250,17 @@
                     <MudChip T="int" Value="@produto.Id" Variant="Variant.Outlined" Color="Color.Primary" Text="@produto.Nome" />
                 }
             </MudChipSet>
-            <MudButton Variant="Variant.Text" Color="Color.Primary" Class="of-cesta-todas" OnClick="AbrirLista">Todas…</MudButton>
+            <MudButton Variant="Variant.Text" Color="Color.Primary" Class="of-cesta-todas" OnClick="AbrirLista">@T["Cesta.Todas"]</MudButton>
         </div>
     }
 </ItemSheet>
 
 @code {
-    private static readonly IReadOnlyList<OpcaoSegmento<ModoPagamentoCesta>> Modos =
+    private IReadOnlyList<OpcaoSegmento<ModoPagamentoCesta>> Modos =>
     [
-        new(ModoPagamentoCesta.Dinheiro, "Dinheiro"),
-        new(ModoPagamentoCesta.Cartao, "Cartão de crédito"),
-        new(ModoPagamentoCesta.Dividido, "Dividir")
+        new(ModoPagamentoCesta.Dinheiro, T["Cesta.Dinheiro"].Value),
+        new(ModoPagamentoCesta.Cartao, T["Cesta.CartaoDeCredito"].Value),
+        new(ModoPagamentoCesta.Dividido, T["Cesta.Dividir"].Value)
     ];
 
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
@@ -305,7 +306,7 @@
     private LocalCompra? LocalAtual => Locais.FirstOrDefault(l => l.Id == _localId);
     private Cartao? CartaoBeneficioAtual => _cartoesBeneficio.FirstOrDefault(c => c.Id == _cartaoBeneficioId);
     private Cartao? CartaoCreditoAtual => _cartoesCredito.FirstOrDefault(c => c.Id == _cartaoCreditoId);
-    private string Subtitulo => LocalAtual?.Nome ?? "Sem local";
+    private string Subtitulo => LocalAtual?.Nome ?? T["Cesta.SemLocal"].Value;
     private string Contagem => CompraCestaEditor.Contagem(_linhas.Count);
     private string Contexto
     {
@@ -313,30 +314,30 @@
         {
             var data = (_data ?? DateTime.Today).ToString("dd/MM/yyyy");
             return BeneficioInformado > 0 && Total > 0
-                ? $"{data} · Aproveitamento {Aproveitamento.ToString("0.##")}%"
+                ? T["Cesta.ContextoAproveitamento", data, Aproveitamento.ToString("0.##")].Value
                 : data;
         }
     }
 
     private string RotuloCartaoBeneficio => CartaoBeneficioAtual is null
         ? ""
-        : $"{CartaoBeneficioAtual.Rotulo} ({CartaoBeneficioAtual.TipoBeneficio?.Rotulo() ?? "Benefício"})";
+        : $"{CartaoBeneficioAtual.Rotulo} ({CartaoBeneficioAtual.TipoBeneficio?.Rotulo() ?? T["Cesta.Beneficio"].Value})";
 
     private string RotuloBeneficioSelecionado => CartaoBeneficioAtual?.Rotulo
         ?? (Modelo.TipoCartaoBeneficio ?? TipoCartaoBeneficio.ValeAlimentacao).Rotulo();
 
-    private string RotuloCreditoSelecionado => CartaoCreditoAtual?.Rotulo ?? "Cartão de crédito";
+    private string RotuloCreditoSelecionado => CartaoCreditoAtual?.Rotulo ?? T["Cesta.CartaoDeCredito"].Value;
 
     private string RotuloFatura
     {
         get
         {
             if (_faturaTransacaoId is not int id)
-                return "Criar nova fatura";
+                return T["Cesta.CriarNovaFatura"].Value;
 
             var fatura = _faturasAbertas.FirstOrDefault(f => f.Id == id);
             return fatura is null
-                ? "Criar nova fatura"
+                ? T["Cesta.CriarNovaFatura"].Value
                 : $"{fatura.Descricao} — {fatura.Data:dd/MM/yyyy}";
         }
     }
@@ -352,13 +353,13 @@
         {
             var itens = new List<LegendaResumo>
             {
-                new("A pagar", Saldo.ToString("C"), TomResumo.Alerta)
+                new(T["Cesta.APagar"].Value, Saldo.ToString("C"), TomResumo.Alerta)
             };
             if (BeneficioInformado > 0)
                 itens.Insert(0, new(RotuloBeneficioSelecionado, BeneficioInformado.ToString("C"), TomResumo.Sucesso));
             if (DinheiroEfetivo > 0 && CartaoEfetivo > 0)
             {
-                itens.Add(new("Dinheiro", DinheiroEfetivo.ToString("C"), TomResumo.Primario));
+                itens.Add(new(T["Cesta.Dinheiro"].Value, DinheiroEfetivo.ToString("C"), TomResumo.Primario));
                 itens.Add(new(RotuloCreditoSelecionado, CartaoEfetivo.ToString("C"), TomResumo.Neutro));
             }
             return itens;
@@ -370,7 +371,7 @@
 
     private string? DicaItem =>
         _editando is null && _produtoId > 0 && _linhas.Any(l => l.ProdutoCestaId == _produtoId && string.IsNullOrEmpty(l.ProdutoNovoChave))
-            ? "Este produto já está na compra. O preço será atualizado."
+            ? T["Cesta.ProdutoJaNaCompra"].Value
             : null;
 
     protected override async Task OnInitializedAsync()
@@ -564,7 +565,7 @@
         {
             if (_precoItem <= 0)
             {
-                _erroItem = "Informe o preço do item.";
+                _erroItem = T["Cesta.InformePrecoItem"].Value;
                 return false;
             }
 

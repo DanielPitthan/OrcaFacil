@@ -143,7 +143,9 @@ public sealed class InicializacaoApp
             || resultado.Falha is not null)
         {
             var passo = pedirAtualizacao ? "atualização do aplicativo" : "armazenamento";
-            throw new FalhaInicializacaoException(passo, new InvalidOperationException(resultado.Motivo));
+            // A falha real entra na cadeia: o Resumir mostra na tela de recuperação a
+            // causa (ex.: resumo do check de integridade ou o erro do SQLite), não só o motivo genérico.
+            throw new FalhaInicializacaoException(passo, new InvalidOperationException(resultado.Motivo, resultado.Falha));
         }
     }
 

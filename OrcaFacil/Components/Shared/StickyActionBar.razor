@@ -1,21 +1,23 @@
+@inject IStringLocalizer<Textos> T
+
 <div class="of-action @(Contido ? "of-action-contida" : null)">
 <div class="of-action-spacer" aria-hidden="true"></div>
 <div class="of-action-bar">
     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Class="of-action-botao"
                Disabled="CancelarDesabilitado" OnClick="OnCancelar">
-        @TextoCancelar
+        @(TextoCancelar ?? T["Comum.Cancelar"])
     </MudButton>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="of-action-botao"
                ButtonType="TipoPrimario" Disabled="PrimarioDesabilitado"
-               aria-describedby="@AriaDescribedBy" OnClick="OnPrimario">
-        @TextoPrimario
+               aria-describedby="@AriaDescribedBy" OnClick="OnPrimario" @attributes="AtributoTour">
+        @(TextoPrimario ?? T["Comum.Salvar"])
     </MudButton>
 </div>
 </div>
 
 @code {
-    [Parameter] public string TextoCancelar { get; set; } = "Cancelar";
-    [Parameter] public string TextoPrimario { get; set; } = "Salvar";
+    [Parameter] public string? TextoCancelar { get; set; }
+    [Parameter] public string? TextoPrimario { get; set; }
     [Parameter] public EventCallback OnCancelar { get; set; }
     [Parameter] public bool CancelarDesabilitado { get; set; }
     [Parameter] public EventCallback OnPrimario { get; set; }
@@ -23,6 +25,12 @@
 
     [Parameter] public string? AriaDescribedBy { get; set; }
     [Parameter] public ButtonType TipoPrimario { get; set; } = ButtonType.Submit;
+
+    /// <summary>Valor de <c>data-tour</c> no botão primário, quando a tela entra no tutorial.</summary>
+    [Parameter] public string? TourPrimario { get; set; }
+
+    private Dictionary<string, object>? AtributoTour =>
+        string.IsNullOrEmpty(TourPrimario) ? null : new Dictionary<string, object> { ["data-tour"] = TourPrimario };
 
     /// <summary>
     /// Dentro de um diálogo a barra fica no fluxo do rodapé.

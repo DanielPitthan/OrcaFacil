@@ -6,7 +6,7 @@ namespace OrcaFacil.Tests.Exportacao;
 
 public class BotaoExportarPlanilhaTests
 {
-    private const string Nota = "O arquivo exportado não é criptografado e contém os dados financeiros em claro.";
+    private const string Nota = "@T[\"Planilha.AvisoClaro\"]";
 
     [Fact]
     public void BotaoExportarParaExcelFicaNoPainelComCarregamentoEErro()
@@ -15,15 +15,15 @@ public class BotaoExportarPlanilhaTests
         var codigo = painel.IndexOf("@code", StringComparison.Ordinal);
         var nota = painel.IndexOf(Nota, StringComparison.Ordinal);
 
-        Assert.Contains("Exportar para Excel", painel, StringComparison.Ordinal);
-        Assert.Contains("Exportando…", painel, StringComparison.Ordinal);
+        Assert.Contains("T[\"Planilha.BotaoExportar\"]", painel, StringComparison.Ordinal);
+        Assert.Contains("T[\"Planilha.Exportando\"]", painel, StringComparison.Ordinal);
         Assert.Contains("Disabled=\"@Orquestrador.Exportando\"", painel, StringComparison.Ordinal);
         Assert.Contains("MudProgressLinear", painel, StringComparison.Ordinal);
         Assert.Contains("MudAlert", painel, StringComparison.Ordinal);
         Assert.Contains("role=\"note\"", painel, StringComparison.Ordinal);
         Assert.Contains("id=\"aviso-planilha-clara\"", painel, StringComparison.Ordinal);
         Assert.Contains("aria-describedby=\"aviso-planilha-clara\"", painel, StringComparison.Ordinal);
-        Assert.Contains("aria-label=\"Exportando a planilha\"", painel, StringComparison.Ordinal);
+        Assert.Contains("aria-label=\"@T[\"Planilha.ExportandoAria\"]\"", painel, StringComparison.Ordinal);
         Assert.Contains("static readonly OrquestradorExportacaoPlanilha Orquestrador", painel, StringComparison.Ordinal);
         Assert.Contains("Orquestrador.Aviso", painel, StringComparison.Ordinal);
         Assert.Contains("Orquestrador.Exportando", painel, StringComparison.Ordinal);
@@ -46,123 +46,12 @@ public class BotaoExportarPlanilhaTests
         Assert.DoesNotContain("ex.ToString()", painel, StringComparison.Ordinal);
         Assert.DoesNotContain("ApagarSeForDesteApp", painel, StringComparison.Ordinal);
         Assert.DoesNotContain("ApagarAnteriores", painel, StringComparison.Ordinal);
-        Assert.Equal(1, Contar(painel, "exportado"));
+        Assert.Equal(1, Contar(painel, Nota));
 
         var compartilhador = File.ReadAllText(Path.Combine(
             EncontrarRaiz(), "OrcaFacil", "Services", "Espelho", "AdaptadoresPastaEspelhoMaui.cs"));
         Assert.Contains("new ShareFile(caminho, ArquivoExportacaoPlanilha.Mime)", compartilhador, StringComparison.Ordinal);
         Assert.Contains("return new ShareFile(caminho);", compartilhador, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void SegundoBotaoGeraDirpfDoAnoAnterior_SemMexerNoExcel()
-    {
-        var painel = File.ReadAllText(CaminhoPainel());
-        var excel = Trecho(painel, "<MudButton", "<MudNumericField");
-
-        Assert.Contains("OnClick=\"ExportarAsync\"", excel, StringComparison.Ordinal);
-        Assert.Contains("Exportar para Excel", excel, StringComparison.Ordinal);
-        Assert.Contains("Exportando…", excel, StringComparison.Ordinal);
-        Assert.Contains("Disabled=\"@Orquestrador.Exportando\"", excel, StringComparison.Ordinal);
-        Assert.DoesNotContain("ExportadorDirpf", excel, StringComparison.Ordinal);
-        Assert.DoesNotContain("Gerar DIRPF", excel, StringComparison.Ordinal);
-        Assert.DoesNotContain("OrquestradorDirpf", excel, StringComparison.Ordinal);
-
-        Assert.Contains("Label=\"Ano-base\"", painel, StringComparison.Ordinal);
-        Assert.Contains("AnoBaseDirpf.Anterior", painel, StringComparison.Ordinal);
-        Assert.Contains("OnClick=\"ExportarDirpfAsync\"", painel, StringComparison.Ordinal);
-        Assert.Contains("Gerar DIRPF", painel, StringComparison.Ordinal);
-        Assert.Contains("ExportadorDirpf.Exportar", painel, StringComparison.Ordinal);
-        Assert.Contains("OrquestradorDirpf", painel, StringComparison.Ordinal);
-        Assert.Contains("aria-label=\"Gerando a DIRPF\"", painel, StringComparison.Ordinal);
-        Assert.Equal(1, Contar(painel, "exportado"));
-
-        var gravarExcel = Trecho(painel, "private void Gravar(", "private async Task<DesfechoCompartilhamentoPlanilha> AbrirFolha");
-        Assert.Contains("ExportadorPlanilha.Exportar", gravarExcel, StringComparison.Ordinal);
-        Assert.DoesNotContain("ExportadorDirpf", gravarExcel, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void TerceiroBotaoGeraDarfs_SemMexerNoExcelNemNaDirpf()
-    {
-        var painel = File.ReadAllText(CaminhoPainel());
-        var excel = Trecho(painel, "<MudButton", "<MudNumericField");
-        var dirpf = Trecho(painel, "OnClick=\"ExportarDirpfAsync\"", "OnClick=\"ExportarDarfAsync\"");
-
-        Assert.Contains("OnClick=\"ExportarAsync\"", excel, StringComparison.Ordinal);
-        Assert.DoesNotContain("Gerar DARFs", excel, StringComparison.Ordinal);
-        Assert.Contains("Gerar DIRPF", dirpf, StringComparison.Ordinal);
-        Assert.DoesNotContain("ExportadorDarf", dirpf, StringComparison.Ordinal);
-        Assert.Contains("OnClick=\"ExportarDarfAsync\"", painel, StringComparison.Ordinal);
-        Assert.Contains("Gerar DARFs", painel, StringComparison.Ordinal);
-        Assert.Contains("ExportadorDarf.Exportar", painel, StringComparison.Ordinal);
-        Assert.Contains("aria-label=\"Gerando os DARFs\"", painel, StringComparison.Ordinal);
-        Assert.Contains("OrquestradorDarf", painel, StringComparison.Ordinal);
-        Assert.Equal(1, Contar(painel, "exportado"));
-
-        var gravarDirpf = Trecho(painel, "private void GravarDirpf", "private async Task<DesfechoCompartilhamentoPlanilha> AbrirDirpf");
-        Assert.Contains("ExportadorDirpf.Exportar", gravarDirpf, StringComparison.Ordinal);
-        Assert.DoesNotContain("ExportadorDarf", gravarDirpf, StringComparison.Ordinal);
-
-        var gravarDarf = Trecho(painel, "private void GravarDarf", "private async Task<DesfechoCompartilhamentoPlanilha> AbrirDarf");
-        var indiceAno = gravarDarf.IndexOf("ExportadorDarf.ExigirAno", StringComparison.Ordinal);
-        var indiceArquivo = gravarDarf.IndexOf("new FileStream", StringComparison.Ordinal);
-        Assert.True(indiceAno >= 0 && indiceArquivo > indiceAno);
-        Assert.Equal(6, Contar(painel, "MudAlert"));
-    }
-
-    [Fact]
-    public void GerarDarfsPedeOIrrfSemMudarOPainel()
-    {
-        var painel = File.ReadAllText(CaminhoPainel());
-        var visual = painel[..painel.IndexOf("@code", StringComparison.Ordinal)];
-        Assert.DoesNotContain("IrrfDarfDialog", visual, StringComparison.Ordinal);
-        Assert.DoesNotContain("IRRF", visual, StringComparison.Ordinal);
-        Assert.Equal(3, Contar(visual, "<MudButton"));
-        Assert.Equal(6, Contar(painel, "MudAlert"));
-        Assert.Contains("Gerar DARFs", visual, StringComparison.Ordinal);
-
-        var exportar = Trecho(painel, "private async Task ExportarDarfAsync()", "private async Task<bool> ConfirmarIrrfAsync");
-        var confirmar = Trecho(painel, "private async Task<bool> ConfirmarIrrfAsync", "private async Task ExecutarGeracaoDarfAsync");
-        var gravar = Trecho(painel, "private void GravarDarf", "private async Task<DesfechoCompartilhamentoPlanilha> AbrirDarf");
-
-        Assert.Contains("PreparoGeracaoDarf.DecidirAsync(ano, () => ConfirmarIrrfAsync(ano))", exportar, StringComparison.Ordinal);
-        Assert.DoesNotContain("ShowAsync", exportar, StringComparison.Ordinal);
-        Assert.Contains("if (!decisao.GerarArquivo)", exportar, StringComparison.Ordinal);
-        Assert.Contains("if (decisao.Aviso is not null)", exportar, StringComparison.Ordinal);
-        Assert.Equal(2, Contar(exportar, "ExecutarGeracaoDarfAsync(ano)"));
-        var indiceAviso = exportar.IndexOf("if (decisao.Aviso is not null)", StringComparison.Ordinal);
-        var indiceReturn = exportar.IndexOf("return;", indiceAviso, StringComparison.Ordinal);
-        var indiceGerar = exportar.IndexOf("await ExecutarGeracaoDarfAsync(ano);", indiceReturn, StringComparison.Ordinal);
-        Assert.True(indiceAviso >= 0 && indiceReturn > indiceAviso && indiceGerar > indiceReturn);
-
-        Assert.Contains("ShowAsync<IrrfDarfDialog>", confirmar, StringComparison.Ordinal);
-        Assert.Contains("CapturaIrrfDarf.Montar", confirmar, StringComparison.Ordinal);
-        Assert.Contains("return false;", confirmar, StringComparison.Ordinal);
-        Assert.DoesNotContain("ExportadorDarf.Exportar", confirmar, StringComparison.Ordinal);
-        Assert.DoesNotContain("OrquestradorDarf.ExportarAsync", confirmar, StringComparison.Ordinal);
-        Assert.True(confirmar.IndexOf("ShowAsync<IrrfDarfDialog>", StringComparison.Ordinal)
-            < confirmar.IndexOf("return false;", StringComparison.Ordinal));
-
-        var indiceAno = gravar.IndexOf("ExportadorDarf.ExigirAno", StringComparison.Ordinal);
-        var indiceSalvar = gravar.IndexOf("CapturaIrrfDarf.Salvar", StringComparison.Ordinal);
-        var indiceListar = gravar.IndexOf("CapturaIrrfDarf.Listar", StringComparison.Ordinal);
-        var indiceArquivo = gravar.IndexOf("new FileStream", StringComparison.Ordinal);
-        var indiceExportar = gravar.IndexOf("ExportadorDarf.Exportar(contexto, anoBase, destino, irrf)", StringComparison.Ordinal);
-        Assert.True(indiceAno >= 0
-            && indiceSalvar > indiceAno
-            && indiceListar > indiceSalvar
-            && indiceArquivo > indiceListar
-            && indiceExportar > indiceArquivo);
-
-        var dialogo = File.ReadAllText(Path.Combine(
-            EncontrarRaiz(), "OrcaFacil", "Components", "Pages", "Configuracoes", "IrrfDarfDialog.razor"));
-        Assert.Contains("MudDialog.Cancel()", dialogo, StringComparison.Ordinal);
-        Assert.Contains("Nenhuma venda neste ano-base.", dialogo, StringComparison.Ordinal);
-        Assert.Contains("CapturaIrrfDarf.NomeDoMes", dialogo, StringComparison.Ordinal);
-        Assert.Contains("campo.Cesta.Rotulo()", dialogo, StringComparison.Ordinal);
-        Assert.DoesNotContain("ExportadorDarf", dialogo, StringComparison.Ordinal);
-        Assert.DoesNotContain("FileStream", dialogo, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -248,9 +137,9 @@ public class BotaoExportarPlanilhaTests
         var armazenamentoPanel = File.ReadAllText(Path.Combine(
             raiz, "OrcaFacil", "Components", "Pages", "Configuracoes", "ArmazenamentoPanel.razor"));
 
-        var armazenamento = BlocoAba(configuracoes, "Armazenamento");
-        var notificacoes = BlocoAba(configuracoes, "Notificações");
-        var inteligencia = BlocoAba(configuracoes, "Inteligência artificial");
+        var armazenamento = BlocoAba(configuracoes, "Config.AbaArmazenamento");
+        var notificacoes = BlocoAba(configuracoes, "Config.AbaNotificacoes");
+        var inteligencia = BlocoAba(configuracoes, "Config.AbaIA");
 
         Assert.Contains("<ArmazenamentoPanel />", armazenamento, StringComparison.Ordinal);
         Assert.Contains("<ExportarPlanilhaPanel />", armazenamento, StringComparison.Ordinal);
@@ -274,11 +163,11 @@ public class BotaoExportarPlanilhaTests
         return fonte[inicio..fim];
     }
 
-    private static string BlocoAba(string configuracoes, string titulo)
+    private static string BlocoAba(string configuracoes, string chaveTitulo)
     {
-        var marca = $"Text=\"{titulo}\"";
+        var marca = $"Text=\"@T[\"{chaveTitulo}\"]\"";
         var inicio = configuracoes.IndexOf(marca, StringComparison.Ordinal);
-        Assert.True(inicio >= 0, titulo);
+        Assert.True(inicio >= 0, chaveTitulo);
         var fim = configuracoes.IndexOf("</MudTabPanel>", inicio, StringComparison.Ordinal);
         Assert.True(fim > inicio);
         return configuracoes[inicio..fim];

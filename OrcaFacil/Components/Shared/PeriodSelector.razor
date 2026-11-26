@@ -1,11 +1,13 @@
+@inject IStringLocalizer<Textos> T
+
 <SegmentedControl T="PeriodoResumo" Valor="Valor" ValorChanged="Notificar"
-                   Opcoes="_opcoes" AriaLabel="Período do resumo" />
+                   Opcoes="_opcoes" AriaLabel="@T["Comp.PeriodoResumo"]" />
 
 @code {
-    private static readonly IReadOnlyList<OpcaoSegmento<PeriodoResumo>> _opcoes =
+    private IReadOnlyList<OpcaoSegmento<PeriodoResumo>> _opcoes =>
     [
-        new(PeriodoResumo.EsteMes, "Este mês"),
-        new(PeriodoResumo.DesdeOInicio, "Desde o início")
+        new(PeriodoResumo.EsteMes, T["Comp.EsteMes"].Value),
+        new(PeriodoResumo.DesdeOInicio, T["Comp.DesdeOInicio"].Value)
     ];
 
     [Parameter] public PeriodoResumo Valor { get; set; } = PeriodoResumo.EsteMes;

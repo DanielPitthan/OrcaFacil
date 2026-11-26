@@ -1,7 +1,9 @@
+@inject IStringLocalizer<Textos> T
+
 @if (Grupos.Count == 0)
 {
     <EmptyState Legivel="true" Mensagem="@MensagemVazia" Subtitulo="@SubtituloVazio"
-                TextoAcao="Novo lançamento" AcaoDesabilitada="NovoDesabilitado" OnAcao="OnNovo">
+                TextoAcao="@T["Comp.NovoLancamento"]" AcaoDesabilitada="NovoDesabilitado" OnAcao="OnNovo">
         <Ilustracao>
             <svg class="of-empty-desenho" viewBox="0 0 80 80" aria-hidden="true">
                 <rect x="18" y="14" width="44" height="52" rx="8" fill="none" stroke="currentColor" stroke-width="2" />
@@ -41,11 +43,11 @@ else
     private List<GrupoDiaLancamentos> _grupos = [];
 
     private string MensagemVazia => MesSemLancamentos
-        ? $"Nenhum lançamento em {NomeMes}"
-        : "Nenhum lançamento com esses filtros";
+        ? T["Comp.NenhumLancamentoEm", NomeMes].Value
+        : T["Comp.NenhumLancamentoFiltros"].Value;
 
     private string? SubtituloVazio => MesSemLancamentos && NovoDesabilitado
-        ? "Este mês está fechado"
+        ? T["Comp.MesFechado"].Value
         : null;
 
     protected override void OnParametersSet()

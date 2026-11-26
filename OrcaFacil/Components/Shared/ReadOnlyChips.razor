@@ -1,4 +1,6 @@
-<div class="of-chips-leitura" role="group" aria-label="@AriaLabel">
+@inject IStringLocalizer<Textos> T
+
+<div class="of-chips-leitura" role="group" aria-label="@(AriaLabel ?? T["Comp.CamposDerivados"])">
     @foreach (var chip in Chips)
     {
         <span class="of-chip-leitura">
@@ -13,5 +15,5 @@
 
 @code {
     [Parameter] public IReadOnlyList<ChipSomenteLeitura> Chips { get; set; } = [];
-    [Parameter] public string AriaLabel { get; set; } = "Campos derivados";
+    [Parameter] public string? AriaLabel { get; set; }
 }

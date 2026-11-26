@@ -1,3 +1,5 @@
+using System.Globalization;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Llm;
 
 namespace OrcaFacil.Tests.Llm;
@@ -301,14 +303,18 @@ public class CestaLeituraFonteTests
 
         var servico = File.ReadAllText(Path.Combine(EncontrarRaiz(), "OrcaFacil.Core", "Services", "CestaCadastroService.cs"));
         Assert.Contains(
-            "public const string MensagemNomeProdutoRepetido = \"Já existe um produto com esse nome.\";",
+            "public static string MensagemNomeProdutoRepetido => Textos.Obter(\"Erro.ProdutoNomeDuplicado\");",
             servico,
             StringComparison.Ordinal);
         Assert.Contains(
-            "public const string MensagemFalhaAoGravar = \"Não foi possível gravar a compra.\";",
+            "public static string MensagemFalhaAoGravar => Textos.Obter(\"Erro.CompraFalhaAoGravar\");",
             servico,
             StringComparison.Ordinal);
         Assert.Contains("when (NomeDeProdutoRepetido(ex))", servico, StringComparison.Ordinal);
+
+        var ptBr = CultureInfo.GetCultureInfo("pt-BR");
+        Assert.Equal("Já existe um produto com esse nome.", Textos.Obter("Erro.ProdutoNomeDuplicado", ptBr));
+        Assert.Equal("Não foi possível gravar a compra.", Textos.Obter("Erro.CompraFalhaAoGravar", ptBr));
     }
 
     [Fact]

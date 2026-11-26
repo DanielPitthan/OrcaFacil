@@ -1,4 +1,5 @@
 @inject IDialogService DialogService
+@inject IStringLocalizer<Textos> T
 
 <div class="d-flex flex-wrap ga-2 align-center">
     @foreach (var cor in CoresCategoria.Opcoes)
@@ -12,8 +13,8 @@
         </button>
     }
     <div class="of-campo-paleta">
-        <button type="button" class="of-abrir-paleta" @onclick="AbrirPaletaAsync" aria-label="@($"Outras cores, {Value}")">
-            <span class="of-abrir-paleta-rotulo">Outras cores</span>
+        <button type="button" class="of-abrir-paleta" @onclick="AbrirPaletaAsync" aria-label="@T["Comp.OutrasCoresAria", Value]">
+            <span class="of-abrir-paleta-rotulo">@T["Comp.OutrasCores"]</span>
             <span class="of-abrir-paleta-valor">@Value</span>
         </button>
     </div>
@@ -50,7 +51,7 @@
                 MaxWidth = MaxWidth.ExtraSmall,
                 FullWidth = true
             };
-            var dialog = await DialogService.ShowAsync<PaletaCategoriaDialog>("Outras cores", parametros, opcoes);
+            var dialog = await DialogService.ShowAsync<PaletaCategoriaDialog>(T["Comp.OutrasCores"].Value, parametros, opcoes);
             var resultado = await dialog.Result;
             var confirmou = resultado is { Canceled: false };
             var cor = DecisaoCorPaleta.Resolver(Value, resultado?.Data as string, confirmou);

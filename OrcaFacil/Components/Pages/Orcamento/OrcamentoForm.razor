@@ -1,7 +1,8 @@
 @using OrcaFacil.Core.Numerico
+@inject IStringLocalizer<Textos> T
 <MudDialog>
     <DialogContent>
-        <MudSelect T="int" @bind-Value="Modelo.CategoriaId" @bind-Value:after="AtualizarGastoAnterior" Label="Categoria"
+        <MudSelect T="int" @bind-Value="Modelo.CategoriaId" @bind-Value:after="AtualizarGastoAnterior" Label="@T["Orcam.Categoria"]"
                    Disabled="Editando" Class="mb-3">
             @foreach (var categoria in Categorias)
             {
@@ -9,33 +10,33 @@
             }
         </MudSelect>
 
-        <CampoNumerico TNumber="decimal" @bind-Value="Modelo.ValorLimite" Label="Limite mensal"
-                        Adornment="Adornment.Start" AdornmentText="R$" Class="mb-3" />
+        <CampoNumerico TNumber="decimal" @bind-Value="Modelo.ValorLimite" Label="@T["Orcam.LimiteMensal"]"
+                        Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mb-3" />
 
-        <CampoNumerico TNumber="decimal?" @bind-Value="Modelo.MetaReducaoPercentual" Label="Meta redução %"
+        <CampoNumerico TNumber="decimal?" @bind-Value="Modelo.MetaReducaoPercentual" Label="@T["Orcam.MetaRotulo"]"
                         CasasDecimais="1" FracaoExplicita="true" ValorMaximo="100" TecladoCompleto="true" For="@(() => Modelo.MetaReducaoPercentual)"
                         Adornment="Adornment.End" AdornmentText="%"
-                        HelperText="Opcional, em relação ao gasto do mês anterior" Class="mb-3" />
+                        HelperText="@T["Orcam.MetaAjuda"]" Class="mb-3" />
 
         @if (_gastoMesAnterior > 0 && Modelo.MetaReducaoPercentual is > 0)
         {
             <MudAlert Severity="Severity.Info" Dense="true">
-                Sugerido com @TextoMetaReducao.Percentual(Modelo.MetaReducaoPercentual.Value)% de redução:
-                <b>@LimiteSugerido.ToString("C")</b> (gasto anterior @_gastoMesAnterior.ToString("C"))
+                @T["Orcam.SugeridoReducao", TextoMetaReducao.Percentual(Modelo.MetaReducaoPercentual.Value)]
+                <b>@LimiteSugerido.ToString("C")</b> @T["Orcam.SugeridoGastoAnterior", _gastoMesAnterior.ToString("C")]
                 <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Class="ml-1"
                            OnClick="@(() => Modelo.ValorLimite = LimiteSugerido)">
-                    Usar valor sugerido
+                    @T["Orcam.UsarSugerido"]
                 </MudButton>
             </MudAlert>
         }
         else if (_gastoMesAnterior > 0)
         {
-            <MudText Typo="Typo.caption" Color="Color.Secondary">Gasto no mês anterior: @_gastoMesAnterior.ToString("C")</MudText>
+            <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Orcam.GastoMesAnterior"] @_gastoMesAnterior.ToString("C")</MudText>
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Salvar">Salvar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Salvar">@T["Comum.Salvar"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -69,13 +70,13 @@
     {
         if (Modelo.CategoriaId == 0 || Modelo.ValorLimite <= 0)
         {
-            Snackbar.Add("Selecione uma categoria e informe um valor válido", Severity.Warning);
+            Snackbar.Add(T["Orcam.SelecioneCategoria"].Value, Severity.Warning);
             return;
         }
 
         if (Modelo.MetaReducaoPercentual is < 0 or > 100)
         {
-            Snackbar.Add("A meta de redução deve estar entre 0 e 100%", Severity.Warning);
+            Snackbar.Add(T["Orcam.MetaEntre0e100"].Value, Severity.Warning);
             return;
         }
 

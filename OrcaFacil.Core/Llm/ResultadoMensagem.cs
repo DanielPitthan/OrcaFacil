@@ -59,24 +59,27 @@ public sealed record ResultadoMensagem(
     TimeSpan? RetryAfter = null,
     DiagnosticoResposta? Diagnostico = null)
 {
-    public const string TextoNaoAutorizado = "A chave da API foi recusada.";
-    public const string TextoSemPermissao =
-        "A chave foi aceita, mas não tem permissão para este uso. Confira sua conta no provedor.";
-    public const string TextoLimite = "O provedor limitou o uso agora.";
-    public const string TextoSobrecarga = "O provedor está sobrecarregado agora.";
-    public const string TextoTimeout = "A leitura demorou demais e foi interrompida.";
-    public const string TextoPedidoInvalido = "O pedido foi recusado.";
-    public const string TextoChaveNaoInformada = "Informe a chave da API.";
-    public const string TextoUrlNaoInformada = "Informe a URL da API.";
-    public const string TextoModeloNaoInformado = "Informe o modelo.";
-    public const string TextoUrlInvalida = "A URL da API precisa ser https, sem usuário nem parâmetros.";
-    public const string TextoRespostaInvalida = "A resposta veio fora do formato esperado.";
-    public const string TextoRespostaCortada = "A resposta foi cortada por limite de tokens.";
-    public const string TextoSemRede = "Não foi possível conectar ao provedor.";
-    public const string TextoFalha = "O provedor não concluiu a leitura.";
-    public const string TextoConexaoOk = "A conexão com o provedor foi estabelecida.";
-    public const string TextoModeloSemVisao =
-        "Este modelo não lê imagens. Troque o modelo na aba Inteligência artificial.";
+    // Frases fixas da leitura, no idioma da interface (catálogo OrcaFacil.Core.Idioma).
+    // Produtor e consumidor leem a mesma propriedade, então as comparações por igualdade
+    // seguem válidas dentro de um mesmo idioma.
+    public static string TextoNaoAutorizado => Idioma.Textos.Obter("Leitura.NaoAutorizado");
+    public static string TextoSemPermissao => Idioma.Textos.Obter("Leitura.SemPermissao");
+    public static string TextoLimite => Idioma.Textos.Obter("Leitura.Limite");
+    public static string TextoSobrecarga => Idioma.Textos.Obter("Leitura.Sobrecarga");
+    public static string TextoTimeout => Idioma.Textos.Obter("Leitura.Timeout");
+    public static string TextoPedidoInvalido => Idioma.Textos.Obter("Leitura.PedidoInvalido");
+    public static string TextoChaveNaoInformada => Idioma.Textos.Obter("Leitura.ChaveNaoInformada");
+    public static string TextoUrlNaoInformada => Idioma.Textos.Obter("Leitura.UrlNaoInformada");
+    public static string TextoModeloNaoInformado => Idioma.Textos.Obter("Leitura.ModeloNaoInformado");
+    public static string TextoUrlInvalida => Idioma.Textos.Obter("Leitura.UrlInvalida");
+    public static string TextoRespostaInvalida => Idioma.Textos.Obter("Leitura.RespostaInvalida");
+    public static string TextoRespostaCortada => Idioma.Textos.Obter("Leitura.RespostaCortada");
+    public static string TextoSemRede => Idioma.Textos.Obter("Leitura.SemRede");
+    public static string TextoFalha => Idioma.Textos.Obter("Leitura.Falha");
+    public static string TextoConexaoOk => Idioma.Textos.Obter("Leitura.ConexaoOk");
+
+    /// <summary>Frase no idioma da interface; a aba se chama IA (pt) / AI (en, es).</summary>
+    public static string TextoModeloSemVisao => Idioma.Textos.Obter("Leitura.ModeloSemVisao");
 
     public bool Sucesso => Tipo == TipoResultadoMensagem.Ok;
 

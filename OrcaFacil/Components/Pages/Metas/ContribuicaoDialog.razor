@@ -1,15 +1,27 @@
+@inject IStringLocalizer<Textos> T
+
 <EditForm Model="Modelo" OnValidSubmit="Salvar">
     <DataAnnotationsValidator />
     <MudDialog>
         <DialogContent>
-            <CampoNumerico TNumber="decimal" Label="Valor da contribuição" @bind-Value="Modelo.Valor" For="@(() => Modelo.Valor)"
-                            Adornment="Adornment.Start" AdornmentText="R$" Class="mb-3" />
+            <MudText Typo="Typo.body2" Class="mb-3">@T["Meta.ValorAtual"] <strong>@ValorAtualMeta.ToString("C")</strong></MudText>
 
-            <MudCheckBox T="bool" @bind-Value="Modelo.RegistrarComoLancamento" Label="Registrar também como lançamento (despesa)" />
+            <MudToggleGroup T="bool" Value="Modelo.ModoAjuste" ValueChanged="AlternarModo" Class="mb-3" Color="Color.Primary" SelectionMode="SelectionMode.SingleSelection">
+                <MudToggleItem Value="false" Text="@T["Meta.SomarContribuicao"]" />
+                <MudToggleItem Value="true" Text="@T["Meta.DefinirTotal"]" />
+            </MudToggleGroup>
+
+            <CampoNumerico TNumber="decimal" Label="@RotuloCampo" @bind-Value="Modelo.Valor" For="@(() => Modelo.Valor)"
+                            Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mb-3" />
+
+            @if (!Modelo.ModoAjuste)
+            {
+                <MudCheckBox T="bool" @bind-Value="Modelo.RegistrarComoLancamento" Label="@T["Meta.RegistrarLancamento"]" />
+            }
         </DialogContent>
         <DialogActions>
-            <MudButton Variant="Variant.Text" OnClick="Cancelar">Cancelar</MudButton>
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit">Contribuir</MudButton>
+            <MudButton Variant="Variant.Text" OnClick="Cancelar">@T["Comum.Cancelar"]</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" ButtonType="ButtonType.Submit">@(Modelo.ModoAjuste ? T["Meta.Ajustar"].Value : T["Meta.Contribuir"].Value)</MudButton>
         </DialogActions>
     </MudDialog>
 </EditForm>
@@ -17,6 +29,17 @@
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
     [Parameter] public ContribuicaoMetaModel Modelo { get; set; } = new();
+    [Parameter] public decimal ValorAtualMeta { get; set; }
+
+    private string RotuloCampo => Modelo.ModoAjuste ? T["Meta.NovoValorTotal"].Value : T["Meta.ValorContribuicao"].Value;
+
+    private void AlternarModo(bool ajuste)
+    {
+        Modelo.ModoAjuste = ajuste;
+        Modelo.Valor = ajuste ? ValorAtualMeta : 0;
+        if (ajuste)
+            Modelo.RegistrarComoLancamento = false;
+    }
 
     private void Cancelar() => MudDialog.Cancel();
     private void Salvar() => MudDialog.Close(DialogResult.Ok(Modelo));

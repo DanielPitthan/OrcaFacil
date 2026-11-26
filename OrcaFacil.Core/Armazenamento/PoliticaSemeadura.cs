@@ -1,8 +1,6 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
-using OrcaFacil.Core.Ativos;
 using OrcaFacil.Core.Data;
-using OrcaFacil.Core.Dirpf;
 using OrcaFacil.Core.Entities;
 
 namespace OrcaFacil.Core.Armazenamento;
@@ -47,21 +45,13 @@ public static class PoliticaSemeadura
         nameof(AppDbContext.Metas),
         nameof(AppDbContext.FechamentosPeriodo),
         nameof(AppDbContext.LogsEvento),
-        nameof(AppDbContext.AtivosFinanceiros),
-        nameof(AppDbContext.OperacoesAtivo),
-        nameof(AppDbContext.Proventos),
         nameof(AppDbContext.ProdutosCesta),
         nameof(AppDbContext.LocaisCompra),
         nameof(AppDbContext.ComprasCesta),
         nameof(AppDbContext.ItensCompraCesta),
         nameof(AppDbContext.Cartoes),
         nameof(AppDbContext.RecargasCartao),
-        nameof(AppDbContext.TitulosRendaFixa),
-        nameof(AppDbContext.OperacoesRendaFixa),
-        nameof(AppDbContext.RegrasCatalogoComprovante),
-        nameof(AppDbContext.RegrasFiscais),
-        nameof(AppDbContext.CodigosDirpf),
-        nameof(AppDbContext.IrrfInformados)
+        nameof(AppDbContext.RegrasCatalogoComprovante)
     ];
 
     /// <summary>Colunas de <see cref="Transacao"/> que o backup compara com a semente. Fora Id e CriadoEm.</summary>
@@ -78,9 +68,6 @@ public static class PoliticaSemeadura
         nameof(Transacao.MembroFamiliaId),
         nameof(Transacao.TransacaoOrigemId),
         nameof(Transacao.CartaoId),
-        nameof(Transacao.OperacaoRendaFixaId),
-        nameof(Transacao.OperacaoAtivoId),
-        nameof(Transacao.ProventoId),
         nameof(Transacao.AtualizadoEm)
     ];
 
@@ -194,21 +181,6 @@ public static class PoliticaSemeadura
         if (await contexto.LogsEvento.AnyAsync(cancellationToken))
             return true;
 
-        if (await contexto.AtivosFinanceiros.AnyAsync(cancellationToken))
-            return true;
-
-        if (await contexto.OperacoesAtivo.AnyAsync(cancellationToken))
-            return true;
-
-        if (await contexto.Proventos.AnyAsync(cancellationToken))
-            return true;
-
-        if (await contexto.TitulosRendaFixa.AnyAsync(cancellationToken))
-            return true;
-
-        if (await contexto.OperacoesRendaFixa.AnyAsync(cancellationToken))
-            return true;
-
         if (await contexto.ProdutosCesta.AnyAsync(cancellationToken))
             return true;
 
@@ -227,18 +199,9 @@ public static class PoliticaSemeadura
         if (await contexto.RecargasCartao.AnyAsync(cancellationToken))
             return true;
 
-        if (await contexto.IrrfInformados.AnyAsync(cancellationToken))
-            return true;
-
-        if (await contexto.RegrasCatalogoComprovante.AnyAsync(
-                regra => regra.LimiteProdutos != RegraCatalogoComprovante.LimitePadrao,
-                cancellationToken))
-            return true;
-
-        if (await RegrasFiscaisDiferemDaSementeAsync(contexto, cancellationToken))
-            return true;
-
-        return await CodigosDirpfDiferemDaSementeAsync(contexto, cancellationToken);
+        return await contexto.RegrasCatalogoComprovante.AnyAsync(
+            regra => regra.LimiteProdutos != RegraCatalogoComprovante.LimitePadrao,
+            cancellationToken);
     }
 
     /// <summary>
@@ -293,21 +256,6 @@ public static class PoliticaSemeadura
         if (await contexto.LogsEvento.AnyAsync(cancellationToken))
             return SituacaoConteudoBanco.DadoReal;
 
-        if (await contexto.AtivosFinanceiros.AnyAsync(cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
-        if (await contexto.OperacoesAtivo.AnyAsync(cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
-        if (await contexto.Proventos.AnyAsync(cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
-        if (await contexto.TitulosRendaFixa.AnyAsync(cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
-        if (await contexto.OperacoesRendaFixa.AnyAsync(cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
         if (await contexto.ProdutosCesta.AnyAsync(cancellationToken))
             return SituacaoConteudoBanco.DadoReal;
 
@@ -326,18 +274,9 @@ public static class PoliticaSemeadura
         if (await contexto.RecargasCartao.AnyAsync(cancellationToken))
             return SituacaoConteudoBanco.DadoReal;
 
-        if (await contexto.IrrfInformados.AnyAsync(cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
         if (await contexto.RegrasCatalogoComprovante.AnyAsync(
                 regra => regra.LimiteProdutos != RegraCatalogoComprovante.LimitePadrao,
                 cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
-        if (await RegrasFiscaisDiferemDaSementeAsync(contexto, cancellationToken))
-            return SituacaoConteudoBanco.DadoReal;
-
-        if (await CodigosDirpfDiferemDaSementeAsync(contexto, cancellationToken))
             return SituacaoConteudoBanco.DadoReal;
 
         var membros = await contexto.MembrosFamilia.AsNoTracking().ToListAsync(cancellationToken);
@@ -768,60 +707,4 @@ public static class PoliticaSemeadura
 
     private static bool MesmaData(DateTime gravada, DateTime esperada)
         => gravada.Date == esperada.Date && gravada.TimeOfDay.Ticks == esperada.TimeOfDay.Ticks;
-
-    /// <summary>A semente da migration não é dado do usuário. Linha a mais ou valor diferente é.</summary>
-    private static async Task<bool> RegrasFiscaisDiferemDaSementeAsync(
-        AppDbContext contexto,
-        CancellationToken cancellationToken)
-    {
-        var gravadas = await contexto.RegrasFiscais.AsNoTracking().OrderBy(regra => regra.Id).ToListAsync(cancellationToken);
-        var esperadas = CatalogoRegrasFiscais.Linhas().OrderBy(regra => regra.Id).ToList();
-        if (gravadas.Count != esperadas.Count)
-            return true;
-
-        for (var i = 0; i < gravadas.Count; i++)
-        {
-            var gravada = gravadas[i];
-            var esperada = esperadas[i];
-            if (gravada.Id != esperada.Id
-                || !string.Equals(gravada.Codigo, esperada.Codigo, StringComparison.Ordinal)
-                || gravada.Valor != esperada.Valor
-                || gravada.VigenciaInicio.Date != esperada.VigenciaInicio.Date
-                || gravada.VigenciaFim?.Date != esperada.VigenciaFim?.Date
-                || gravada.EhSistema != esperada.EhSistema)
-                return true;
-        }
-
-        return false;
-    }
-
-    /// <summary>A semente da migration não é dado do usuário. Linha a mais ou código diferente é.</summary>
-    private static async Task<bool> CodigosDirpfDiferemDaSementeAsync(
-        AppDbContext contexto,
-        CancellationToken cancellationToken)
-    {
-        var gravadas = await contexto.CodigosDirpf.AsNoTracking().OrderBy(codigo => codigo.Id).ToListAsync(cancellationToken);
-        var esperadas = CatalogoCodigosDirpf.Linhas().OrderBy(codigo => codigo.Id).ToList();
-        if (gravadas.Count != esperadas.Count)
-            return true;
-
-        for (var i = 0; i < gravadas.Count; i++)
-        {
-            var gravada = gravadas[i];
-            var esperada = esperadas[i];
-            if (gravada.Id != esperada.Id
-                || gravada.Ficha != esperada.Ficha
-                || gravada.TipoAtivo != esperada.TipoAtivo
-                || !string.Equals(gravada.Variante, esperada.Variante, StringComparison.Ordinal)
-                || !string.Equals(gravada.Grupo, esperada.Grupo, StringComparison.Ordinal)
-                || !string.Equals(gravada.Codigo, esperada.Codigo, StringComparison.Ordinal)
-                || !string.Equals(gravada.Descricao, esperada.Descricao, StringComparison.Ordinal)
-                || gravada.VigenciaInicio.Date != esperada.VigenciaInicio.Date
-                || gravada.VigenciaFim?.Date != esperada.VigenciaFim?.Date
-                || gravada.EhSistema != esperada.EhSistema)
-                return true;
-        }
-
-        return false;
-    }
 }

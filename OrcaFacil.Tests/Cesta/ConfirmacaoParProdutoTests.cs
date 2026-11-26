@@ -143,7 +143,7 @@ public class ConfirmacaoParProdutoTests : IDisposable
 
         var formulario = previa.IniciarCadastro(linha);
         Assert.NotNull(formulario);
-        Assert.Equal("ARROZ TIPO 1", formulario.Nome);
+        Assert.Equal("ARROZ TIPO", formulario.Nome);
         Assert.Equal(0, await ContarComprasAsync());
         Assert.Equal(0, await ContarItensAsync());
     }
@@ -245,7 +245,7 @@ public class ConfirmacaoParProdutoTests : IDisposable
             _arroz,
             _feijao,
             _leite);
-        var alta = Assert.Single(previa.Linhas, linha => linha.DescricaoLida == "ARROZ TIPO 1");
+        var alta = Assert.Single(previa.Linhas, linha => linha.DescricaoLida == "ARROZ TIPO");
         var baixa = Assert.Single(previa.Linhas, linha => linha.DescricaoLida == "FEIJAO");
         var porNome = Assert.Single(previa.Linhas, linha => linha.DescricaoLida == "pacote");
 
@@ -382,8 +382,8 @@ public class ConfirmacaoParProdutoTests : IDisposable
             StringComparison.Ordinal);
         Assert.False(ComponenteSoTroca(semDesfazer));
 
-        var semBotao = item.Replace(">Trocar</button>", "<!-- >Trocar</button> -->", StringComparison.Ordinal);
-        Assert.Contains(">Trocar</button>", semBotao, StringComparison.Ordinal);
+        var semBotao = item.Replace(">@T[\"Cesta.Trocar\"]</button>", "<!-- >@T[\"Cesta.Trocar\"]</button> -->", StringComparison.Ordinal);
+        Assert.Contains(">@T[\"Cesta.Trocar\"]</button>", semBotao, StringComparison.Ordinal);
         Assert.False(ItemSoTroca(semBotao));
 
         var semAria = dialog.Replace(
@@ -673,7 +673,7 @@ public class ConfirmacaoParProdutoTests : IDisposable
             && limpo.Contains("Previa.AlternarMarcacao(linha)", StringComparison.Ordinal)
             && limpo.Contains("Previa.ConfirmarMarcados()", StringComparison.Ordinal)
             && limpo.Contains("Previa.MarcarNaoPendentes()", StringComparison.Ordinal)
-            && limpo.Contains("aria-label=\"Marcar todos os itens não pendentes\"", StringComparison.Ordinal)
+            && limpo.Contains("aria-label=\"@T[\"Cesta.MarcarTodosNaoPendentes\"]\"", StringComparison.Ordinal)
             && limpo.Contains("linha.MarcadorCasamento", StringComparison.Ordinal)
             && limpo.Contains("<ParProdutoPrevia ", StringComparison.Ordinal)
             && !limpo.Contains("PodeGravarCompra", StringComparison.Ordinal)
@@ -706,13 +706,13 @@ public class ConfirmacaoParProdutoTests : IDisposable
         if (limpo.Contains("Confianca", StringComparison.Ordinal) || limpo.Contains("confiança", StringComparison.OrdinalIgnoreCase))
             return false;
 
-        return limpo.Contains(">Trocar</button>", StringComparison.Ordinal)
-            && limpo.Contains(">Desfazer</button>", StringComparison.Ordinal)
+        return limpo.Contains(">@T[\"Cesta.Trocar\"]</button>", StringComparison.Ordinal)
+            && limpo.Contains(">@T[\"Cesta.Desfazer\"]</button>", StringComparison.Ordinal)
             && limpo.Contains("aria-expanded=\"@(_troca ? \"true\" : \"false\")\"", StringComparison.Ordinal)
             && limpo.Contains("aria-controls=\"@($\"of-par-troca-{Linha.Id}\")\"", StringComparison.Ordinal)
             && limpo.Contains("id=\"@($\"of-par-troca-{Linha.Id}\")\"", StringComparison.Ordinal)
-            && limpo.Contains("aria-label=\"@($\"Trocar {Linha.Nome}\")\"", StringComparison.Ordinal)
-            && limpo.Contains("aria-label=\"@($\"Desfazer {Linha.Nome}\")\"", StringComparison.Ordinal)
+            && limpo.Contains("aria-label=\"@T[\"Cesta.AriaTrocarProduto\", Linha.Nome]\"", StringComparison.Ordinal)
+            && limpo.Contains("aria-label=\"@T[\"Cesta.AriaDesfazerProduto\", Linha.Nome]\"", StringComparison.Ordinal)
             && limpo.Contains("class=\"of-par-opcao\"", StringComparison.Ordinal);
     }
 

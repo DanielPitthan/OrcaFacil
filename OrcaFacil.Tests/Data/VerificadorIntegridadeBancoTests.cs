@@ -27,6 +27,7 @@ public class VerificadorIntegridadeBancoTests
     private const string DirpfLciLca = "20261022145822_AddCodigosDirpfLciLca";
     private const string IndiceNomeCategoriaAtiva = "20261030143359_IndiceNomeCategoriaAtiva";
     private const string EtfRendaFixa = "20261030151500_AddCodigoEtfRendaFixaDirpf";
+    private const string RemoverAtivos = "20261120131749_RemoverAtivos";
     private const string IndiceHash = "IX_ItensLancamento_TransacaoId_HashImportacao";
 
     [Fact]
@@ -72,96 +73,18 @@ public class VerificadorIntegridadeBancoTests
         Assert.False(parcial.Integro);
         Assert.Contains("ItensLancamento", parcial.TabelasExistentes);
         Assert.Contains("Cartoes", parcial.TabelasExistentes);
-        Assert.Equal(["CodigosDirpf", "IrrfInformados", "OperacoesRendaFixa", "Proventos", "RegrasCatalogoComprovante", "RegrasFiscais", "TitulosRendaFixa"], parcial.TabelasFaltando);
+        Assert.Equal(["RegrasCatalogoComprovante"], parcial.TabelasFaltando);
+        Assert.Equal([IndiceHash], parcial.IndicesFaltando);
         Assert.Equal(
             [
-                "IX_CodigosDirpf_Ficha_TipoAtivo_Variante_VigenciaInicio",
-                "IX_IrrfInformados_MembroFamiliaId_Ano_Mes_Cesta",
-                IndiceHash,
-                "IX_OperacoesAtivo_HashImportacao",
-                "IX_OperacoesRendaFixa_HashImportacao",
-                "IX_OperacoesRendaFixa_TituloRendaFixaId",
-                "IX_Proventos_AtivoId",
-                "IX_Proventos_HashImportacao",
-                "IX_Proventos_MembroFamiliaId",
-                "IX_RegrasFiscais_Codigo_VigenciaInicio",
-                "IX_TitulosRendaFixa_Codigo_Corretora",
-                "IX_Transacoes_OperacaoAtivoId",
-                "IX_Transacoes_OperacaoRendaFixaId",
-                "IX_Transacoes_ProventoId"
-            ],
-            parcial.IndicesFaltando);
-        Assert.Equal(
-            [
-                "CodigosDirpf.Codigo",
-                "CodigosDirpf.Descricao",
-                "CodigosDirpf.EhSistema",
-                "CodigosDirpf.Ficha",
-                "CodigosDirpf.Grupo",
-                "CodigosDirpf.Id",
-                "CodigosDirpf.TipoAtivo",
-                "CodigosDirpf.Variante",
-                "CodigosDirpf.VigenciaFim",
-                "CodigosDirpf.VigenciaInicio",
-                "IrrfInformados.Ano",
-                "IrrfInformados.Cesta",
-                "IrrfInformados.Id",
-                "IrrfInformados.MembroFamiliaId",
-                "IrrfInformados.Mes",
-                "IrrfInformados.Valor",
                 "ItensLancamento.Descritivo",
                 "ItensLancamento.EhEstorno",
                 "ItensLancamento.HashImportacao",
-                "OperacoesAtivo.DataPregao",
-                "OperacoesAtivo.HashImportacao",
-                "OperacoesAtivo.Origem",
-                "OperacoesAtivo.ValorOperacao",
-                "OperacoesRendaFixa.AtualizadoEm",
-                "OperacoesRendaFixa.CriadoEm",
-                "OperacoesRendaFixa.Custos",
-                "OperacoesRendaFixa.Data",
-                "OperacoesRendaFixa.HashImportacao",
-                "OperacoesRendaFixa.Id",
-                "OperacoesRendaFixa.IrRetido",
-                "OperacoesRendaFixa.Origem",
-                "OperacoesRendaFixa.PrecoUnitario",
-                "OperacoesRendaFixa.Quantidade",
-                "OperacoesRendaFixa.Tipo",
-                "OperacoesRendaFixa.TituloRendaFixaId",
-                "OperacoesRendaFixa.Valor",
-                "Proventos.AtivoId",
-                "Proventos.AtualizadoEm",
-                "Proventos.CriadoEm",
-                "Proventos.DataPagamento",
-                "Proventos.HashImportacao",
-                "Proventos.Id",
-                "Proventos.MembroFamiliaId",
-                "Proventos.Origem",
-                "Proventos.Tipo",
-                "Proventos.ValorLiquido",
                 "RegrasCatalogoComprovante.Id",
-                "RegrasCatalogoComprovante.LimiteProdutos",
-                "RegrasFiscais.Codigo",
-                "RegrasFiscais.EhSistema",
-                "RegrasFiscais.Id",
-                "RegrasFiscais.Valor",
-                "RegrasFiscais.VigenciaFim",
-                "RegrasFiscais.VigenciaInicio",
-                "TitulosRendaFixa.AnoVencimento",
-                "TitulosRendaFixa.Ativo",
-                "TitulosRendaFixa.Codigo",
-                "TitulosRendaFixa.Corretora",
-                "TitulosRendaFixa.CriadoEm",
-                "TitulosRendaFixa.Emissor",
-                "TitulosRendaFixa.Id",
-                "TitulosRendaFixa.Nome",
-                "TitulosRendaFixa.Tipo",
-                "Transacoes.OperacaoAtivoId",
-                "Transacoes.OperacaoRendaFixaId",
-                "Transacoes.ProventoId"
+                "RegrasCatalogoComprovante.LimiteProdutos"
             ],
             parcial.ColunasFaltando);
-        Assert.Equal([Descritivo, Estorno, HashImportacao, IndiceHashImportacao, RendaFixa, RegraCatalogo, ResultadoRealizado, Provento, CodigoDirpf, VarianteFiagro, CodigoEtf, ApuracaoIr, DataPregao, IrrfInformado, DirpfRendaFixaJcp, DirpfLciLca, IndiceNomeCategoriaAtiva, EtfRendaFixa], parcial.MigrationsAusentesNoHistorico);
+        Assert.Equal([Descritivo, Estorno, HashImportacao, IndiceHashImportacao, RendaFixa, RegraCatalogo, ResultadoRealizado, Provento, CodigoDirpf, VarianteFiagro, CodigoEtf, ApuracaoIr, DataPregao, IrrfInformado, DirpfRendaFixaJcp, DirpfLciLca, IndiceNomeCategoriaAtiva, EtfRendaFixa, RemoverAtivos], parcial.MigrationsAusentesNoHistorico);
         Assert.Empty(parcial.MigrationsPelaMetade);
         Assert.DoesNotContain(Cartoes, parcial.MigrationsAusentesNoHistorico);
         Assert.Equal(antes, await FotografarAsync(ctx));
@@ -192,101 +115,23 @@ public class VerificadorIntegridadeBancoTests
         Assert.False(relatorio.Integro);
         Assert.Equal(
             [
-                "CodigosDirpf.Codigo",
-                "CodigosDirpf.Descricao",
-                "CodigosDirpf.EhSistema",
-                "CodigosDirpf.Ficha",
-                "CodigosDirpf.Grupo",
-                "CodigosDirpf.Id",
-                "CodigosDirpf.TipoAtivo",
-                "CodigosDirpf.Variante",
-                "CodigosDirpf.VigenciaFim",
-                "CodigosDirpf.VigenciaInicio",
-                "IrrfInformados.Ano",
-                "IrrfInformados.Cesta",
-                "IrrfInformados.Id",
-                "IrrfInformados.MembroFamiliaId",
-                "IrrfInformados.Mes",
-                "IrrfInformados.Valor",
                 "ItensLancamento.HashImportacao",
-                "OperacoesAtivo.DataPregao",
-                "OperacoesAtivo.HashImportacao",
-                "OperacoesAtivo.Origem",
-                "OperacoesAtivo.ValorOperacao",
-                "OperacoesRendaFixa.AtualizadoEm",
-                "OperacoesRendaFixa.CriadoEm",
-                "OperacoesRendaFixa.Custos",
-                "OperacoesRendaFixa.Data",
-                "OperacoesRendaFixa.HashImportacao",
-                "OperacoesRendaFixa.Id",
-                "OperacoesRendaFixa.IrRetido",
-                "OperacoesRendaFixa.Origem",
-                "OperacoesRendaFixa.PrecoUnitario",
-                "OperacoesRendaFixa.Quantidade",
-                "OperacoesRendaFixa.Tipo",
-                "OperacoesRendaFixa.TituloRendaFixaId",
-                "OperacoesRendaFixa.Valor",
-                "Proventos.AtivoId",
-                "Proventos.AtualizadoEm",
-                "Proventos.CriadoEm",
-                "Proventos.DataPagamento",
-                "Proventos.HashImportacao",
-                "Proventos.Id",
-                "Proventos.MembroFamiliaId",
-                "Proventos.Origem",
-                "Proventos.Tipo",
-                "Proventos.ValorLiquido",
                 "RegrasCatalogoComprovante.Id",
-                "RegrasCatalogoComprovante.LimiteProdutos",
-                "RegrasFiscais.Codigo",
-                "RegrasFiscais.EhSistema",
-                "RegrasFiscais.Id",
-                "RegrasFiscais.Valor",
-                "RegrasFiscais.VigenciaFim",
-                "RegrasFiscais.VigenciaInicio",
-                "TitulosRendaFixa.AnoVencimento",
-                "TitulosRendaFixa.Ativo",
-                "TitulosRendaFixa.Codigo",
-                "TitulosRendaFixa.Corretora",
-                "TitulosRendaFixa.CriadoEm",
-                "TitulosRendaFixa.Emissor",
-                "TitulosRendaFixa.Id",
-                "TitulosRendaFixa.Nome",
-                "TitulosRendaFixa.Tipo",
-                "Transacoes.OperacaoAtivoId",
-                "Transacoes.OperacaoRendaFixaId",
-                "Transacoes.ProventoId"
+                "RegrasCatalogoComprovante.LimiteProdutos"
             ],
             relatorio.ColunasFaltando);
         Assert.DoesNotContain("ItensLancamento.EhEstorno", relatorio.ColunasFaltando);
-        Assert.Equal(
-            [
-                "IX_CodigosDirpf_Ficha_TipoAtivo_Variante_VigenciaInicio",
-                "IX_IrrfInformados_MembroFamiliaId_Ano_Mes_Cesta",
-                IndiceHash,
-                "IX_OperacoesAtivo_HashImportacao",
-                "IX_OperacoesRendaFixa_HashImportacao",
-                "IX_OperacoesRendaFixa_TituloRendaFixaId",
-                "IX_Proventos_AtivoId",
-                "IX_Proventos_HashImportacao",
-                "IX_Proventos_MembroFamiliaId",
-                "IX_RegrasFiscais_Codigo_VigenciaInicio",
-                "IX_TitulosRendaFixa_Codigo_Corretora",
-                "IX_Transacoes_OperacaoAtivoId",
-                "IX_Transacoes_OperacaoRendaFixaId",
-                "IX_Transacoes_ProventoId"
-            ],
-            relatorio.IndicesFaltando);
-        Assert.Equal([Estorno, HashImportacao, IndiceHashImportacao, RendaFixa, RegraCatalogo, ResultadoRealizado, Provento, CodigoDirpf, VarianteFiagro, CodigoEtf, ApuracaoIr, DataPregao, IrrfInformado, DirpfRendaFixaJcp, DirpfLciLca, IndiceNomeCategoriaAtiva, EtfRendaFixa], relatorio.MigrationsAusentesNoHistorico);
+        Assert.Equal([IndiceHash], relatorio.IndicesFaltando);
+        Assert.Equal([Estorno, HashImportacao, IndiceHashImportacao, RendaFixa, RegraCatalogo, ResultadoRealizado, Provento, CodigoDirpf, VarianteFiagro, CodigoEtf, ApuracaoIr, DataPregao, IrrfInformado, DirpfRendaFixaJcp, DirpfLciLca, IndiceNomeCategoriaAtiva, EtfRendaFixa, RemoverAtivos], relatorio.MigrationsAusentesNoHistorico);
         Assert.Empty(relatorio.MigrationsPelaMetade);
-        Assert.Equal(["CodigosDirpf", "IrrfInformados", "OperacoesRendaFixa", "Proventos", "RegrasCatalogoComprovante", "RegrasFiscais", "TitulosRendaFixa"], relatorio.TabelasFaltando);
+        Assert.Equal(["RegrasCatalogoComprovante"], relatorio.TabelasFaltando);
         Assert.Contains(Estorno, relatorio.Resumo);
 
         var excecao = await Assert.ThrowsAsync<IntegridadeBancoException>(() => PreparoBanco.ExigirIntegroAsync(ctx));
         Assert.True(excecao.Resultado.ExigeRecuperacao);
         Assert.NotNull(excecao.Resultado.FalhaMigrate);
         Assert.Equal(
-            [Estorno, HashImportacao, IndiceHashImportacao, RendaFixa, RegraCatalogo, ResultadoRealizado, Provento, CodigoDirpf, VarianteFiagro, CodigoEtf, ApuracaoIr, DataPregao, IrrfInformado, DirpfRendaFixaJcp, DirpfLciLca, IndiceNomeCategoriaAtiva, EtfRendaFixa],
+            [Estorno, HashImportacao, IndiceHashImportacao, RendaFixa, RegraCatalogo, ResultadoRealizado, Provento, CodigoDirpf, VarianteFiagro, CodigoEtf, ApuracaoIr, DataPregao, IrrfInformado, DirpfRendaFixaJcp, DirpfLciLca, IndiceNomeCategoriaAtiva, EtfRendaFixa, RemoverAtivos],
             excecao.Resultado.Relatorio.MigrationsAusentesNoHistorico);
         Assert.DoesNotContain("ItensLancamento.EhEstorno", excecao.Resultado.Relatorio.ColunasFaltando);
         Assert.Contains("ItensLancamento.HashImportacao", excecao.Resultado.Relatorio.ColunasFaltando);

@@ -1,19 +1,21 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
         <MudText Typo="Typo.body2" Class="mb-3">
-            Cartão: <b>@NomeCartao</b>
+            @T["Cartao.CartaoRotulo"] <b>@NomeCartao</b>
         </MudText>
-        <MudDatePicker Label="Data da recarga" @bind-Date="_data" Class="mb-3" />
-        <CampoNumerico @ref="_valorCampo" TNumber="decimal" @bind-Value="Modelo.Valor" Label="Valor da recarga"
-                       Adornment="Adornment.Start" AdornmentText="R$" Class="mb-2" />
+        <MudDatePicker Label="@T["Cartao.DataRecarga"]" @bind-Date="_data" Class="mb-3" />
+        <CampoNumerico @ref="_valorCampo" TNumber="decimal" @bind-Value="Modelo.Valor" Label="@T["Cartao.ValorRecarga"]"
+                       Adornment="Adornment.Start" AdornmentText="@CulturaMoeda.Simbolo" Class="mb-2" />
         @if (_erro is not null)
         {
             <MudText Typo="Typo.caption" Color="Color.Error" Class="mt-2">@_erro</MudText>
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">Recarregar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">@T["Cartao.Recarregar"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -35,13 +37,13 @@
     {
         if (_data is null)
         {
-            _erro = "Informe a data da recarga.";
+            _erro = T["Cartao.DataObrigatoria"].Value;
             return;
         }
 
         if (Modelo.Valor <= 0)
         {
-            _erro = "Informe um valor maior que zero.";
+            _erro = T["Cartao.ValorMaiorQueZero"].Value;
             await _valorCampo.FocusAsync();
             return;
         }

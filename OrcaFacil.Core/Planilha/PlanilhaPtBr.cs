@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using ClosedXML.Excel;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Planilha;
 
@@ -19,7 +20,8 @@ public static class PlanilhaPtBr
 
     public const string FormatoData = "dd/MM/yyyy";
     public const string FormatoDataHora = "dd/MM/yyyy HH:mm";
-    public const string FormatoMoeda = "\"R$\" #,##0.00";
+    /// <summary>Formato de moeda com o símbolo escolhido pela pessoa (padrão R$).</summary>
+    public static string FormatoMoeda => $"\"{CulturaMoeda.Simbolo}\" #,##0.00";
 
     public const string Sim = "Sim";
     public const string Nao = "Não";
@@ -287,7 +289,7 @@ public static class PlanilhaPtBr
     private static string TextoExato(decimal valor, bool moeda)
     {
         var numero = valor.ToString("0.#############################", Cultura);
-        return moeda ? "R$ " + numero : numero;
+        return moeda ? CulturaMoeda.Simbolo + " " + numero : numero;
     }
 
     private static void ValidarNomeAba(string nome)

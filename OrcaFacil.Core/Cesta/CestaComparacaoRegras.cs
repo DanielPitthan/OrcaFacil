@@ -1,5 +1,6 @@
 using System.Globalization;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Cesta;
 
@@ -18,7 +19,7 @@ public static class CestaComparacaoRegras
             return new ComparativoCesta
             {
                 Disponivel = false,
-                Mensagem = "Registre a segunda compra para ver onde está mais barato e a economia em valor e percentual.",
+                Mensagem = Textos.Obter("Cesta.CompRegistreSegunda"),
                 Evolucao = evolucao,
                 Beneficios = beneficios
             };
@@ -92,9 +93,9 @@ public static class CestaComparacaoRegras
         {
             mensagem = diferenca switch
             {
-                < 0 => $"Neste mês a cesta custou {Moeda(Math.Abs(diferenca))} a menos que no mês anterior ({Percentual(percentual)} de economia).",
-                > 0 => $"Neste mês a cesta custou {Moeda(diferenca)} a mais que no mês anterior ({Percentual(percentual)}).",
-                _ => "Neste mês a cesta ficou no mesmo valor do mês anterior."
+                < 0 => Textos.Obter("Cesta.CompMenos", Moeda(Math.Abs(diferenca)), Percentual(percentual)),
+                > 0 => Textos.Obter("Cesta.CompMais", Moeda(diferenca), Percentual(percentual)),
+                _ => Textos.Obter("Cesta.CompIgual")
             };
         }
 
@@ -268,15 +269,15 @@ public static class CestaComparacaoRegras
             var barato = ranked[0];
             var caro = ranked[^1];
             if (barato.TotalComparavel == caro.TotalComparavel)
-                return "Os locais estão empatados no total da cesta comparável.";
+                return Textos.Obter("Cesta.CompEmpatados");
 
             var economia = caro.TotalComparavel!.Value - barato.TotalComparavel!.Value;
             var percentual = CestaDespesaRegras.AproveitamentoPercentual(caro.TotalComparavel.Value, economia);
-            return $"O {barato.Nome} está {Percentual(percentual)} mais barato que o {caro.Nome} (economia de {Moeda(economia)} na cesta comparável).";
+            return Textos.Obter("Cesta.CompMaisBaratoQue", barato.Nome, Percentual(percentual), caro.Nome, Moeda(economia));
         }
 
         if (quantidadeLocais >= 2)
-            return "Há compras em mais de um local, mas nenhum produto aparece em todos. Compare o preço de cada produto abaixo.";
+            return Textos.Obter("Cesta.CompSemComum");
 
         var local = compras.OrderBy(c => c.Data).ThenBy(c => c.Id).GroupBy(c => c.LocalId).First();
         var serie = local.OrderBy(c => c.Data).ThenBy(c => c.Id).ToList();
@@ -286,12 +287,12 @@ public static class CestaComparacaoRegras
         var totalAtual = CestaDespesaRegras.Dinheiro(atual.Itens.Sum(i => i.Preco));
         var diferenca = totalAnterior - totalAtual;
         if (diferenca == 0)
-            return $"A compra mais recente no {atual.LocalNome} ficou no mesmo valor da anterior.";
+            return Textos.Obter("Cesta.CompMesmoValor", atual.LocalNome);
 
         var pct = totalAnterior == 0 ? 0 : CestaDespesaRegras.AproveitamentoPercentual(totalAnterior, Math.Abs(diferenca));
         return diferenca > 0
-            ? $"Na compra mais recente no {atual.LocalNome}, a cesta ficou {Percentual(pct)} mais barata que a anterior (economia de {Moeda(diferenca)})."
-            : $"Na compra mais recente no {atual.LocalNome}, a cesta ficou {Percentual(pct)} mais cara que a anterior (aumento de {Moeda(Math.Abs(diferenca))}).";
+            ? Textos.Obter("Cesta.CompMaisBarata", atual.LocalNome, Percentual(pct), Moeda(diferenca))
+            : Textos.Obter("Cesta.CompMaisCara", atual.LocalNome, Percentual(pct), Moeda(Math.Abs(diferenca)));
     }
 
     private static decimal SomarMes(IReadOnlyList<CompraComparacao> compras, int mes, int ano)

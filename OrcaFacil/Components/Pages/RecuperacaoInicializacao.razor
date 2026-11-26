@@ -1,42 +1,60 @@
 @inject InicializacaoApp Inicializacao
+@inject IStringLocalizer<Textos> T
 
-<div class="of-boot">
-    <section class="of-boot-card">
-        <p class="of-boot-marca">Pro Orçamento</p>
-        @if (_falhou)
-        {
+@if (_falhou)
+{
+    <div class="of-boot">
+        <section class="of-boot-card">
+            <p class="of-boot-marca">@T["App.Nome"]</p>
             @if (_atualizacao)
             {
-                <h1>Atualize o Pro Orçamento</h1>
-                <p>
-                    Os dados neste aparelho são de uma versão mais nova do aplicativo.
-                    Atualize o Pro Orçamento para abri-los. Nenhum arquivo foi apagado e nenhum dado novo foi criado.
-                </p>
+                <h1>@(T["Boot.AtualizarTitulo", T["App.Nome"].Value])</h1>
+                <p>@(T["Boot.AtualizarDetalhe", T["App.Nome"].Value])</p>
             }
             else
             {
-                <h1>Não foi possível abrir seus dados</h1>
-                <p>
-                    O arquivo orcafacil.db continua no aparelho. Nenhum lançamento foi apagado e nenhum dado fictício foi criado.
-                </p>
+                <h1>@T["Boot.FalhaTitulo"]</h1>
+                <p>@T["Boot.FalhaDetalhe"]</p>
             }
             @if (!string.IsNullOrWhiteSpace(_passo))
             {
-                <p class="of-boot-passo">Etapa: @_passo</p>
+                <p class="of-boot-passo">@(T["Boot.Etapa", _passo])</p>
             }
-            <p class="of-boot-detalhe" role="alert">@(_resumo ?? "Erro sem mensagem.")</p>
-            <p class="of-boot-log">O erro completo foi gravado na pasta de logs do aplicativo.</p>
+            <p class="of-boot-detalhe" role="alert">@(_resumo ?? T["Boot.ErroSemMensagem"].Value)</p>
+            <p class="of-boot-log">@T["Boot.LogGravado"]</p>
             <button type="button" disabled="@_tentando" @onclick="TentarNovamenteAsync">
-                @(_tentando ? "Tentando de novo…" : "Tentar novamente")
+                @(_tentando ? T["Boot.TentandoNovamente"].Value : T["Boot.TentarNovamente"].Value)
             </button>
-        }
-        else
-        {
-            <h1 role="status">Preparando o Pro Orçamento…</h1>
-            <p>Estamos organizando seus lançamentos. Seus dados permanecem no aparelho.</p>
-        }
-    </section>
-</div>
+        </section>
+    </div>
+}
+else
+{
+    <div class="of-splash" role="status" aria-live="polite">
+        <div class="of-splash-ceu" aria-hidden="true">
+            <span class="of-splash-orbe of-splash-orbe-a"></span>
+            <span class="of-splash-orbe of-splash-orbe-b"></span>
+            <span class="of-splash-horizonte"></span>
+        </div>
+
+        <div class="of-splash-centro">
+            <div class="of-splash-anel" aria-hidden="true">
+                <svg viewBox="0 0 120 120" focusable="false">
+                    <circle class="of-splash-anel-trilha" cx="60" cy="60" r="46" />
+                    <circle class="of-splash-anel-arco" cx="60" cy="60" r="46" />
+                    <circle class="of-splash-anel-arco-b" cx="60" cy="60" r="46" />
+                    <circle class="of-splash-anel-nucleo" cx="60" cy="60" r="18" />
+                </svg>
+            </div>
+
+            <p class="of-splash-nome">@T["App.Nome"]</p>
+            <p class="of-splash-slogan">@T["App.Slogan"]</p>
+            <p class="of-splash-status">@(T["Boot.Preparando", T["App.Nome"].Value])</p>
+            <p class="of-splash-detalhe">@T["Boot.PreparandoDetalhe"]</p>
+            <div class="of-splash-barra" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+}
 
 @code {
     private bool _falhou;

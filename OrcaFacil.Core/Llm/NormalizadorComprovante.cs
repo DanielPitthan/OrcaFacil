@@ -141,8 +141,8 @@ public static class NormalizadorComprovante
         CatalogoNomes catalogo,
         IReadOnlyList<ProdutoCesta> produtos)
     {
-        var descricao = (item.DescricaoLida ?? string.Empty).Trim();
-        var produto = (item.Produto ?? string.Empty).Trim();
+        var descricao = LimpezaDescricaoCupom.Limpar(item.DescricaoLida);
+        var produto = LimpezaDescricaoCupom.Limpar(item.Produto);
         // O preço da linha já vem com o desconto aplicado.
         var preco = CestaDespesaRegras.Dinheiro(item.Preco);
         var precoInvalido = preco <= 0;

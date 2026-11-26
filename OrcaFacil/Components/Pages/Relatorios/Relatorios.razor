@@ -2,30 +2,31 @@
 @inject IRelatorioService RelatorioService
 @inject ICategoriaService CategoriaService
 @inject ICsvExportService CsvExportService
+@inject IStringLocalizer<Textos> T
 @inject ISnackbar Snackbar
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Relatórios</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Menu.Relatorios"]</b></MudText>
     </div>
 </div>
 
-<MudPaper Class="pa-4 mb-4" Elevation="2">
+<MudPaper Class="pa-4 mb-4" Elevation="2" data-tour="rel-filtros">
     <MudGrid>
         <MudItem xs="6" sm="3">
-            <MudDatePicker Label="Início" @bind-Date="_inicio" />
+            <MudDatePicker Label="@T["Rel.Inicio"]" @bind-Date="_inicio" />
         </MudItem>
         <MudItem xs="6" sm="3">
-            <MudDatePicker Label="Fim" @bind-Date="_fim" />
+            <MudDatePicker Label="@T["Rel.Fim"]" @bind-Date="_fim" />
         </MudItem>
         <MudItem xs="6" sm="3">
-            <MudSelect T="TipoTransacao?" @bind-Value="_tipo" Label="Tipo" Clearable="true">
-                <MudSelectItem T="TipoTransacao?" Value="TipoTransacao.Receita">Receita</MudSelectItem>
-                <MudSelectItem T="TipoTransacao?" Value="TipoTransacao.Despesa">Despesa</MudSelectItem>
+            <MudSelect T="TipoTransacao?" @bind-Value="_tipo" Label="@T["Rel.Tipo"]" Clearable="true">
+                <MudSelectItem T="TipoTransacao?" Value="TipoTransacao.Receita">@T["Rel.Receita"]</MudSelectItem>
+                <MudSelectItem T="TipoTransacao?" Value="TipoTransacao.Despesa">@T["Rel.Despesa"]</MudSelectItem>
             </MudSelect>
         </MudItem>
         <MudItem xs="6" sm="3">
-            <MudSelect T="int?" @bind-Value="_categoriaId" Label="Categoria" Clearable="true">
+            <MudSelect T="int?" @bind-Value="_categoriaId" Label="@T["Rel.Categoria"]" Clearable="true">
                 @foreach (var categoria in _categorias)
                 {
                     <MudSelectItem T="int?" Value="categoria.Id">@categoria.Icone @categoria.Nome</MudSelectItem>
@@ -34,29 +35,30 @@
         </MudItem>
     </MudGrid>
     <div class="d-flex ga-2 mt-3">
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="GerarAsync">Gerar relatório</MudButton>
-        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.FileDownload" OnClick="ExportarCsvAsync" Disabled="@(_resultado is null)">Exportar CSV</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="GerarAsync">@T["Rel.Gerar"]</MudButton>
+        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.FileDownload" OnClick="ExportarCsvAsync" Disabled="@(_resultado is null)">@T["Rel.ExportarCsv"]</MudButton>
     </div>
 </MudPaper>
 
 @if (_resultado is not null)
 {
+    <div data-tour="rel-resultado">
     <MudGrid Class="mb-4">
         <MudItem xs="4">
             <MudPaper Class="pa-3" Elevation="1">
-                <MudText Typo="Typo.caption">Receitas</MudText>
+                <MudText Typo="Typo.caption">@T["Rel.Receitas"]</MudText>
                 <MudText Typo="Typo.h6" Class="of-currency-receita">@_resultado.TotalReceitas.ToString("C")</MudText>
             </MudPaper>
         </MudItem>
         <MudItem xs="4">
             <MudPaper Class="pa-3" Elevation="1">
-                <MudText Typo="Typo.caption">Despesas</MudText>
+                <MudText Typo="Typo.caption">@T["Rel.Despesas"]</MudText>
                 <MudText Typo="Typo.h6" Class="of-currency-despesa">@_resultado.TotalDespesas.ToString("C")</MudText>
             </MudPaper>
         </MudItem>
         <MudItem xs="4">
             <MudPaper Class="pa-3" Elevation="1">
-                <MudText Typo="Typo.caption">Saldo</MudText>
+                <MudText Typo="Typo.caption">@T["Rel.Saldo"]</MudText>
                 <MudText Typo="Typo.h6">@_resultado.Saldo.ToString("C")</MudText>
             </MudPaper>
         </MudItem>
@@ -64,17 +66,17 @@
 
     @if (_resultado.Transacoes.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Filled.Assessment" Mensagem="Nenhum lançamento no período selecionado" />
+        <EmptyState Icon="@Icons.Material.Filled.Assessment" Mensagem="@T["Rel.Vazio"]" />
     }
     else
     {
         <MudSimpleTable Dense="true" Hover="true">
             <thead>
                 <tr>
-                    <th>Data</th>
-                    <th>Descrição</th>
-                    <th>Categoria</th>
-                    <th class="text-right">Valor</th>
+                    <th>@T["Rel.Data"]</th>
+                    <th>@T["Rel.Descricao"]</th>
+                    <th>@T["Rel.Categoria"]</th>
+                    <th class="text-right">@T["Rel.Valor"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -90,6 +92,7 @@
             </tbody>
         </MudSimpleTable>
     }
+    </div>
 }
 
 @code {
@@ -129,7 +132,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Falha ao exportar: {ex.Message}", Severity.Error);
+            Snackbar.Add(T["Rel.FalhaExportar", Textos.TraduzirExcecao(ex.Message)].Value, Severity.Error);
         }
     }
 }

@@ -41,7 +41,8 @@ public static class PedidoMensagem
     public const string Sistema =
         "Você lê a foto de um comprovante de compra e registra apenas o que está visível, " +
         "pela ferramenta registrar_comprovante. Não invente loja, data, itens ou preços. " +
-        "descricao_lida é o texto cru da linha. produto fica vazio e reconhecido fica falso " +
+        "descricao_lida é o texto da linha sem códigos numéricos do cupom (código de barras, " +
+        "número do item) e sem sufixos fiscais como T18,00%. produto fica vazio e reconhecido fica falso " +
         "quando o produto não for reconhecível. preco é o total da linha em reais, já com o " +
         "desconto aplicado. quantidade e unidade são só apoio e não substituem o preço. " +
         "data, se aparecer, usa yyyy-MM-dd. Se o comprovante não puder ser lido, legivel " +
@@ -87,7 +88,7 @@ public static class PedidoMensagem
                 "properties": {
                   "descricao_lida": {
                     "type": "string",
-                    "description": "Texto cru da linha, como impresso."
+                    "description": "Texto da linha sem códigos numéricos do cupom nem sufixos fiscais."
                   },
                   "produto": {
                     "type": "string",

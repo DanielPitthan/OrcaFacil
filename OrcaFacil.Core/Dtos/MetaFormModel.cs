@@ -23,7 +23,13 @@ public class MetaFormModel
 
 public class ContribuicaoMetaModel
 {
-    [Range(0.01, 1_000_000_000, ErrorMessage = "Informe um valor maior que zero")]
+    /// <summary>
+    /// Quando true, <see cref="Valor"/> é o valor total desejado da meta (ajuste direto,
+    /// sem lançamento). Quando false, <see cref="Valor"/> é somado ao acumulado.
+    /// </summary>
+    public bool ModoAjuste { get; set; }
+
+    [Range(0, 1_000_000_000, ErrorMessage = "Informe um valor igual ou maior que zero")]
     public decimal Valor { get; set; }
 
     public bool RegistrarComoLancamento { get; set; }

@@ -2,22 +2,23 @@
 @inject ICartaoService CartaoService
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Cartões</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Menu.Cartoes"]</b></MudText>
     </div>
 </div>
 
-<div class="pro-fab-spacer pa-2">
+<div class="pro-fab-spacer pa-2" data-tour="cartoes-lista">
     @if (_carregando)
     {
         <MudProgressCircular Indeterminate="true" />
     }
     else if (_cartoes.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Filled.CreditCard" Mensagem="Nenhum cartão cadastrado"
-                    Subtitulo="Cadastre cartões de crédito e de benefício para usar nos lançamentos e na cesta básica" />
+        <EmptyState Icon="@Icons.Material.Filled.CreditCard" Mensagem="@T["Cartao.Vazio"]"
+                    Subtitulo="@T["Cartao.VazioDica"]" />
     }
     else
     {
@@ -30,11 +31,11 @@
                             <MudText Typo="Typo.subtitle1"><b>@cartao.Nome</b></MudText>
                             @if (!cartao.Ativo)
                             {
-                                <MudChip T="string" Size="Size.Small" Color="Color.Default">Inativo</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Default">@T["Cartao.Inativo"]</MudChip>
                             }
                         </div>
                         <MudText Typo="Typo.caption" Color="Color.Secondary">
-                            @cartao.Bandeira · Final @cartao.UltimosDigitos · @(cartao.Tipo == TipoCartao.Credito ? "Crédito" : cartao.TipoBeneficio?.Rotulo() ?? "Benefício")
+                            @cartao.Bandeira · @T["Cartao.Final"] @cartao.UltimosDigitos · @(cartao.Tipo == TipoCartao.Credito ? T["Cartao.CreditoCurto"].Value : cartao.TipoBeneficio?.Rotulo() ?? T["Cartao.BeneficioCurto"].Value)
                         </MudText>
                     </div>
                     <div class="d-flex align-center">
@@ -43,12 +44,12 @@
                             <MudButton Variant="Variant.Outlined" Color="Color.Success" Size="Size.Small" Class="mr-1"
                                        StartIcon="@Icons.Material.Filled.AddCard"
                                        OnClick="@(() => RecarregarAsync(cartao))">
-                                Recarregar
+                                @T["Cartao.Recarregar"]
                             </MudButton>
                         }
-                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small" aria-label="Editar cartão"
+                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small" aria-label="@T["Cartao.Editar"]"
                                        OnClick="@(() => EditarCartaoAsync(cartao))" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" aria-label="Excluir cartão"
+                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" aria-label="@T["Cartao.ExcluirAria"]"
                                        OnClick="@(() => ExcluirOuInativarCartaoAsync(cartao))" />
                     </div>
                 </div>
@@ -59,7 +60,7 @@
                     var recargas = _recargas.GetValueOrDefault(cartao.Id) ?? new List<RecargaCartao>();
                     <MudDivider Class="my-2" />
                     <div class="d-flex justify-space-between align-center">
-                        <MudText Typo="Typo.body2">Saldo disponível</MudText>
+                        <MudText Typo="Typo.body2">@T["Cartao.SaldoDisponivel"]</MudText>
                         <MudText Typo="Typo.subtitle2" Color="@(saldo > 0 ? Color.Success : Color.Secondary)">
                             <b>@saldo.ToString("C")</b>
                         </MudText>
@@ -67,7 +68,7 @@
 
                     @if (recargas.Count > 0)
                     {
-                        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2 d-block">Recargas</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2 d-block">@T["Cartao.Recargas"]</MudText>
                         @foreach (var recarga in recargas)
                         {
                             <div class="d-flex justify-space-between align-center">
@@ -75,7 +76,7 @@
                                 <div class="d-flex align-center">
                                     <MudText Typo="Typo.body2">@recarga.Valor.ToString("C")</MudText>
                                     <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Error" Size="Size.Small"
-                                                   aria-label="Excluir recarga"
+                                                   aria-label="@T["Cartao.ExcluirRecargaAria"]"
                                                    OnClick="@(() => ExcluirRecargaAsync(recarga))" />
                                 </div>
                             </div>
@@ -87,8 +88,8 @@
     }
 </div>
 
-<div class="pro-fab-single">
-    <MudFab Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Add" OnClick="NovoCartaoAsync" aria-label="Novo cartão" />
+<div class="pro-fab-single" data-tour="cartoes-novo">
+    <MudFab Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Add" OnClick="NovoCartaoAsync" aria-label="@T["Cartao.Novo"]" />
 </div>
 
 @code {
@@ -115,9 +116,9 @@
         _carregando = false;
     }
 
-    private Task NovoCartaoAsync() => SalvarCartaoAsync("Novo cartão", new CartaoFormModel());
+    private Task NovoCartaoAsync() => SalvarCartaoAsync(T["Cartao.Novo"].Value, new CartaoFormModel());
 
-    private Task EditarCartaoAsync(Cartao cartao) => SalvarCartaoAsync("Editar cartão", new CartaoFormModel
+    private Task EditarCartaoAsync(Cartao cartao) => SalvarCartaoAsync(T["Cartao.Editar"].Value, new CartaoFormModel
     {
         Id = cartao.Id,
         Nome = cartao.Nome,
@@ -140,12 +141,12 @@
         try
         {
             await CartaoService.SalvarAsync(salvo);
-            Snackbar.Add(modelo.Id is null ? "Cartão cadastrado" : "Cartão atualizado", Severity.Success);
+            Snackbar.Add(modelo.Id is null ? T["Cartao.Cadastrado"].Value : T["Cartao.Atualizado"].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
@@ -154,7 +155,7 @@
         try
         {
             await CartaoService.ExcluirAsync(cartao.Id);
-            Snackbar.Add("Cartão excluído", Severity.Success);
+            Snackbar.Add(T["Cartao.Excluido"].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
@@ -162,19 +163,19 @@
             if (cartao.Ativo)
             {
                 var inativar = await DialogService.ShowMessageBoxAsync(
-                    "Inativar cartão",
-                    $"{ex.Message} Deseja inativar {cartao.Nome}?",
-                    yesText: "Inativar", cancelText: "Cancelar");
+                    T["Cartao.InativarTitulo"].Value,
+                    $"{Textos.TraduzirExcecao(ex.Message)} {T["Cartao.DesejaInativar", cartao.Nome].Value}",
+                    yesText: T["Cartao.Inativar"].Value, cancelText: T["Comum.Cancelar"].Value);
                 if (inativar == true)
                 {
                     await CartaoService.InativarAsync(cartao.Id);
-                    Snackbar.Add("Cartão inativado", Severity.Info);
+                    Snackbar.Add(T["Cartao.Inativado"].Value, Severity.Info);
                     await CarregarAsync();
                 }
             }
             else
             {
-                Snackbar.Add(ex.Message, Severity.Warning);
+                Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
             }
         }
     }
@@ -188,7 +189,7 @@
             { x => x.NomeCartao, cartao.Rotulo }
         };
         var opcoes = new DialogOptions { MaxWidth = MaxWidth.ExtraSmall, FullWidth = true, CloseButton = true };
-        var dialog = await DialogService.ShowAsync<RecargaCartaoDialog>("Recarregar benefício", parametros, opcoes);
+        var dialog = await DialogService.ShowAsync<RecargaCartaoDialog>(T["Cartao.RecarregarTitulo"].Value, parametros, opcoes);
         var resultado = await dialog.Result;
         if (resultado is not { Canceled: false, Data: RecargaCartaoFormModel salvo })
             return;
@@ -196,12 +197,12 @@
         try
         {
             await CartaoService.RecarregarAsync(salvo);
-            Snackbar.Add("Recarga registrada", Severity.Success);
+            Snackbar.Add(T["Cartao.RecargaRegistrada"].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 
@@ -210,12 +211,12 @@
         try
         {
             await CartaoService.ExcluirRecargaAsync(recarga.Id);
-            Snackbar.Add("Recarga excluída", Severity.Success);
+            Snackbar.Add(T["Cartao.RecargaExcluida"].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
     }
 }

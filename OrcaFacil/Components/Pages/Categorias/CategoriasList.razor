@@ -2,20 +2,22 @@
 @inject ICategoriaService CategoriaService
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Categorias</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Menu.Categorias"]</b></MudText>
     </div>
 </div>
 
+<div data-tour="categorias-lista">
 @if (_carregando)
 {
     <MudProgressCircular Indeterminate="true" />
 }
 else if (_categorias.Count == 0)
 {
-    <EmptyState Icon="@Icons.Material.Filled.Category" Mensagem="Nenhuma categoria cadastrada" Subtitulo="Use o botão + para criar uma categoria" />
+    <EmptyState Icon="@Icons.Material.Filled.Category" Mensagem="@T["Categ.Vazio"]" Subtitulo="@T["Categ.VazioDica"]" />
 }
 else
 {
@@ -29,17 +31,18 @@ else
                         <MudText Typo="Typo.caption" Color="Color.Secondary">@categoria.TipoPadrao</MudText>
                     </div>
                     <div>
-                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small" aria-label="Editar categoria" OnClick="@(() => EditarAsync(categoria))" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" aria-label="Remover categoria" OnClick="@(() => RemoverAsync(categoria.Id))" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small" aria-label="@T["Categ.Editar"]" OnClick="@(() => EditarAsync(categoria))" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" aria-label="@T["Categ.Remover"]" OnClick="@(() => RemoverAsync(categoria.Id))" />
                     </div>
                 </MudPaper>
             </MudItem>
         }
     </MudGrid>
 }
+</div>
 
-<div class="pro-fab-single">
-    <MudFab Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Add" OnClick="AbrirNovaAsync" aria-label="Nova categoria" />
+<div class="pro-fab-single" data-tour="categorias-nova">
+    <MudFab Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Add" OnClick="AbrirNovaAsync" aria-label="@T["Categ.Nova"]" />
 </div>
 
 @code {
@@ -58,7 +61,7 @@ else
     private async Task AbrirNovaAsync()
     {
         var parametros = new DialogParameters<CategoriaForm> { { x => x.Modelo, new CategoriaFormModel() } };
-        var dialog = await DialogService.ShowAsync<CategoriaForm>("Nova categoria", parametros);
+        var dialog = await DialogService.ShowAsync<CategoriaForm>(T["Categ.Nova"].Value, parametros);
         var resultado = await dialog.Result;
 
         if (resultado is { Canceled: false, Data: CategoriaFormModel modelo })
@@ -66,12 +69,12 @@ else
             try
             {
                 await CategoriaService.CriarAsync(modelo);
-                Snackbar.Add("Categoria criada", Severity.Success);
+                Snackbar.Add(T["Categ.Criada"].Value, Severity.Success);
                 await CarregarAsync();
             }
             catch (InvalidOperationException ex)
             {
-                Snackbar.Add(ex.Message, Severity.Error);
+                Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Error);
             }
         }
     }
@@ -89,7 +92,7 @@ else
         };
 
         var parametros = new DialogParameters<CategoriaForm> { { x => x.Modelo, modelo } };
-        var dialog = await DialogService.ShowAsync<CategoriaForm>("Editar categoria", parametros);
+        var dialog = await DialogService.ShowAsync<CategoriaForm>(T["Categ.Editar"].Value, parametros);
         var resultado = await dialog.Result;
 
         if (resultado is { Canceled: false, Data: CategoriaFormModel modeloAtualizado })
@@ -97,12 +100,12 @@ else
             try
             {
                 await CategoriaService.AtualizarAsync(categoria.Id, modeloAtualizado);
-                Snackbar.Add("Categoria atualizada", Severity.Success);
+                Snackbar.Add(T["Categ.Atualizada"].Value, Severity.Success);
                 await CarregarAsync();
             }
             catch (InvalidOperationException ex)
             {
-                Snackbar.Add(ex.Message, Severity.Error);
+                Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Error);
             }
         }
     }
@@ -110,7 +113,7 @@ else
     private async Task RemoverAsync(int id)
     {
         var confirmado = await DialogService.ShowMessageBoxAsync(
-            "Remover categoria", "Categorias em uso ou padrão do sistema serão apenas desativadas.", yesText: "Remover", cancelText: "Cancelar");
+            T["Categ.Remover"].Value, T["Categ.RemoverAviso"].Value, yesText: T["Categ.RemoverBotao"].Value, cancelText: T["Comum.Cancelar"].Value);
 
         if (confirmado != true)
             return;
@@ -118,12 +121,12 @@ else
         try
         {
             await CategoriaService.RemoverAsync(id);
-            Snackbar.Add("Categoria removida/desativada", Severity.Success);
+            Snackbar.Add(T["Categ.RemovidaDesativada"].Value, Severity.Success);
             await CarregarAsync();
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Error);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Error);
         }
     }
 }

@@ -1,25 +1,27 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
-        <MudText Typo="Typo.body2" Class="mb-2">Selecione o que deseja apagar:</MudText>
+        <MudText Typo="Typo.body2" Class="mb-2">@T["Armaz.LimpezaSelecione"]</MudText>
 
-        <MudCheckBox T="bool" @bind-Value="_lancamentos" Disabled="_tudo" Label="Lançamentos (inclui fechamentos de mês)" Dense="true" />
-        <MudCheckBox T="bool" @bind-Value="_orcamentos" Disabled="_tudo" Label="Orçamento mensal" Dense="true" />
-        <MudCheckBox T="bool" @bind-Value="_metas" Disabled="_tudo" Label="Metas de economia" Dense="true" />
-        <MudCheckBox T="bool" @bind-Value="_tudo" Color="Color.Error" Label="Tudo (zera a aplicação)" Dense="true" />
+        <MudCheckBox T="bool" @bind-Value="_lancamentos" Disabled="_tudo" Label="@T["Armaz.LimpezaLancamentos"]" Dense="true" />
+        <MudCheckBox T="bool" @bind-Value="_orcamentos" Disabled="_tudo" Label="@T["Armaz.LimpezaOrcamento"]" Dense="true" />
+        <MudCheckBox T="bool" @bind-Value="_metas" Disabled="_tudo" Label="@T["Armaz.LimpezaMetas"]" Dense="true" />
+        <MudCheckBox T="bool" @bind-Value="_tudo" Color="Color.Error" Label="@T["Armaz.LimpezaTudo"]" Dense="true" />
 
         @if (_tudo)
         {
             <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">
-                Todos os dados, categorias personalizadas, perfil, foto, logs e as demais configurações serão apagados. O tema (Claro, Escuro ou Automático) permanece.
+                @T["Armaz.LimpezaAviso"]
             </MudAlert>
         }
 
         <MudTextField T="string" @bind-Value="_confirmacao" Immediate="true" Class="mt-3"
-                      Label="Digite LIMPAR para confirmar" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                      Label="@T["Armaz.LimpezaConfirme"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Color="Color.Error" Variant="Variant.Filled" Disabled="!PodeConfirmar" OnClick="Confirmar">Apagar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Color="Color.Error" Variant="Variant.Filled" Disabled="!PodeConfirmar" OnClick="Confirmar">@T["Armaz.LimpezaApagar"]</MudButton>
     </DialogActions>
 </MudDialog>
 

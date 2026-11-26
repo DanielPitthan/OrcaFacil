@@ -2,7 +2,12 @@
 @implements IDisposable
 @inject CascoNavegacao Casco
 @inject ITemaAppService TemaApp
+@inject IIdiomaAppService IdiomaApp
+@inject IMoedaAppService MoedaApp
+@inject IStringLocalizer<Textos> T
 @inject IJSRuntime Js
+@inject NavigationManager Navigation
+@inject TutorialSessao Tutorial
 
 @* false: o padrão do MudBlazor observa o WebView e troca a paleta mesmo com Claro ou Escuro forçado. *@
 <MudThemeProvider Theme="_theme" IsDarkMode="_isDarkMode" ObserveSystemDarkModeChange="false" />
@@ -18,8 +23,8 @@
         }
         else
         {
-            <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" aria-label="Abrir menu" OnClick="@(() => _drawerOpen = !_drawerOpen)" />
-            <MudText Typo="Typo.h6" Class="ml-2">Pro Orçamento</MudText>
+            <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" aria-label="@T["Comum.AbrirMenu"]" data-tour="menu" OnClick="@(() => _drawerOpen = !_drawerOpen)" />
+            <MudText Typo="Typo.h6" Class="ml-2">@T["App.Nome"]</MudText>
             <MudSpacer />
         }
     </MudAppBar>
@@ -31,13 +36,23 @@
 
     <MudMainContent>
         <MudContainer MaxWidth="MaxWidth.Large" Class="pa-4">
-            @Body
+            @* A @key recria a página aberta quando idioma ou moeda mudam: o @Body não
+               tem parâmetros, então um StateHasChanged sozinho não a redesenha. *@
+            <div @key="_versaoInterface">
+                @Body
+            </div>
         </MudContainer>
     </MudMainContent>
 </MudLayout>
 
+<TutorialOverlay @ref="_tutorial" />
+
 @code {
     private bool _drawerOpen = true;
+    private bool _tutorialControlaMenu;
+    private bool _drawerAntesTutorial = true;
+    private TutorialOverlay? _tutorial;
+    private int _versaoInterface;
     private bool _isDarkMode;
     private string _classeCss = MapeamentoTema.ClasseClaro;
     private string? _classeAplicada;
@@ -47,6 +62,12 @@
     {
         Casco.Alterado += OnCascoAlterado;
         Casco.AlternarMenu += OnAlternarMenu;
+        IdiomaApp.Alterado += OnInterfaceAlterada;
+        MoedaApp.Alterado += OnInterfaceAlterada;
+        Navigation.LocationChanged += OnNavegou;
+        Tutorial.ReinicioSolicitado += OnReinicioTutorial;
+        Tutorial.MenuSolicitado += OnMenuTutorial;
+        Tutorial.Encerrado += OnTutorialEncerrado;
 
         // UserAppTheme dispara RequestedThemeChanged na hora, no mesmo call stack.
         // Aplica e lê o tema efetivo antes de assinar: senão o StateHasChanged do
@@ -84,6 +105,44 @@
         catch (JSDisconnectedException)
         {
         }
+
+        if (firstRender)
+            await ConsiderarTutorialAsync();
+    }
+
+    private void OnNavegou(object? sender, LocationChangedEventArgs e) =>
+        _ = InvokeAsync(ConsiderarTutorialAsync);
+
+    private void OnReinicioTutorial() =>
+        _ = InvokeAsync(ConsiderarTutorialAsync);
+
+    private Task ConsiderarTutorialAsync() =>
+        _tutorial is null ? Task.CompletedTask : _tutorial.ConsiderarAsync();
+
+    private Task<bool> OnMenuTutorial(bool aberto)
+    {
+        if (!_tutorialControlaMenu)
+        {
+            _drawerAntesTutorial = _drawerOpen;
+            _tutorialControlaMenu = true;
+        }
+
+        if (_drawerOpen == aberto)
+            return Task.FromResult(false);
+
+        _drawerOpen = aberto;
+        _ = InvokeAsync(StateHasChanged);
+        return Task.FromResult(true);
+    }
+
+    private void OnTutorialEncerrado()
+    {
+        if (!_tutorialControlaMenu)
+            return;
+
+        _drawerOpen = _drawerAntesTutorial;
+        _tutorialControlaMenu = false;
+        _ = InvokeAsync(StateHasChanged);
     }
 
     /// <returns>true quando o claro/escuro efetivo mudou.</returns>
@@ -110,6 +169,12 @@
 
     private void OnCascoAlterado() => _ = InvokeAsync(StateHasChanged);
 
+    private void OnInterfaceAlterada()
+    {
+        _versaoInterface++;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
     private void OnAlternarMenu()
     {
         _drawerOpen = !_drawerOpen;
@@ -120,6 +185,12 @@
     {
         Casco.Alterado -= OnCascoAlterado;
         Casco.AlternarMenu -= OnAlternarMenu;
+        IdiomaApp.Alterado -= OnInterfaceAlterada;
+        MoedaApp.Alterado -= OnInterfaceAlterada;
+        Navigation.LocationChanged -= OnNavegou;
+        Tutorial.ReinicioSolicitado -= OnReinicioTutorial;
+        Tutorial.MenuSolicitado -= OnMenuTutorial;
+        Tutorial.Encerrado -= OnTutorialEncerrado;
         if (Application.Current is not null)
             Application.Current.RequestedThemeChanged -= OnRequestedThemeChanged;
     }

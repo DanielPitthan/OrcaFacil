@@ -39,18 +39,6 @@ public class Transacao
     public int? CartaoId { get; set; }
     public Cartao? Cartao { get; set; }
 
-    /// <summary>Lançamento gerado por um resgate de renda fixa. Nulo nos demais.</summary>
-    public int? OperacaoRendaFixaId { get; set; }
-    public OperacaoRendaFixa? OperacaoRendaFixa { get; set; }
-
-    /// <summary>Lançamento gerado pela venda de um ativo. Nulo nos demais.</summary>
-    public int? OperacaoAtivoId { get; set; }
-    public OperacaoAtivo? OperacaoAtivo { get; set; }
-
-    /// <summary>Lançamento gerado por um provento. Nulo nos demais.</summary>
-    public int? ProventoId { get; set; }
-    public Provento? Provento { get; set; }
-
     public ICollection<ItemLancamento> Itens { get; set; } = new List<ItemLancamento>();
 
     public DateTime CriadoEm { get; set; } = DateTime.UtcNow;

@@ -33,20 +33,6 @@ public class ItemListMenuOpcionalTests
         }
     }
 
-    [Fact]
-    public void LinkDoExtratoFicaSoNoPainelDeAtivos()
-    {
-        var raiz = EncontrarRaiz();
-        var ativos = File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Pages", "Ativos", "AtivosList.razor"));
-        var menu = File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Layout", "NavMenu.razor"));
-        var layout = File.ReadAllText(Path.Combine(raiz, "OrcaFacil", "Components", "Layout", "MainLayout.razor"));
-
-        Assert.Contains("@page \"/ativos/painel\"", ativos, StringComparison.Ordinal);
-        Assert.Contains("Href=\"/ativos/importar-b3\"", ativos, StringComparison.Ordinal);
-        Assert.DoesNotContain("importar-b3", menu, StringComparison.Ordinal);
-        Assert.DoesNotContain("importar-b3", layout, StringComparison.Ordinal);
-    }
-
     private static string EncontrarRaiz()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

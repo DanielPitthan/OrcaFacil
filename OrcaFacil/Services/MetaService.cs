@@ -1,4 +1,4 @@
-﻿using OrcaFacil.Core.Dtos;
+using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
 using OrcaFacil.Core.Repositories;
@@ -67,6 +67,20 @@ public class MetaService : IMetaService
     {
         var meta = await _metaRepository.GetByIdAsync(metaId)
             ?? throw new InvalidOperationException("Meta não encontrada.");
+
+        if (dto.ModoAjuste)
+        {
+            if (dto.Valor < 0)
+                throw new InvalidOperationException("O valor total da meta não pode ser negativo.");
+
+            meta.ValorAtual = dto.Valor;
+            meta.Concluida = meta.ValorAtual >= meta.ValorAlvo;
+            await _metaRepository.UpdateAsync(meta);
+            return;
+        }
+
+        if (dto.Valor <= 0)
+            throw new InvalidOperationException("O valor da contribuição precisa ser maior que zero.");
 
         // O lançamento vem primeiro: se o mês estiver fechado, a meta não é alterada.
         if (dto.RegistrarComoLancamento)

@@ -85,46 +85,7 @@ public class ManutencaoDadosRepositoryTests : IDisposable
 
         await using var ctx = _factory.CreateDbContext();
         Assert.Empty(ctx.MembrosFamilia);
-        Assert.Empty(ctx.AtivosFinanceiros);
-        Assert.Empty(ctx.OperacoesAtivo);
-    }
-
-    [Fact]
-    public async Task LimparAsync_Tudo_RemoveAtivosEOperacoes()
-    {
-        await PopularAsync();
-        await using (var ctx = _factory.CreateDbContext())
-        {
-            var membro = ctx.MembrosFamilia.Single();
-            var ativo = new AtivoFinanceiro { Ticker = "PETR4", Nome = "Petrobras", Tipo = TipoAtivo.Acao };
-            ctx.AtivosFinanceiros.Add(ativo);
-            await ctx.SaveChangesAsync();
-            ctx.OperacoesAtivo.Add(new OperacaoAtivo
-            {
-                AtivoId = ativo.Id,
-                MembroFamiliaId = membro.Id,
-                Tipo = TipoOperacao.Compra,
-                Data = new DateTime(2026, 10, 1),
-                Quantidade = 10,
-                PrecoUnitario = 30
-            });
-            ctx.Proventos.Add(new Provento
-            {
-                AtivoId = ativo.Id,
-                MembroFamiliaId = membro.Id,
-                Tipo = TipoProvento.Rendimento,
-                DataPagamento = new DateTime(2026, 10, 15),
-                ValorLiquido = 12.34m
-            });
-            await ctx.SaveChangesAsync();
-        }
-
-        await _repository.LimparAsync(TipoLimpezaDados.Tudo);
-
-        var registros = await _repository.ContarRegistrosAsync();
-        Assert.Equal(0, registros["Ativos"]);
-        Assert.Equal(0, registros["Operações de ativos"]);
-        Assert.Equal(0, registros["Proventos"]);
+        Assert.Empty(ctx.Transacoes);
     }
 
     [Fact]

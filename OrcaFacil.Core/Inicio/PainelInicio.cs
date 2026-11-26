@@ -1,8 +1,8 @@
 using System.Globalization;
 using OrcaFacil.Core.Dtos;
 using OrcaFacil.Core.Entities;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Lancamentos;
-using OrcaFacil.Core.Noticias;
 
 namespace OrcaFacil.Core.Inicio;
 
@@ -78,10 +78,15 @@ public sealed class PainelInicio
         return cultura.TextInfo.ToTitleCase(inicio.ToString("MMMM yyyy", cultura));
     }
 
-    public static PainelInicio Montar(EntradaPainelInicio entrada, CultureInfo cultura)
+    /// <summary>
+    /// <paramref name="culturaInterface"/> dá meses e frases no idioma da tela;
+    /// moeda e números saem sempre em pt-BR (<see cref="CulturaMoeda"/>).
+    /// </summary>
+    public static PainelInicio Montar(EntradaPainelInicio entrada, CultureInfo culturaInterface)
     {
+        var culturaMoeda = CulturaMoeda.Atual;
         var hoje = entrada.Hoje.Date;
-        var nomeMes = NomeDoMes(hoje, cultura);
+        var nomeMes = NomeDoMes(hoje, culturaInterface);
         var esteMes = entrada.Periodo == PeriodoResumo.EsteMes;
         var receitas = esteMes ? entrada.Mes.TotalReceitas : entrada.Acumulado.TotalReceitas;
         var despesas = esteMes ? entrada.Mes.TotalDespesas : entrada.Acumulado.TotalDespesas;
@@ -98,12 +103,12 @@ public sealed class PainelInicio
         var (progressoReceita, critica) = Barra(percentualReceita);
         var (progressoPagas, _) = Barra(percentualPagas);
 
-        var textoSaldo = FormatadorMoeda.FormatarSaldo(saldo, cultura);
-        var rotuloSaldo = esteMes ? "Saldo do mês" : "Saldo acumulado";
-        var orcamentos = MontarOrcamentos(entrada.Alertas, entrada.LimiarOrcamento, cultura);
-        var metas = MontarMetas(entrada.Metas, cultura);
-        var categorias = MontarCategorias(entrada.Categorias, cultura);
-        var meses = MontarMeses(entrada.Tendencia, hoje, cultura);
+        var textoSaldo = FormatadorMoeda.FormatarSaldo(saldo, culturaMoeda);
+        var rotuloSaldo = Textos.Obter(esteMes ? "Painel.SaldoMes" : "Painel.SaldoAcumulado", culturaInterface);
+        var orcamentos = MontarOrcamentos(entrada.Alertas, entrada.LimiarOrcamento, culturaInterface);
+        var metas = MontarMetas(entrada.Metas, culturaMoeda);
+        var categorias = MontarCategorias(entrada.Categorias, culturaInterface);
+        var meses = MontarMeses(entrada.Tendencia, hoje, culturaInterface);
 
         return new PainelInicio
         {
@@ -117,34 +122,36 @@ public sealed class PainelInicio
             APagar = aPagar,
             ExibirPagamento = esteMes,
             TextoSaldo = textoSaldo,
-            TextoReceitas = receitas.ToString("C", cultura),
-            TextoDespesas = despesas.ToString("C", cultura),
-            TextoPagas = pagas.ToString("C", cultura),
-            TextoAPagar = aPagar.ToString("C", cultura),
+            TextoReceitas = receitas.ToString("C", culturaMoeda),
+            TextoDespesas = despesas.ToString("C", culturaMoeda),
+            TextoPagas = pagas.ToString("C", culturaMoeda),
+            TextoAPagar = aPagar.ToString("C", culturaMoeda),
             TextoReceitaComprometida = percentualReceita is null
                 ? Traco
-                : $"{percentualReceita.Value.ToString("0.0", cultura)}% da receita comprometida",
+                : Textos.Obter("Painel.ReceitaComprometida", culturaInterface, percentualReceita.Value.ToString("0.0", culturaMoeda)),
             TextoDespesasPagas = percentualPagas is null
                 ? Traco
-                : $"{percentualPagas.Value.ToString("0.0", cultura)}% das despesas pagas",
+                : Textos.Obter("Painel.DespesasPagas", culturaInterface, percentualPagas.Value.ToString("0.0", culturaMoeda)),
             PercentualReceitaComprometida = percentualReceita,
             PercentualDespesasPagas = percentualPagas,
             ProgressoReceita = progressoReceita,
             ReceitaCritica = critica,
             ProgressoPagas = progressoPagas,
-            RotuloAcessivelResumo = $"{rotuloSaldo} {textoSaldo}. Receitas {receitas.ToString("C", cultura)}. Despesas {despesas.ToString("C", cultura)}.",
+            RotuloAcessivelResumo = Textos.Obter("Painel.ResumoAcessivel", culturaInterface,
+                rotuloSaldo, textoSaldo,
+                receitas.ToString("C", culturaMoeda), despesas.ToString("C", culturaMoeda)),
             OrcamentosNoLimite = orcamentos.Count,
-            TextoContagemOrcamentos = TextoContagem(orcamentos.Count),
+            TextoContagemOrcamentos = TextoContagem(orcamentos.Count, culturaInterface),
             TextoResumoOrcamentos = orcamentos.Count == 1
-                ? "1 orçamento no limite"
-                : $"{orcamentos.Count} orçamentos no limite",
+                ? Textos.Obter("Painel.OrcamentoNoLimiteUm", culturaInterface)
+                : Textos.Obter("Painel.OrcamentosNoLimite", culturaInterface, orcamentos.Count),
             ResumoAlerta = string.Join(" · ", orcamentos.Select(o => o.TextoAlerta)),
             ExibirAlertaOrcamento = orcamentos.Count > 0,
             Orcamentos = orcamentos,
             Metas = metas,
             MetaDestaque = EscolherDestaque(metas),
             TotalCategorias = categorias.Total,
-            TextoTotalCategorias = categorias.Total.ToString("C", cultura),
+            TextoTotalCategorias = categorias.Total.ToString("C", culturaMoeda),
             CategoriasVisiveis = categorias.Visiveis,
             CategoriasOcultas = categorias.Ocultas,
             Outras = categorias.Outras,
@@ -157,38 +164,6 @@ public sealed class PainelInicio
             RotuloAcessivelGrafico = meses.Acessivel
         };
     }
-
-    public static string TempoRelativo(DateTimeOffset? publicada, DateTimeOffset agora)
-    {
-        if (publicada is null)
-            return "";
-
-        var delta = agora - publicada.Value;
-        if (delta < TimeSpan.FromMinutes(1))
-            return "agora";
-        if (delta < TimeSpan.FromHours(1))
-        {
-            var minutos = Math.Max(1, (int)delta.TotalMinutes);
-            return minutos == 1 ? "há 1 min" : $"há {minutos} min";
-        }
-        if (delta < TimeSpan.FromDays(1))
-        {
-            var horas = Math.Max(1, (int)delta.TotalHours);
-            return horas == 1 ? "há 1 hora" : $"há {horas} horas";
-        }
-        if (delta < TimeSpan.FromDays(7))
-        {
-            var dias = Math.Max(1, (int)delta.TotalDays);
-            return dias == 1 ? "há 1 dia" : $"há {dias} dias";
-        }
-
-        return publicada.Value.ToLocalTime().ToString("dd/MM HH:mm");
-    }
-
-    public static IReadOnlyList<LinhaNoticia> FormatarNoticias(IEnumerable<Noticia> noticias, DateTimeOffset agora)
-        => noticias
-            .Select(n => new LinhaNoticia(n.Veiculo, TempoRelativo(n.PublicadaEm, agora), n.Titulo, n.Link))
-            .ToList();
 
     /// <summary>
     /// Reparte cada despesa nas categorias dos itens. A soma das categorias de um lançamento
@@ -254,8 +229,9 @@ public sealed class PainelInicio
     private static List<LinhaOrcamentoResumo> MontarOrcamentos(
         IEnumerable<AlertaOrcamentoDto> alertas,
         decimal limiar,
-        CultureInfo cultura)
+        CultureInfo culturaInterface)
     {
+        var culturaMoeda = CulturaMoeda.Atual;
         return alertas
             .Where(a => a.ValorLimite > 0 && a.PercentualUsado >= limiar)
             .OrderByDescending(a => a.PercentualUsado)
@@ -264,16 +240,19 @@ public sealed class PainelInicio
             {
                 var estourou = a.ValorGasto > a.ValorLimite;
                 var percentual = a.PercentualUsado;
-                var textoPercentual = TextoPercentualCurto(percentual, cultura);
-                var chip = estourou ? $"{textoPercentual} · estourou" : textoPercentual;
+                var textoPercentual = TextoPercentualCurto(percentual, culturaMoeda);
+                var chip = estourou
+                    ? Textos.Obter("Painel.ChipEstourou", culturaInterface, textoPercentual)
+                    : textoPercentual;
                 var diferenca = Math.Abs(a.ValorLimite - a.ValorGasto);
                 var complemento = estourou
-                    ? $"{diferenca.ToString("C", cultura)} acima"
-                    : $"restam {diferenca.ToString("C", cultura)}";
-                var detalhe = $"{a.ValorGasto.ToString("C", cultura)} de {a.ValorLimite.ToString("C", cultura)} · {complemento}";
+                    ? Textos.Obter("Painel.Acima", culturaInterface, diferenca.ToString("C", culturaMoeda))
+                    : Textos.Obter("Painel.Restam", culturaInterface, diferenca.ToString("C", culturaMoeda));
+                var detalhe = Textos.Obter("Painel.DetalheOrcamento", culturaInterface,
+                    a.ValorGasto.ToString("C", culturaMoeda), a.ValorLimite.ToString("C", culturaMoeda), complemento);
                 var alerta = estourou
-                    ? $"{a.CategoriaNome} estourou ({textoPercentual})"
-                    : $"{a.CategoriaNome} em {textoPercentual}";
+                    ? Textos.Obter("Painel.AlertaEstourou", culturaInterface, a.CategoriaNome, textoPercentual)
+                    : Textos.Obter("Painel.AlertaEm", culturaInterface, a.CategoriaNome, textoPercentual);
                 var (progresso, _) = Barra(percentual);
                 return new LinhaOrcamentoResumo(
                     a.CategoriaNome,
@@ -320,8 +299,9 @@ public sealed class PainelInicio
         return metas.FirstOrDefault(m => !m.Concluida) ?? metas[0];
     }
 
-    private static CategoriasMontadas MontarCategorias(IEnumerable<EntradaCategoria> categorias, CultureInfo cultura)
+    private static CategoriasMontadas MontarCategorias(IEnumerable<EntradaCategoria> categorias, CultureInfo culturaInterface)
     {
+        var culturaMoeda = CulturaMoeda.Atual;
         var itens = categorias
             .Where(c => c.Total != 0)
             .GroupBy(c => string.IsNullOrWhiteSpace(c.Nome) ? "Sem categoria" : c.Nome.Trim(), StringComparer.CurrentCultureIgnoreCase)
@@ -333,7 +313,7 @@ public sealed class PainelInicio
         var total = itens.Sum(c => c.Total);
         if (itens.Count == 0 || total == 0)
         {
-            return new CategoriasMontadas(0, [], [], null, [], "Sem despesas por categoria.");
+            return new CategoriasMontadas(0, [], [], null, [], Textos.Obter("Painel.SemDespesasCategoria", culturaInterface));
         }
 
         var maior = itens.Max(c => c.Total);
@@ -347,9 +327,9 @@ public sealed class PainelInicio
             return new FatiaCategoria(
                 item.Nome,
                 item.Total,
-                item.Total.ToString("C", cultura),
+                item.Total.ToString("C", culturaMoeda),
                 percentual,
-                TextoPercentualCurto(percentual, cultura),
+                TextoPercentualCurto(percentual, culturaMoeda),
                 relativa,
                 indice,
                 outras,
@@ -362,12 +342,16 @@ public sealed class PainelInicio
         if (ocultasOrigem.Count > 0)
         {
             var soma = ocultasOrigem.Sum(c => c.Total);
-            outras = Fatia(($"Outras {ocultasOrigem.Count} {(ocultasOrigem.Count == 1 ? "categoria" : "categorias")}", soma), -1, true, ocultasOrigem.Count);
+            var nomeOutras = Textos.Obter(
+                ocultasOrigem.Count == 1 ? "Painel.OutraCategoria" : "Painel.OutrasCategorias",
+                culturaInterface, ocultasOrigem.Count);
+            outras = Fatia((nomeOutras, soma), -1, true, ocultasOrigem.Count);
         }
 
         var barraOrigem = visiveis.Concat(outras is null ? [] : new[] { outras }).ToList();
         var barra = AjustarLargura(barraOrigem, total);
-        var acessivel = "Despesas por categoria. " + string.Join(" ", barra.Select(f => $"{f.Nome} {f.TextoPercentual}."));
+        var acessivel = Textos.Obter("Painel.DespesasPorCategoria", culturaInterface)
+            + " " + string.Join(" ", barra.Select(f => $"{f.Nome} {f.TextoPercentual}."));
         return new CategoriasMontadas(total, visiveis, ocultas, outras, barra, acessivel);
     }
 
@@ -388,8 +372,9 @@ public sealed class PainelInicio
         return fatias.Select((f, i) => f with { LarguraPilha = (double)larguras[i] }).ToList();
     }
 
-    private static MesesMontados MontarMeses(IEnumerable<TendenciaMensalDto> tendencia, DateTime hoje, CultureInfo cultura)
+    private static MesesMontados MontarMeses(IEnumerable<TendenciaMensalDto> tendencia, DateTime hoje, CultureInfo culturaInterface)
     {
+        var culturaMoeda = CulturaMoeda.Atual;
         var janela = tendencia
             .OrderBy(t => t.Ano)
             .ThenBy(t => t.Mes)
@@ -401,27 +386,31 @@ public sealed class PainelInicio
             .Select(t => new MesComparacao(
                 t.Mes,
                 t.Ano,
-                RotuloMes(t.Mes, t.Ano, cultura),
+                RotuloMes(t.Mes, t.Ano, culturaInterface),
                 t.TotalReceitas,
                 t.TotalDespesas,
                 t.Mes == hoje.Month && t.Ano == hoje.Year))
             .ToList();
 
-        var nota = NotaDeLacunas(janela, cultura);
+        var nota = NotaDeLacunas(janela, culturaInterface);
         var maximo = comDados.Count == 0
             ? 0m
             : comDados.Max(m => Math.Max(m.Receitas, m.Despesas));
         var passo = PassoEixo(maximo);
         var destacar = comDados.Count > 0 && comDados[^1].Atual;
         var acessivel = comDados.Count == 0
-            ? "Sem lançamentos nos últimos meses."
-            : "Receitas e despesas. " + string.Join(" ", comDados.Select(m =>
-                $"{m.Rotulo}: receitas {m.Receitas.ToString("C", cultura)}, despesas {m.Despesas.ToString("C", cultura)}."));
+            ? Textos.Obter("Painel.SemLancamentosMeses", culturaInterface)
+            : Textos.Obter("Painel.ReceitasEDespesas", culturaInterface)
+                + " " + string.Join(" ", comDados.Select(m =>
+                    Textos.Obter("Painel.LinhaMesAcessivel", culturaInterface,
+                        m.Rotulo,
+                        m.Receitas.ToString("C", culturaMoeda),
+                        m.Despesas.ToString("C", culturaMoeda))));
 
         return new MesesMontados(comDados, destacar, nota, passo, acessivel);
     }
 
-    private static string? NotaDeLacunas(IReadOnlyList<TendenciaMensalDto> janela, CultureInfo cultura)
+    private static string? NotaDeLacunas(IReadOnlyList<TendenciaMensalDto> janela, CultureInfo culturaInterface)
     {
         var notas = new List<string>();
         var i = 0;
@@ -440,11 +429,11 @@ public sealed class PainelInicio
 
             var primeiro = janela[inicio];
             var ultimo = janela[i - 1];
-            var rotuloInicio = RotuloMes(primeiro.Mes, primeiro.Ano, cultura);
-            var rotuloFim = RotuloMes(ultimo.Mes, ultimo.Ano, cultura);
+            var rotuloInicio = RotuloMes(primeiro.Mes, primeiro.Ano, culturaInterface);
+            var rotuloFim = RotuloMes(ultimo.Mes, ultimo.Ano, culturaInterface);
             notas.Add(inicio == i - 1
-                ? $"Sem lançamentos em {rotuloInicio}"
-                : $"Sem lançamentos de {rotuloInicio} a {rotuloFim}");
+                ? Textos.Obter("Painel.SemLancamentosEm", culturaInterface, rotuloInicio)
+                : Textos.Obter("Painel.SemLancamentosDeA", culturaInterface, rotuloInicio, rotuloFim));
         }
 
         return notas.Count == 0 ? null : string.Join(" · ", notas);
@@ -497,8 +486,10 @@ public sealed class PainelInicio
     private static string RotuloMes(int mes, int ano, CultureInfo cultura)
         => new DateTime(ano, mes, 1).ToString("MMM/yy", cultura).Replace(".", "");
 
-    private static string TextoContagem(int quantidade)
-        => quantidade == 1 ? "1 no limite" : $"{quantidade} no limite";
+    private static string TextoContagem(int quantidade, CultureInfo culturaInterface)
+        => quantidade == 1
+            ? Textos.Obter("Painel.NoLimiteUm", culturaInterface)
+            : Textos.Obter("Painel.NoLimite", culturaInterface, quantidade);
 
     private static string TextoPercentualCurto(decimal percentual, CultureInfo cultura)
     {
@@ -587,5 +578,3 @@ public sealed record MesComparacao(
     decimal Receitas,
     decimal Despesas,
     bool Atual);
-
-public sealed record LinhaNoticia(string Veiculo, string Tempo, string Titulo, string Link);

@@ -383,8 +383,8 @@ public class DiagnosticoRespostaTests
         var painel = File.ReadAllText(Caminho("OrcaFacil", "Components", "Pages", "Cesta", "LeituraComprovantePainel.razor"));
         var dialog = File.ReadAllText(Caminho("OrcaFacil", "Components", "Pages", "Cesta", "DiagnosticoLeituraDialog.razor"));
 
-        Assert.Contains("Ver erro detalhado", painel, StringComparison.Ordinal);
-        Assert.Contains("Tentar de novo", painel, StringComparison.Ordinal);
+        Assert.Contains("@T[\"Cesta.VerErroDetalhado\"]", painel, StringComparison.Ordinal);
+        Assert.Contains("@T[\"Cesta.TentarDeNovo\"]", painel, StringComparison.Ordinal);
         Assert.Contains("RegistroDiagnosticoLeitura.Registrar", painel, StringComparison.Ordinal);
         Assert.Contains("Logger.LogWarning(\"Diagnóstico da leitura do comprovante: {Diagnostico}\", texto)", painel, StringComparison.Ordinal);
         Assert.Contains("x => x.Texto, texto", painel, StringComparison.Ordinal);

@@ -29,7 +29,7 @@ public class LeituraComprovanteContrasteTests
 
         Assert.Contains("html.of-tema-claro .of-leitura .mud-button-root.mud-button-outlined.of-tentar", css, StringComparison.Ordinal);
         Assert.Contains("html.of-tema-escuro .mud-dialog .mud-button-root.mud-button-outlined.of-tentar", css, StringComparison.Ordinal);
-        Assert.Contains("Tentar de novo", File.ReadAllText(CaminhoPainel()), StringComparison.Ordinal);
+        Assert.Contains("@T[\"Cesta.TentarDeNovo\"]", File.ReadAllText(CaminhoPainel()), StringComparison.Ordinal);
     }
 
     private static string CaminhoTema() => Caminho("OrcaFacil", "wwwroot", "css", "orcafacil-theme.css");

@@ -4,6 +4,7 @@ using System.Text;
 using OrcaFacil.Core.Cesta;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Lancamentos;
 
@@ -86,7 +87,7 @@ public static class FaturaCsv
             return Leitura.Recusar(erroCodificacao!);
 
         if (string.IsNullOrWhiteSpace(texto))
-            return Leitura.Recusar("O arquivo está vazio. Nada foi importado.");
+            return Leitura.Recusar(Textos.Obter("Csv.ArquivoVazio"));
 
         var registros = DividirRegistros(texto);
         if (!TentarAceitarPrologo(registros, out var erroPrologo))
@@ -144,7 +145,7 @@ public static class FaturaCsv
         texto = string.Empty;
         if (arquivo.Length < 3 || arquivo[0] != 0xEF || arquivo[1] != 0xBB || arquivo[2] != 0xBF)
         {
-            erro = "O arquivo precisa estar em UTF-8 com BOM. Nada foi importado.";
+            erro = Textos.Obter("Csv.Utf8Bom");
             return false;
         }
 
@@ -156,7 +157,7 @@ public static class FaturaCsv
         }
         catch (DecoderFallbackException)
         {
-            erro = "O arquivo não está em UTF-8 válido. Nada foi importado.";
+            erro = Textos.Obter("Csv.Utf8Invalido");
             return false;
         }
     }
@@ -216,7 +217,7 @@ public static class FaturaCsv
     {
         if (linhas.Count == 0 || string.IsNullOrWhiteSpace(linhas[0].Texto))
         {
-            erro = "O arquivo está vazio. Nada foi importado.";
+            erro = Textos.Obter("Csv.ArquivoVazio");
             return false;
         }
 
@@ -226,13 +227,13 @@ public static class FaturaCsv
 
         if (linhas.Count < 2 || string.IsNullOrWhiteSpace(linhas[1].Texto))
         {
-            erro = $"O arquivo não tem o cabeçalho. A segunda linha precisa ser exatamente {FaturaCsvLayout.Cabecalho}. Nada foi importado.";
+            erro = Textos.Obter("Csv.SemCabecalho", FaturaCsvLayout.Cabecalho);
             return false;
         }
 
         if (!string.Equals(linhas[1].Texto, FaturaCsvLayout.Cabecalho, StringComparison.Ordinal))
         {
-            erro = $"O cabeçalho não confere com o modelo. A segunda linha precisa ser exatamente {FaturaCsvLayout.Cabecalho}. Nada foi importado.";
+            erro = Textos.Obter("Csv.CabecalhoDivergente", FaturaCsvLayout.Cabecalho);
             return false;
         }
 
@@ -249,13 +250,13 @@ public static class FaturaCsv
         {
             var informado = linha[marcador.Length..];
             if (informado.Length == 0)
-                return "A versão do arquivo não foi informada. A primeira linha precisa ser OrcaFacil;Fatura;1. Nada foi importado.";
+                return Textos.Obter("Csv.SemVersao");
 
             if (int.TryParse(informado, NumberStyles.None, Invariante, out var versao) && versao != FaturaCsvLayout.Versao)
-                return $"A versão {versao} do arquivo não é suportada. Nada foi importado. Baixe o modelo da versão {FaturaCsvLayout.Versao}.";
+                return Textos.Obter("Csv.VersaoNaoSuportada", versao, FaturaCsvLayout.Versao);
         }
 
-        return "O arquivo não é uma fatura do OrcaFacil. A primeira linha precisa ser OrcaFacil;Fatura;1. Nada foi importado.";
+        return Textos.Obter("Csv.NaoEhFatura");
     }
 
     private static Dictionary<string, Categoria> MapearCategorias(IReadOnlyList<Categoria> categorias)
@@ -282,7 +283,7 @@ public static class FaturaCsv
     {
         if (!AspasFechadas(bruta))
         {
-            erros.Add(new ErroLinha(numero, ColunaEstrutura, "Feche as aspas da linha."));
+            erros.Add(new ErroLinha(numero, ColunaEstrutura, Textos.Obter("Csv.FecheAspas")));
             return;
         }
 
@@ -292,7 +293,7 @@ public static class FaturaCsv
             erros.Add(new ErroLinha(
                 numero,
                 ColunaEstrutura,
-                "A linha precisa ter 8 colunas separadas por ponto e vírgula, como no modelo."));
+                Textos.Obter("Csv.OitoColunas")));
             return;
         }
 
@@ -308,33 +309,33 @@ public static class FaturaCsv
 
         DateTime data = default;
         if (dataTexto.Length == 0)
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaData, "Informe a data."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaData, Textos.Obter("Erro.InformeData")));
         else if (!DateTime.TryParseExact(dataTexto, "dd'/'MM'/'yyyy", Invariante, DateTimeStyles.None, out data))
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaData, "Use a data no formato dd/MM/yyyy."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaData, Textos.Obter("Erro.DataFormatoCsv")));
 
         if (descricao.Length == 0)
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaDescricao, "Informe a descrição."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaDescricao, Textos.Obter("Erro.InformeDescricao")));
         else if (descricao.Length > DescricaoMaxima)
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaDescricao, $"A descrição pode ter no máximo {DescricaoMaxima} caracteres."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaDescricao, Textos.Obter("Erro.DescricaoMaximo", DescricaoMaxima)));
 
         var valorAceito = false;
         var ehEstorno = false;
         decimal magnitude = 0;
         if (valorTexto.Length == 0)
         {
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, "Informe o valor."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, Textos.Obter("Erro.InformeValor")));
         }
         else if (!TentarLerValor(valorTexto, out magnitude, out var negativo))
         {
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, "Use o valor no formato 1234,56, sem R$ e sem ponto."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, Textos.Obter("Erro.ValorFormatoCsv")));
         }
         else if (magnitude <= 0)
         {
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, "Informe um valor maior que zero."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, Textos.Obter("Cartao.ValorMaiorQueZero")));
         }
         else if (magnitude > ValorMaximo)
         {
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, "O valor passa do limite permitido."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaValor, Textos.Obter("Erro.ValorAcimaLimite")));
         }
         else
         {
@@ -344,21 +345,21 @@ public static class FaturaCsv
 
         Categoria? categoria = null;
         if (categoriaTexto.Length == 0)
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaCategoria, "Informe a categoria."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaCategoria, Textos.Obter("Erro.InformeCategoria")));
         else if (!categorias.TryGetValue(categoriaTexto, out categoria))
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaCategoria, $"A categoria \"{categoriaTexto}\" não existe."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaCategoria, Textos.Obter("Erro.CategoriaNaoExiste", categoriaTexto)));
 
         NaturezaItemLancamento? natureza = null;
         if (naturezaTexto.Length == 0)
             natureza = NaturezaItemLancamento.Avulsa;
         else if (!TentarNatureza(naturezaTexto, out var naturezaLida))
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaNatureza, "Use Avulsa, Parcelada ou Assinatura."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaNatureza, Textos.Obter("Erro.NaturezaOpcoes")));
         else
             natureza = naturezaLida;
 
         var estornoIncompativel = valorAceito && ehEstorno && natureza is not null && natureza != NaturezaItemLancamento.Avulsa;
         if (estornoIncompativel)
-            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaNatureza, "Estorno só pode ser avulso."));
+            daLinha.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaNatureza, Textos.Obter("Erro.EstornoSoAvulso")));
 
         int? parcelaAtual = null;
         int? totalParcelas = null;
@@ -370,7 +371,7 @@ public static class FaturaCsv
             daLinha.Add(new ErroLinha(
                 numero,
                 FaturaCsvLayout.ColunaDescritivo,
-                $"O descritivo pode ter no máximo {ItensFaturaInclusao.DescritivoMaximo} caracteres."));
+                Textos.Obter("Erro.DescritivoMaximo", ItensFaturaInclusao.DescritivoMaximo)));
         }
 
         if (daLinha.Count > 0)
@@ -415,7 +416,7 @@ public static class FaturaCsv
                 erros.Add(new ErroLinha(
                     numero,
                     temParcela ? FaturaCsvLayout.ColunaParcelaAtual : FaturaCsvLayout.ColunaTotalParcelas,
-                    "Parcela atual e total de parcelas só valem para a natureza Parcelada."));
+                    Textos.Obter("Erro.ParcelaSoParcelada")));
             }
 
             return;
@@ -423,7 +424,7 @@ public static class FaturaCsv
 
         if (!temParcela && !temTotal)
         {
-            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, "Informe a parcela atual e o total de parcelas."));
+            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, Textos.Obter("Erro.InformeParcelas")));
             return;
         }
 
@@ -432,26 +433,26 @@ public static class FaturaCsv
             erros.Add(new ErroLinha(
                 numero,
                 temParcela ? FaturaCsvLayout.ColunaTotalParcelas : FaturaCsvLayout.ColunaParcelaAtual,
-                "Informe a parcela atual e o total de parcelas juntas."));
+                Textos.Obter("Erro.ParcelasJuntas")));
             return;
         }
 
         if (!TentarInteiro(parcelaTexto, out var atual))
-            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, "Use um número inteiro na parcela atual."));
+            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, Textos.Obter("Erro.ParcelaInteira")));
         else if (atual < 1)
-            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, "A parcela atual precisa ser maior que zero."));
+            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, Textos.Obter("Erro.ParcelaMaiorZero")));
         else
             parcelaAtual = atual;
 
         if (!TentarInteiro(totalTexto, out var total))
-            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaTotalParcelas, "Use um número inteiro no total de parcelas."));
+            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaTotalParcelas, Textos.Obter("Erro.TotalParcelasInteiro")));
         else if (total < 1)
-            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaTotalParcelas, "O total de parcelas precisa ser maior que zero."));
+            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaTotalParcelas, Textos.Obter("Erro.TotalParcelasMaiorZero")));
         else
             totalParcelas = total;
 
         if (parcelaAtual is not null && totalParcelas is not null && parcelaAtual > totalParcelas)
-            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, "A parcela atual não pode ser maior que o total de parcelas."));
+            erros.Add(new ErroLinha(numero, FaturaCsvLayout.ColunaParcelaAtual, Textos.Obter("Erro.ParcelaNaoMaiorTotal")));
     }
 
     private static string LerTexto(string campo)

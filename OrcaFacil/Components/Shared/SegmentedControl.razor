@@ -1,6 +1,7 @@
 @typeparam T where T : notnull
+@inject IStringLocalizer<Textos> L
 
-<div class="of-segmented @(Vertical ? "of-segmented-vertical" : null)" role="group" aria-label="@AriaLabel">
+<div class="of-segmented @(Vertical ? "of-segmented-vertical" : null)" role="group" aria-label="@(AriaLabel ?? L["Comp.Selecao"])">
     <MudToggleGroup T="T" Value="Valor" ValueChanged="ValorChanged" SelectionMode="SelectionMode.SingleSelection"
                     CheckMark="false" Outlined="true" Delimiters="true" Vertical="Vertical" Color="Color.Primary" Class="of-segmented-grupo">
         @foreach (var opcao in Opcoes)
@@ -14,6 +15,6 @@
     [Parameter] public T? Valor { get; set; }
     [Parameter] public EventCallback<T?> ValorChanged { get; set; }
     [Parameter] public IReadOnlyList<OpcaoSegmento<T>> Opcoes { get; set; } = [];
-    [Parameter] public string AriaLabel { get; set; } = "Seleção";
+    [Parameter] public string? AriaLabel { get; set; }
     [Parameter] public bool Vertical { get; set; }
 }

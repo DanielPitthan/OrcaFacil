@@ -142,7 +142,7 @@ public class ImportacaoFaturaCsvService
             if (!hashes.Add(linha.Hash))
             {
                 if (!pedido.IgnorarDuplicatas)
-                    throw new InvalidOperationException($"A linha {linha.Numero} repete um item já lançado nesta fatura. Nada foi importado.");
+                    throw new InvalidOperationException(Idioma.Textos.Obter("Erro.LinhaRepetidaFatura", linha.Numero));
 
                 ignoradas++;
                 continue;
@@ -259,7 +259,7 @@ public class ImportacaoFaturaCsvService
         foreach (var numero in linhasEscolhidas.OrderBy(n => n))
         {
             if (!porNumero.ContainsKey(numero))
-                throw new InvalidOperationException($"A linha {numero} não pode ser importada. Nada foi importado.");
+                throw new InvalidOperationException(Idioma.Textos.Obter("Erro.LinhaNaoImportada", numero));
         }
 
         var escolhidas = linhasEscolhidas as HashSet<int> ?? linhasEscolhidas.ToHashSet();

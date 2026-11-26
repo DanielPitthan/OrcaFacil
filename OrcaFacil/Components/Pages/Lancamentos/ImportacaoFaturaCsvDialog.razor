@@ -3,15 +3,16 @@
 @using OrcaFacil.Core.Services
 @inject ImportacaoFaturaCsvService Importacao
 @inject ICsvExportService CsvExport
+@inject IStringLocalizer<Textos> T
 
 <MudDialog Gutters="false" TitleClass="of-import-titulo" ContentClass="of-import-conteudo" ActionsClass="of-import-acoes">
     <TitleContent>
         <div class="of-import-cabeca">
             <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Color="Color.Inherit" Edge="Edge.Start"
-                           aria-label="Voltar" Disabled="@_toque.EmAndamento" OnClick="Cancelar" />
+                           aria-label="@T["Lanc.Voltar"]" Disabled="@_toque.EmAndamento" OnClick="Cancelar" />
             <div class="of-appbar-titulos">
                 <span class="of-appbar-titulo">@ImportacaoFaturaCsvApresentacao.Titulo</span>
-                <span class="of-appbar-sub">Fatura do cartão</span>
+                <span class="of-appbar-sub">@T["Lanc.FaturaCartao"]</span>
             </div>
         </div>
     </TitleContent>
@@ -45,7 +46,7 @@
                 }
 
                 <div class="of-import-bloco">
-                    <FormSection Titulo="Arquivo">
+                    <FormSection Titulo="@T["Lanc.Arquivo"]">
                         <div class="of-import-arquivo">
                             <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                        StartIcon="@Icons.Material.Filled.FileDownload"
@@ -70,24 +71,24 @@
                 @if (_previa is { ArquivoAceito: true } && _vista is not null)
                 {
                     <div class="of-import-bloco">
-                        <FormSection Titulo="Totais">
-                            <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="Compras" Valor="@_vista.Totais.ComprasTexto" />
-                            <FormRow Icone="@Icons.Material.Filled.Undo" Rotulo="Estornos">
+                        <FormSection Titulo="@T["Lanc.Totais"]">
+                            <FormRow Icone="@Icons.Material.Outlined.Payments" Rotulo="@T["Lanc.Compras"]" Valor="@_vista.Totais.ComprasTexto" />
+                            <FormRow Icone="@Icons.Material.Filled.Undo" Rotulo="@T["Lanc.Estornos"]">
                                 <span class="of-moeda @(_vista.Totais.EstornosEmCredito ? "of-import-credito" : null)">@_vista.Totais.EstornosTexto</span>
                             </FormRow>
-                            <FormRow Icone="@Icons.Material.Filled.AccountBalanceWallet" Rotulo="Líquido" Valor="@_vista.Totais.LiquidoTexto" />
+                            <FormRow Icone="@Icons.Material.Filled.AccountBalanceWallet" Rotulo="@T["Lanc.Liquido"]" Valor="@_vista.Totais.LiquidoTexto" />
                         </FormSection>
                     </div>
 
                     @if (_vista.Erros.Count > 0)
                     {
                         <div class="of-import-bloco">
-                            <FormSection Titulo="Erros">
+                            <FormSection Titulo="@T["Lanc.Erros"]">
                                 <ul class="of-import-erros">
                                     @foreach (var erro in _vista.Erros)
                                     {
                                         <li>
-                                            <span class="of-import-erro-onde">Linha @erro.Numero · @erro.Coluna</span>
+                                            <span class="of-import-erro-onde">@(T["Lanc.LinhaNumero", erro.Numero]) · @erro.Coluna</span>
                                             <span class="of-import-erro-msg">@erro.Mensagem</span>
                                         </li>
                                     }
@@ -99,7 +100,7 @@
                     @if (_vista.Linhas.Count > 0)
                     {
                         <div class="of-import-bloco">
-                            <FormSection Titulo="Linhas">
+                            <FormSection Titulo="@T["Lanc.Linhas"]">
                                 <p class="of-import-selecao">@_vista.TextoSelecao</p>
                                 <ul class="of-import-linhas">
                                     @foreach (var linha in _vista.Linhas)
@@ -117,7 +118,7 @@
                                                     <span class="of-import-sub">@linha.Subtitulo</span>
                                                     @if (linha.EscolhaDuplicata is not null)
                                                     {
-                                                        <span class="of-import-tag">Duplicata · @linha.EscolhaDuplicata</span>
+                                                        <span class="of-import-tag">@T["Lanc.Duplicata"] · @linha.EscolhaDuplicata</span>
                                                     }
                                                 </span>
                                                 <span class="of-moeda of-import-valor @(linha.EhEstorno ? "of-import-credito" : null)">@linha.Valor</span>
@@ -150,7 +151,7 @@
         {
             <p class="of-import-bloqueio @ClasseRodape(rodape.Tom)" role="status">@rodape.Texto</p>
         }
-        <StickyActionBar Contido="true" TextoCancelar="Cancelar"
+        <StickyActionBar Contido="true" TextoCancelar="@T["Comum.Cancelar"]"
                          TextoPrimario="@(_toque.EmAndamento ? ImportacaoFaturaCsvApresentacao.TextoImportando : ImportacaoFaturaCsvApresentacao.TextoConfirmar)"
                          OnCancelar="Cancelar" OnPrimario="ConfirmarAsync" TipoPrimario="ButtonType.Button"
                          CancelarDesabilitado="@_toque.EmAndamento" PrimarioDesabilitado="@(!PodeConfirmar)" />
@@ -302,7 +303,7 @@
         {
             _previa = null;
             _bytes = null;
-            _erroOperacao = ex.Message;
+            _erroOperacao = Textos.TraduzirExcecao(ex.Message);
         }
         catch (Exception)
         {
@@ -337,7 +338,7 @@
         }
         catch (InvalidOperationException ex)
         {
-            _erroOperacao = ex.Message;
+            _erroOperacao = Textos.TraduzirExcecao(ex.Message);
         }
         catch (Exception)
         {

@@ -10,8 +10,8 @@ public class LancamentoCartaoFonteTests
     {
         var painel = Fonte("OrcaFacil", "Components", "Pages", "Lancamentos", "FaturaCartaoPainel.razor");
 
-        var cartao = Antes(painel, "Rotulo=\"Cartão\"", 500);
-        var recorrencia = Antes(painel, "Rotulo=\"Recorrência\"", 500);
+        var cartao = Antes(painel, "Rotulo=\"@T[\"Lanc.Cartao\"]\"", 500);
+        var recorrencia = Antes(painel, "Rotulo=\"@T[\"Lanc.Recorrencia\"]\"", 500);
         var escolherCartao = ExtrairBloco(painel, "Task SelecionarCartaoAsync(");
         var escolherRecorrencia = ExtrairBloco(painel, "void EscolherRecorrencia(");
 
@@ -76,7 +76,7 @@ public class LancamentoCartaoFonteTests
 
         Assert.DoesNotContain("IniciarNovo", sucesso, StringComparison.Ordinal);
         Assert.Contains("FluxoLancamento.IniciarNovo(", senao, StringComparison.Ordinal);
-        Assert.Contains("Lançamento não encontrado.", senao, StringComparison.Ordinal);
+        Assert.Contains("T[\"Lanc.NaoEncontrado\"].Value", senao, StringComparison.Ordinal);
         Assert.Contains("Voltar()", senao, StringComparison.Ordinal);
         Assert.True(RetornaLogoApos(senao, "Voltar()"));
         Assert.DoesNotContain("_carregando = false", senao, StringComparison.Ordinal);

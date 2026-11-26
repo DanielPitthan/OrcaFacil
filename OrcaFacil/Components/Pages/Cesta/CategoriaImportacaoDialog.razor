@@ -1,9 +1,11 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
         <MudText Typo="Typo.body2" Class="mb-3">
-            Alguns produtos do arquivo não têm categoria. Eles entram na categoria escolhida abaixo.
+            @T["Cesta.ProdutosSemCategoria"]
         </MudText>
-        <MudSelect T="int" @bind-Value="_categoriaId" Label="Categoria" AnchorOrigin="Origin.BottomCenter">
+        <MudSelect T="int" @bind-Value="_categoriaId" Label="@T["Cesta.Categoria"]" AnchorOrigin="Origin.BottomCenter">
             @foreach (var categoria in Categorias)
             {
                 <MudSelectItem T="int" Value="@categoria.Id">@categoria.Icone @categoria.Nome</MudSelectItem>
@@ -11,8 +13,8 @@
         </MudSelect>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Confirmar">Importar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Confirmar">@T["Cesta.Importar"]</MudButton>
     </DialogActions>
 </MudDialog>
 

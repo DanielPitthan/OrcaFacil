@@ -28,6 +28,24 @@ public class LancamentoCategoriaFormTests
         Assert.Equal("Selecione uma categoria", categoria.ErrorMessage);
     }
 
+    [Fact]
+    public void DescricaoEmBranco_PassaNaValidacao()
+    {
+        var modelo = new TransacaoFormModel
+        {
+            Descricao = string.Empty,
+            Valor = 12.5m,
+            Data = new DateTime(2026, 10, 26),
+            CategoriaId = 3
+        };
+
+        var erros = new List<ValidationResult>();
+        var valido = Validator.TryValidateObject(modelo, new ValidationContext(modelo), erros, validateAllProperties: true);
+
+        Assert.True(valido);
+        Assert.DoesNotContain(erros, erro => erro.MemberNames.Contains(nameof(TransacaoFormModel.Descricao)));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -115,7 +133,7 @@ public class LancamentoCategoriaFormTests
     }
 
     [Fact]
-    public void Formularios_ComecamPorCategoriaDescricaoEData_SemTipoNemObservacao()
+    public void Formularios_ComecamPorCategoriaValorDataEDescricao_SemTipoPagoNemObservacao()
     {
         var formulario = File.ReadAllText(Path.Combine(
             Raiz(), "OrcaFacil", "Components", "Pages", "Lancamentos", "LancamentoForm.razor"));
@@ -126,25 +144,40 @@ public class LancamentoCategoriaFormTests
         var papeis = Trechos(marcacao, "<MudPaper", "</MudPaper>");
 
         Assert.Equal(2, papeis.Count);
+
+        var comItens = papeis[0];
+        var simples = papeis[1];
+
+        var categoriaItens = comItens.IndexOf("Label=\"@T[\"Lanc.Categoria\"]\"", StringComparison.Ordinal);
+        var dataItens = comItens.IndexOf("Label=\"@T[\"Lanc.Data\"]\"", StringComparison.Ordinal);
+        var valorItens = comItens.IndexOf("Label=\"@T[\"Lanc.TotalFatura\"]\"", StringComparison.Ordinal);
+        var descricaoItens = comItens.IndexOf("Label=\"@T[\"Lanc.Descricao\"]\"", StringComparison.Ordinal);
+        Assert.True(categoriaItens >= 0 && categoriaItens < dataItens);
+        Assert.True(dataItens < valorItens);
+        Assert.True(valorItens < descricaoItens);
+
+        var categoria = simples.IndexOf("Label=\"@T[\"Lanc.Categoria\"]\"", StringComparison.Ordinal);
+        var valor = simples.IndexOf("Label=\"@T[\"Lanc.Valor\"]\"", StringComparison.Ordinal);
+        var data = simples.IndexOf("Label=\"@T[\"Lanc.Data\"]\"", StringComparison.Ordinal);
+        var descricao = simples.IndexOf("Label=\"@T[\"Lanc.Descricao\"]\"", StringComparison.Ordinal);
+        Assert.True(categoria >= 0 && categoria < valor);
+        Assert.True(valor < data);
+        Assert.True(data < descricao);
+
         foreach (var papel in papeis)
         {
-            var categoria = papel.IndexOf("Label=\"Categoria\"", StringComparison.Ordinal);
-            var descricao = papel.IndexOf("Label=\"Descrição\"", StringComparison.Ordinal);
-            var data = papel.IndexOf("Label=\"Data\"", StringComparison.Ordinal);
-            var valor = papel.IndexOf("Label=\"Valor\"", StringComparison.Ordinal);
-
-            Assert.True(categoria >= 0);
-            Assert.True(categoria < descricao);
-            Assert.True(descricao < data);
-            Assert.True(data < valor);
             Assert.DoesNotContain("Label=\"Tipo\"", papel, StringComparison.Ordinal);
             Assert.DoesNotContain("Observação", papel, StringComparison.Ordinal);
+            Assert.DoesNotContain("Label=\"@T[\"Lanc.Pago\"]\"", papel, StringComparison.Ordinal);
         }
 
+        Assert.Contains("MudSelectItem T=\"int\" Value=\"0\"", marcacao, StringComparison.Ordinal);
+        Assert.DoesNotContain("CategoriaIdUi", formulario, StringComparison.Ordinal);
         Assert.DoesNotContain("MudSelect T=\"TipoTransacao\"", marcacao, StringComparison.Ordinal);
         Assert.DoesNotContain("Label=\"Tipo\"", marcacao, StringComparison.Ordinal);
         Assert.DoesNotContain("Observação", marcacao, StringComparison.Ordinal);
-        Assert.Equal(2, Contar(marcacao, "Label=\"Pago\""));
+        Assert.DoesNotContain("Label=\"@T[\"Lanc.Pago\"]\"", marcacao, StringComparison.Ordinal);
+        Assert.DoesNotContain("Label=\"@T[\"Lanc.Pago\"]\"", marcacaoPainel, StringComparison.Ordinal);
         Assert.DoesNotContain("TipoPadrao == TipoTransacao.Despesa", marcacao, StringComparison.Ordinal);
         Assert.DoesNotContain("_modelo.Pago = true", formulario, StringComparison.Ordinal);
 

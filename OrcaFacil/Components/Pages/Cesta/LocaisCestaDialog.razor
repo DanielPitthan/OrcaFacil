@@ -1,0 +1,53 @@
+@inject IStringLocalizer<Textos> T
+
+<MudDialog>
+    <DialogContent>
+        <div class="d-flex mb-2">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
+                       StartIcon="@Icons.Material.Filled.Add" OnClick="Novo">
+                @T["Cesta.NovoLocal"]
+            </MudButton>
+        </div>
+        @if (Locais.Count == 0)
+        {
+            <EmptyState Icon="@Icons.Material.Filled.Store" Mensagem="@T["Cesta.NenhumLocalCadastrado"]"
+                        Subtitulo="@T["Cesta.ExemploLocais"]" />
+        }
+        else
+        {
+            <MudList T="LocalCompra" Dense="true">
+                @foreach (var local in Locais)
+                {
+                    <MudListItem T="LocalCompra">
+                        <div class="d-flex justify-space-between align-center" style="width:100%">
+                            <MudText Typo="Typo.body1">
+                                @local.Nome
+                                @if (!local.Ativo)
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Default">@T["Cesta.Inativo"]</MudChip>
+                                }
+                            </MudText>
+                            <div class="d-flex">
+                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" Size="Size.Small" aria-label="@T["Cesta.EditarLocal"]"
+                                               OnClick="@(() => Editar.InvokeAsync(local))" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" aria-label="@T["Cesta.ExcluirLocal"]"
+                                               OnClick="@(() => Excluir.InvokeAsync(local))" />
+                            </div>
+                        </div>
+                    </MudListItem>
+                }
+            </MudList>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Cesta.Fechar"]</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter, EditorRequired] public IReadOnlyList<LocalCompra> Locais { get; set; } = [];
+    [Parameter] public EventCallback<LocalCompra> Editar { get; set; }
+    [Parameter] public EventCallback<LocalCompra> Excluir { get; set; }
+    [Parameter] public EventCallback Novo { get; set; }
+}

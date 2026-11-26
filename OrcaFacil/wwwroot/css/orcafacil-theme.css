@@ -87,6 +87,17 @@ body.of-tema-escuro {
     font-variant-numeric: tabular-nums;
 }
 
+/* Olho de privacidade: esconde só os números e mantém gráficos e estrutura */
+.of-valores-ocultos .of-moeda,
+.of-valores-ocultos .of-resumo-legenda,
+.of-valores-ocultos .of-chip-pct,
+.of-valores-ocultos .of-outras-texto,
+.of-valores-ocultos .of-evolucao-totais,
+.of-valores-ocultos .of-lista-valor {
+    filter: blur(6px);
+    user-select: none;
+}
+
 .of-appbar-titulos {
     display: flex;
     flex-direction: column;

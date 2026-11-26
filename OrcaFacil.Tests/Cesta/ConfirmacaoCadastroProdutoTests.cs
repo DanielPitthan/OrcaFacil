@@ -46,7 +46,7 @@ public class ConfirmacaoCadastroProdutoTests : IDisposable
         var linha = previa.Linhas[0];
         var formulario = previa.IniciarCadastro(linha);
         Assert.NotNull(formulario);
-        Assert.Equal("LEITE INTEGRAL LT", formulario.Nome);
+        Assert.Equal("LEITE INTEGRAL", formulario.Nome);
         Assert.DoesNotContain(NormalizadorComprovante.PrefixoNaoIdentificado, formulario.Nome, StringComparison.Ordinal);
         const string editado = "Leite integral";
         Assert.NotEqual(editado, formulario.Nome);
@@ -235,7 +235,7 @@ public class ConfirmacaoCadastroProdutoTests : IDisposable
         Assert.True(CatchDoDialogoAtribuiErro(dialogo));
 
         var inicio = dialogo.IndexOf("_erro = string.IsNullOrWhiteSpace", StringComparison.Ordinal);
-        var fim = dialogo.IndexOf("ex.Message;", inicio, StringComparison.Ordinal) + "ex.Message;".Length;
+        var fim = dialogo.IndexOf("ex.Message);", inicio, StringComparison.Ordinal) + "ex.Message);".Length;
         var mutado = dialogo.Remove(inicio, fim - inicio).Insert(inicio, "/* _erro = ex.Message; */");
         Assert.False(CatchDoDialogoAtribuiErro(mutado));
         Assert.Contains("_erro = null", mutado, StringComparison.Ordinal);

@@ -1,9 +1,10 @@
 @page "/sobre"
+@inject IStringLocalizer<Textos> T
 @inject ISnackbar Snackbar
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Sobre o Pro Orçamento</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Sobre.Titulo", T["App.Nome"].Value]</b></MudText>
     </div>
 </div>
 
@@ -11,84 +12,81 @@
     <div class="d-flex align-center ga-3">
         <MudIcon Icon="@Icons.Material.Filled.AccountBalanceWallet" Color="Color.Primary" Size="Size.Large" />
         <div>
-            <MudText Typo="Typo.h6">Pro Orçamento</MudText>
-            <MudText Typo="Typo.body2" Color="Color.Secondary">Controle de orçamento familiar simples e privado</MudText>
+            <MudText Typo="Typo.h6">@T["App.Nome"]</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary">@T["Sobre.Slogan"]</MudText>
         </div>
     </div>
 
     <MudText Typo="Typo.body1" Class="mt-4">
-        Organize receitas, despesas, orçamentos e metas em um só lugar. O aplicativo funciona
-        offline e mantém seus dados financeiros no seu dispositivo.
+        @T["Sobre.Descricao"]
     </MudText>
 
     <MudGrid Class="mt-2">
         <MudItem xs="12" sm="6">
             <div class="d-flex align-center ga-2">
                 <MudIcon Icon="@Icons.Material.Filled.CloudOff" Color="Color.Success" />
-                <MudText Typo="Typo.body2">Funciona 100% offline</MudText>
+                <MudText Typo="Typo.body2">@T["Sobre.Offline"]</MudText>
             </div>
         </MudItem>
         <MudItem xs="12" sm="6">
             <div class="d-flex align-center ga-2">
                 <MudIcon Icon="@Icons.Material.Filled.Shield" Color="Color.Success" />
-                <MudText Typo="Typo.body2">Dados armazenados localmente</MudText>
+                <MudText Typo="Typo.body2">@T["Sobre.Local"]</MudText>
             </div>
         </MudItem>
     </MudGrid>
 
     <MudDivider Class="my-4" />
-    <MudText Typo="Typo.body2">Desenvolvido pela <b>AZ Sistemas</b></MudText>
-    <MudText Typo="Typo.caption" Color="Color.Secondary">Versão @AppInfo.Current.VersionString</MudText>
+    <MudText Typo="Typo.body2">@T["Sobre.Desenvolvido"] <b>AZ Sistemas</b></MudText>
+    <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Sobre.Versao", AppInfo.Current.VersionString]</MudText>
 </MudPaper>
 
 <MudPaper Class="pa-4 mb-4" Elevation="3" Style="border-left: 4px solid var(--mud-palette-secondary);">
     <div class="d-flex align-center ga-2 mb-2">
         <MudIcon Icon="@Icons.Material.Filled.Favorite" Color="Color.Error" />
-        <MudText Typo="Typo.h6">Ajude a manter o projeto vivo</MudText>
+        <MudText Typo="Typo.h6">@T["Sobre.DoacaoTitulo"]</MudText>
     </div>
 
     <MudText Typo="Typo.body1" Class="mb-2">
-        Se o Pro Orçamento ajuda na sua organização, considere contribuir com <b>R$ 5,00</b>
-        ou com qualquer outro valor.
+        @T["Sobre.DoacaoTexto", T["App.Nome"].Value] <b>R$ 5,00</b>
+        @T["Sobre.DoacaoTextoFinal"]
     </MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        A doação é opcional, não libera recursos extras e ajuda na manutenção,
-        nas correções e nas próximas melhorias do aplicativo.
+        @T["Sobre.DoacaoDetalhe"]
     </MudText>
 
     <div class="d-flex flex-wrap ga-2 mb-4">
         <MudButton Variant="Variant.Filled" Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.Favorite"
                    OnClick="@(() => CopiarChavePixAsync(true))">
-            Doar R$ 5,00
+            @T["Sobre.Doar5"]
         </MudButton>
         <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.VolunteerActivism"
                    OnClick="@(() => CopiarChavePixAsync(false))">
-            Doar outro valor
+            @T["Sobre.DoarOutro"]
         </MudButton>
     </div>
 
     <MudPaper Outlined="true" Class="pa-3">
-        <MudText Typo="Typo.caption" Color="Color.Secondary">Chave PIX (CNPJ)</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Sobre.PixRotulo"]</MudText>
         <div class="d-flex align-center justify-space-between ga-2">
             <MudText Typo="Typo.body1"><b>@ChavePix</b></MudText>
-            <MudTooltip Text="Copiar chave PIX">
+            <MudTooltip Text="@T["Sobre.PixCopiar"]">
                 <MudIconButton Icon="@Icons.Material.Filled.ContentCopy" Color="Color.Primary"
                                OnClick="@(() => CopiarChavePixAsync(false))" />
             </MudTooltip>
         </div>
     </MudPaper>
     <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2">
-        Ao tocar em uma opção, a chave PIX será copiada. Depois, abra o aplicativo do seu banco
-        e informe o valor da contribuição.
+        @T["Sobre.PixAjuda"]
     </MudText>
 </MudPaper>
 
 <MudPaper Class="pa-4" Elevation="2">
-    <MudText Typo="Typo.h6" Class="mb-1">Acompanhe o projeto</MudText>
+    <MudText Typo="Typo.h6" Class="mb-1">@T["Sobre.ProjetoTitulo"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-        Veja outros projetos, novidades e informações sobre o desenvolvedor.
+        @T["Sobre.ProjetoDetalhe"]
     </MudText>
     <div class="d-flex flex-wrap ga-2">
         <MudButton Variant="Variant.Text" Color="Color.Primary"
@@ -114,13 +112,13 @@
             await Clipboard.Default.SetTextAsync(ChavePix);
             Snackbar.Add(
                 sugerirCincoReais
-                    ? "Chave PIX copiada. Abra seu banco e envie R$ 5,00."
-                    : "Chave PIX copiada. Abra seu banco e escolha o valor.",
+                    ? T["Sobre.PixCopiada5"].Value
+                    : T["Sobre.PixCopiada"].Value,
                 Severity.Success);
         }
         catch (Exception)
         {
-            Snackbar.Add("Não foi possível copiar a chave PIX.", Severity.Error);
+            Snackbar.Add(T["Sobre.PixFalha"].Value, Severity.Error);
         }
     }
 
@@ -132,7 +130,7 @@
         }
         catch (Exception)
         {
-            Snackbar.Add("Não foi possível abrir o link.", Severity.Error);
+            Snackbar.Add(T["Sobre.LinkFalha"].Value, Severity.Error);
         }
     }
 }

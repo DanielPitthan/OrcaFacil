@@ -1,4 +1,5 @@
 using System.Text;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Lancamentos;
 
@@ -21,7 +22,7 @@ public static class FaturaCsvLayout
     /// <summary>Acima disto o arquivo é recusado. A leitura do fluxo para em 1 MB + 1 byte, sem interpretar o conteúdo.</summary>
     public const int TamanhoMaximoBytes = 1_048_576;
 
-    public const string MensagemArquivoGrande = "O arquivo passa de 1 MB. Nada foi importado.";
+    public static string MensagemArquivoGrande => Textos.Obter("Csv.ArquivoGrande");
 
     public const string ColunaData = "Data";
     public const string ColunaDescricao = "Descricao";

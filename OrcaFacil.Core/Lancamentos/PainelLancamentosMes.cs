@@ -1,6 +1,7 @@
 using System.Globalization;
 using OrcaFacil.Core.Entities;
 using OrcaFacil.Core.Enums;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Lancamentos;
 
@@ -299,9 +300,10 @@ public sealed class PainelLancamentosMes
     {
         var linhas = grupo.Select(l => Linha(l, cultura)).ToList();
         var liquido = linhas.Sum(l => l.Tipo == TipoTransacao.Receita ? l.Valor : -l.Valor);
-        var dia = cultura.DateTimeFormat.GetAbbreviatedDayName(grupo.Key.DayOfWeek).TrimEnd('.');
-        var mes = cultura.DateTimeFormat.GetAbbreviatedMonthName(grupo.Key.Month).TrimEnd('.');
-        var cabecalho = $"{dia}, {grupo.Key.Day} {mes}".ToUpper(cultura);
+        var idioma = Idiomas.CulturaAtual;
+        var dia = idioma.DateTimeFormat.GetAbbreviatedDayName(grupo.Key.DayOfWeek).TrimEnd('.');
+        var mes = idioma.DateTimeFormat.GetAbbreviatedMonthName(grupo.Key.Month).TrimEnd('.');
+        var cabecalho = $"{dia}, {grupo.Key.Day} {mes}".ToUpper(idioma);
         var texto = FormatadorMoeda.FormatarLiquido(liquido, cultura);
 
         return new GrupoDiaLancamentos(grupo.Key, cabecalho, liquido, texto, linhas);
@@ -313,10 +315,10 @@ public sealed class PainelLancamentosMes
         var ehCartao = string.Equals(categoria, "Cartão de Crédito", StringComparison.OrdinalIgnoreCase);
         var quantidade = lancamento.Itens?.Count ?? 0;
         var soma = lancamento.Itens?.Sum(ItensFaturaRegras.ValorAssinado) ?? 0m;
-        var itens = quantidade == 1 ? "1 item" : $"{quantidade} itens";
-        var subtitulo = ehCartao ? $"Cartão de crédito · {itens}" : categoria;
+        var itens = $"{quantidade} {Textos.Obter(quantidade == 1 ? "Lanc.ItemUm" : "Lanc.ItemVarios")}";
+        var subtitulo = ehCartao ? $"{Textos.Obter("Lanc.CartaoCredito")} · {itens}" : categoria;
         string? classificados = ehCartao && soma < lancamento.Valor
-            ? FormatadorMoeda.FormatarSaldo(soma, cultura) + " classificados"
+            ? Textos.Obter("Lanc.Classificados", FormatadorMoeda.FormatarSaldo(soma, cultura))
             : null;
 
         var pago = lancamento.Tipo == TipoTransacao.Receita || lancamento.Pago;
@@ -336,7 +338,7 @@ public sealed class PainelLancamentosMes
             pago,
             lancamento.Tipo == TipoTransacao.Despesa,
             textoValor,
-            pago ? "✓ Pago" : "A pagar",
+            Textos.Obter(pago ? "Lanc.StatusPago" : "Lanc.FiltroAPagar"),
             lancamento.Categoria?.Icone ?? "🏷️",
             lancamento.Categoria?.CorHex ?? "");
     }

@@ -1,21 +1,20 @@
 @using Microsoft.EntityFrameworkCore
 @using OrcaFacil.Core.Armazenamento.Espelho.Pasta
-@using OrcaFacil.Core.Dirpf
 @using OrcaFacil.Core.Exportacao
 @using OrcaFacil.Core.Llm
 @implements IDisposable
 @inject IDbContextFactory<AppDbContext> ContextoFactory
 @inject IConfiguracaoService Configuracao
 @inject ICompartilhadorArquivoLocal Compartilhador
-@inject IDialogService DialogService
+@inject IStringLocalizer<Textos> T
 
 <MudPaper Class="pa-4 mt-4" Elevation="2">
-    <MudText Typo="Typo.subtitle1" Class="mb-2">Planilha</MudText>
-    <p id="aviso-planilha-clara" class="mb-3" role="note">O arquivo exportado não é criptografado e contém os dados financeiros em claro.</p>
+    <MudText Typo="Typo.subtitle1" Class="mb-2">@T["Planilha.Titulo"]</MudText>
+    <p id="aviso-planilha-clara" class="mb-3" role="note">@T["Planilha.AvisoClaro"]</p>
 
     @if (Orquestrador.Exportando)
     {
-        <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-3" aria-label="Exportando a planilha" />
+        <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-3" aria-label="@T["Planilha.ExportandoAria"]" />
     }
 
     @if (!string.IsNullOrEmpty(Orquestrador.Aviso))
@@ -28,91 +27,22 @@
                Disabled="@Orquestrador.Exportando"
                aria-describedby="aviso-planilha-clara"
                OnClick="ExportarAsync">
-        @(Orquestrador.Exportando ? "Exportando…" : "Exportar para Excel")
-    </MudButton>
-
-    <MudNumericField T="int" @bind-Value="_anoBase" Label="Ano-base" Min="1900" Max="2200"
-                     Variant="Variant.Text" Margin="Margin.Dense" Class="mt-4" Style="max-width: 8rem;"
-                     InputMode="InputMode.numeric" UserAttributes="@AtributosAno" />
-    @if (OrquestradorDirpf.Exportando)
-    {
-        <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-3" aria-label="Gerando a DIRPF" />
-    }
-    @if (!string.IsNullOrEmpty(OrquestradorDirpf.Aviso))
-    {
-        <MudAlert Severity="@(OrquestradorDirpf.FolhaAberta ? Severity.Info : Severity.Error)" Dense="true" Class="mb-3">@OrquestradorDirpf.Aviso</MudAlert>
-    }
-    <MudButton Variant="Variant.Filled"
-               Color="Color.Primary"
-               Class="mt-3"
-               Disabled="@OrquestradorDirpf.Exportando"
-               aria-describedby="aviso-planilha-clara"
-               OnClick="ExportarDirpfAsync">
-        @(OrquestradorDirpf.Exportando ? "Gerando…" : "Gerar DIRPF")
-    </MudButton>
-
-    @if (OrquestradorDarf.Exportando)
-    {
-        <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-3" aria-label="Gerando os DARFs" />
-    }
-    @if (!string.IsNullOrEmpty(OrquestradorDarf.Aviso))
-    {
-        <MudAlert Severity="@(OrquestradorDarf.FolhaAberta ? Severity.Info : Severity.Error)" Dense="true" Class="mb-3">@OrquestradorDarf.Aviso</MudAlert>
-    }
-    @if (!string.IsNullOrEmpty(_darfComplementar))
-    {
-        <p class="of-darf-complementar" role="status">@_darfComplementar</p>
-    }
-    <MudButton Variant="Variant.Filled"
-               Color="Color.Primary"
-               Class="mt-3"
-               Disabled="@OrquestradorDarf.Exportando"
-               aria-describedby="aviso-planilha-clara"
-               OnClick="ExportarDarfAsync">
-        @(OrquestradorDarf.Exportando ? "Gerando…" : "Gerar DARFs")
+        @(Orquestrador.Exportando ? T["Planilha.Exportando"] : T["Planilha.BotaoExportar"])
     </MudButton>
 </MudPaper>
 
 @code {
     private static readonly OrquestradorExportacaoPlanilha Orquestrador = new(TimeProvider.System);
-    private static readonly OrquestradorExportacaoPlanilha OrquestradorDirpf = new(TimeProvider.System);
-    private static readonly OrquestradorExportacaoPlanilha OrquestradorDarf = new(TimeProvider.System);
     private AcompanhamentoExportacaoPlanilha? _acompanhamento;
-    private AcompanhamentoExportacaoPlanilha? _acompanhamentoDirpf;
-    private AcompanhamentoExportacaoPlanilha? _acompanhamentoDarf;
-    private static readonly Dictionary<string, object?> AtributosAno = new()
-    {
-        ["inputmode"] = "numeric"
-    };
-
-    private int _anoBase;
-    private string? _darfComplementar;
-    private bool _pedindoIrrf;
-    private List<CampoIrrfDarf>? _irrfConfirmado;
 
     protected override void OnInitialized()
     {
-        _anoBase = AnoBaseDirpf.Anterior(TimeProvider.System.GetLocalNow().DateTime);
         _acompanhamento = new AcompanhamentoExportacaoPlanilha(Orquestrador, () => InvokeAsync(StateHasChanged));
-        _acompanhamentoDirpf = new AcompanhamentoExportacaoPlanilha(OrquestradorDirpf, () => InvokeAsync(StateHasChanged));
-        _acompanhamentoDarf = new AcompanhamentoExportacaoPlanilha(OrquestradorDarf, () => InvokeAsync(StateHasChanged));
-    }
-
-    protected override async Task OnInitializedAsync()
-    {
-        await using var contexto = await ContextoFactory.CreateDbContextAsync();
-        _darfComplementar = await contexto.LogsEvento.AsNoTracking()
-            .Where(log => log.Tipo == TipoLogEvento.Sistema && log.Mensagem.StartsWith(AvisoDarfComplementar.Prefixo))
-            .OrderByDescending(log => log.Id)
-            .Select(log => log.Mensagem)
-            .FirstOrDefaultAsync();
     }
 
     public void Dispose()
     {
         _acompanhamento?.Dispose();
-        _acompanhamentoDirpf?.Dispose();
-        _acompanhamentoDarf?.Dispose();
     }
 
     private async Task ExportarAsync()
@@ -163,7 +93,7 @@
 
     private async Task<DesfechoCompartilhamentoPlanilha> AbrirFolha(string caminho)
     {
-        var resultado = await Compartilhador.CompartilharAsync(caminho, "Exportar para Excel");
+        var resultado = await Compartilhador.CompartilharAsync(caminho, T["Planilha.BotaoExportar"].Value);
         if (resultado.Sucesso)
             return DesfechoCompartilhamentoPlanilha.FolhaAberta;
 
@@ -188,175 +118,5 @@
             Url = Configuracao.UrlInteligencia,
             Modelo = Configuracao.ModeloInteligencia
         };
-    }
-
-    private async Task ExportarDirpfAsync()
-    {
-        var ano = _anoBase;
-        try
-        {
-            var tarefa = OrquestradorDirpf.ExportarAsync(
-                MontarConfiguracao,
-                () => FileSystem.CacheDirectory,
-                (caminho, _) => GravarDirpf(caminho, ano),
-                AbrirDirpf);
-            if (tarefa.IsCompletedSuccessfully && !tarefa.Result.Executou)
-                return;
-
-            await tarefa;
-        }
-        catch (Exception ex)
-        {
-            await AvisarFalhaDirpfAsync(ex);
-        }
-    }
-
-    private async Task AvisarFalhaDirpfAsync(Exception ex)
-    {
-        _acompanhamentoDirpf?.RegistrarFalha(ex);
-        try
-        {
-            await InvokeAsync(StateHasChanged);
-        }
-        catch (ObjectDisposedException)
-        {
-        }
-        catch (Exception falha)
-        {
-            _acompanhamentoDirpf?.RegistrarFalha(falha);
-        }
-    }
-
-    private void GravarDirpf(string caminho, int anoBase)
-    {
-        using var contexto = ContextoFactory.CreateDbContext();
-        using (var destino = new FileStream(caminho, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-        {
-            ExportadorDirpf.Exportar(contexto, anoBase, destino);
-            destino.Flush();
-        }
-    }
-
-    private async Task<DesfechoCompartilhamentoPlanilha> AbrirDirpf(string caminho)
-    {
-        var resultado = await Compartilhador.CompartilharAsync(caminho, "Gerar DIRPF");
-        if (resultado.Sucesso)
-            return DesfechoCompartilhamentoPlanilha.FolhaAberta;
-
-        if (resultado.Codigo == CodigoFalhaPastaEspelho.Cancelado)
-            return DesfechoCompartilhamentoPlanilha.Cancelado;
-
-        return DesfechoCompartilhamentoPlanilha.Falhou;
-    }
-
-    private async Task ExportarDarfAsync()
-    {
-        if (_pedindoIrrf)
-            return;
-
-        var ano = _anoBase;
-        _pedindoIrrf = true;
-        _irrfConfirmado = null;
-        try
-        {
-            var decisao = await PreparoGeracaoDarf.DecidirAsync(ano, () => ConfirmarIrrfAsync(ano));
-            if (!decisao.GerarArquivo)
-            {
-                if (decisao.Aviso is not null)
-                    await ExecutarGeracaoDarfAsync(ano);
-
-                return;
-            }
-
-            await ExecutarGeracaoDarfAsync(ano);
-        }
-        catch (Exception ex)
-        {
-            await AvisarFalhaDarfAsync(ex);
-        }
-        finally
-        {
-            _pedindoIrrf = false;
-        }
-    }
-
-    private async Task<bool> ConfirmarIrrfAsync(int ano)
-    {
-        List<CampoIrrfDarf> campos;
-        using (var contexto = ContextoFactory.CreateDbContext())
-            campos = CapturaIrrfDarf.Montar(contexto, ano);
-
-        var parametros = new DialogParameters<IrrfDarfDialog> { { x => x.Campos, campos } };
-        var opcoes = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true };
-        var dialog = await DialogService.ShowAsync<IrrfDarfDialog>($"IRRF de {ano}", parametros, opcoes);
-        var resultado = await dialog.Result;
-        if (resultado is not { Canceled: false, Data: List<CampoIrrfDarf> confirmados })
-            return false;
-
-        _irrfConfirmado = confirmados;
-        return true;
-    }
-
-    private async Task ExecutarGeracaoDarfAsync(int ano)
-    {
-        try
-        {
-            var tarefa = OrquestradorDarf.ExportarAsync(
-                MontarConfiguracao,
-                () => FileSystem.CacheDirectory,
-                (caminho, _) => GravarDarf(caminho, ano),
-                AbrirDarf);
-            if (tarefa.IsCompletedSuccessfully && !tarefa.Result.Executou)
-                return;
-
-            await tarefa;
-        }
-        catch (Exception ex)
-        {
-            await AvisarFalhaDarfAsync(ex);
-        }
-    }
-
-    private async Task AvisarFalhaDarfAsync(Exception ex)
-    {
-        _acompanhamentoDarf?.RegistrarFalha(ex);
-        try
-        {
-            await InvokeAsync(StateHasChanged);
-        }
-        catch (ObjectDisposedException)
-        {
-        }
-        catch (Exception falha)
-        {
-            _acompanhamentoDarf?.RegistrarFalha(falha);
-        }
-    }
-
-    private void GravarDarf(string caminho, int anoBase)
-    {
-        ExportadorDarf.ExigirAno(anoBase);
-        using var contexto = ContextoFactory.CreateDbContext();
-        if (_irrfConfirmado is not null)
-            CapturaIrrfDarf.Salvar(contexto, anoBase, _irrfConfirmado);
-
-        var irrf = CapturaIrrfDarf.Listar(contexto, anoBase);
-        using (var destino = new FileStream(caminho, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-        {
-            ExportadorDarf.Exportar(contexto, anoBase, destino, irrf);
-            destino.Flush();
-        }
-    }
-
-    private async Task<DesfechoCompartilhamentoPlanilha> AbrirDarf(string caminho)
-    {
-        var resultado = await Compartilhador.CompartilharAsync(caminho, "Gerar DARFs");
-        if (resultado.Sucesso)
-            return DesfechoCompartilhamentoPlanilha.FolhaAberta;
-
-        if (resultado.Codigo == CodigoFalhaPastaEspelho.Cancelado)
-            return DesfechoCompartilhamentoPlanilha.Cancelado;
-
-        return DesfechoCompartilhamentoPlanilha.Falhou;
     }
 }

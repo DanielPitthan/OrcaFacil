@@ -1,4 +1,5 @@
 using System.Text;
+using OrcaFacil.Core.Idioma;
 
 namespace OrcaFacil.Core.Cesta;
 
@@ -53,13 +54,13 @@ public static class ProdutoCestaCsv
 
             if (string.IsNullOrWhiteSpace(nome))
             {
-                erros.Add($"Linha {numero}: informe o nome do produto.");
+                erros.Add(Textos.Obter("Cesta.ErroLinhaInformeNome", numero));
                 continue;
             }
 
             if (nome.Length > 80)
             {
-                erros.Add($"Linha {numero}: o nome pode ter no máximo 80 caracteres.");
+                erros.Add(Textos.Obter("Cesta.ErroLinhaNomeMaximo", numero));
                 continue;
             }
 
@@ -67,7 +68,7 @@ public static class ProdutoCestaCsv
         }
 
         if (linhas.Count == 0 && erros.Count == 0)
-            erros.Add("O arquivo não tem produtos.");
+            erros.Add(Textos.Obter("Cesta.ArquivoSemProdutos"));
 
         return new Leitura(linhas, erros);
     }

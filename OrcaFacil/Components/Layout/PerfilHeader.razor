@@ -1,14 +1,15 @@
 @inject IPerfilContext PerfilContext
 @inject IFotoPerfilService FotoPerfilService
 @inject NavigationManager NavigationManager
+@inject IStringLocalizer<Textos> T
 @implements IDisposable
 
-<MudPaper Class="pa-4 mb-2 d-flex align-center" Elevation="0" Style="cursor:pointer;"
+<MudPaper Class="pa-4 mb-2 d-flex align-center" Elevation="0" Style="cursor:pointer;" data-tour="perfil-cabecalho"
           @onclick="@(() => NavigationManager.NavigateTo("/perfil"))">
     <MudAvatar Class="mr-3" Color="Color.Secondary">
         @if (_fotoDataUrl is not null)
         {
-            <MudImage Src="@_fotoDataUrl" Alt="Foto do perfil" ObjectFit="ObjectFit.Cover" />
+            <MudImage Src="@_fotoDataUrl" Alt="@T["Perfil.FotoAlt"]" ObjectFit="ObjectFit.Cover" />
         }
         else
         {
@@ -16,8 +17,8 @@
         }
     </MudAvatar>
     <div>
-        <MudText Typo="Typo.subtitle1">Olá, @NomeExibicao</MudText>
-        <MudText Typo="Typo.caption" Color="Color.Secondary">Ver meu perfil</MudText>
+        <MudText Typo="Typo.subtitle1">@T["Perfil.Ola", NomeExibicao]</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Secondary">@T["Perfil.VerMeuPerfil"]</MudText>
     </div>
 </MudPaper>
 <MudDivider Style="flex:none" />
@@ -25,7 +26,7 @@
 @code {
     private string? _fotoDataUrl;
 
-    private string NomeExibicao => PerfilContext.Atual?.Apelido ?? PerfilContext.Atual?.Nome ?? "usuário";
+    private string NomeExibicao => PerfilContext.Atual?.Apelido ?? PerfilContext.Atual?.Nome ?? T["Perfil.UsuarioPadrao"].Value;
 
     protected override void OnInitialized()
     {

@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Maui.Storage;
 using OrcaFacil.Core.Exportacao;
 using OrcaFacil.Services.Interfaces;

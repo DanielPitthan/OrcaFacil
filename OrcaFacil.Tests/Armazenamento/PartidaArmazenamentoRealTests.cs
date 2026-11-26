@@ -1137,51 +1137,6 @@ public class PartidaArmazenamentoRealTests : IClassFixture<PartidaArmazenamentoR
             case nameof(AppDbContext.LogsEvento):
                 ctx.LogsEvento.Add(new LogEvento { Tipo = TipoLogEvento.Sistema, Mensagem = "dado-real", CriadoEm = quando });
                 break;
-            case nameof(AppDbContext.AtivosFinanceiros):
-                ctx.AtivosFinanceiros.Add(new AtivoFinanceiro { Ticker = "PETR4", Nome = "dado-real", Tipo = TipoAtivo.Acao });
-                break;
-            case nameof(AppDbContext.OperacoesAtivo):
-                ctx.OperacoesAtivo.Add(new OperacaoAtivo
-                {
-                    AtivoId = 1,
-                    MembroFamiliaId = 1,
-                    Tipo = TipoOperacao.Compra,
-                    Data = quando,
-                    Quantidade = 3m,
-                    PrecoUnitario = 7m
-                });
-                break;
-            case nameof(AppDbContext.Proventos):
-                ctx.Proventos.Add(new Provento
-                {
-                    AtivoId = 1,
-                    MembroFamiliaId = 1,
-                    Tipo = TipoProvento.Rendimento,
-                    DataPagamento = quando,
-                    ValorLiquido = 8.5m
-                });
-                break;
-            case nameof(AppDbContext.TitulosRendaFixa):
-                ctx.TitulosRendaFixa.Add(new TituloRendaFixa
-                {
-                    Tipo = TipoTituloRendaFixa.CDB,
-                    Codigo = "CDB9268YCA7",
-                    Nome = "dado-real",
-                    Corretora = "XP"
-                });
-                break;
-            case nameof(AppDbContext.OperacoesRendaFixa):
-                ctx.OperacoesRendaFixa.Add(new OperacaoRendaFixa
-                {
-                    TituloRendaFixaId = 1,
-                    Tipo = TipoOperacaoRendaFixa.Aplicacao,
-                    Data = quando,
-                    Quantidade = 0.06m,
-                    PrecoUnitario = 1.12345678m,
-                    Valor = 12.34m,
-                    Origem = OrigemOperacaoRendaFixa.Manual
-                });
-                break;
             case nameof(AppDbContext.ProdutosCesta):
                 ctx.ProdutosCesta.Add(new ProdutoCesta { Nome = "dado-real", CategoriaId = 1 });
                 break;
@@ -1203,37 +1158,6 @@ public class PartidaArmazenamentoRealTests : IClassFixture<PartidaArmazenamentoR
             case nameof(AppDbContext.RegrasCatalogoComprovante):
                 ctx.RegrasCatalogoComprovante.Add(new RegraCatalogoComprovante { LimiteProdutos = 50 });
                 break;
-            case nameof(AppDbContext.RegrasFiscais):
-                ctx.RegrasFiscais.Add(new RegraFiscal
-                {
-                    Codigo = "RV.TesteUsuario",
-                    Valor = 1m,
-                    VigenciaInicio = quando,
-                    EhSistema = false
-                });
-                break;
-            case nameof(AppDbContext.CodigosDirpf):
-                ctx.CodigosDirpf.Add(new CodigoDirpf
-                {
-                    Ficha = TipoFichaDirpf.Bem,
-                    TipoAtivo = TipoAtivo.Acao,
-                    Grupo = "03",
-                    Codigo = "99",
-                    Descricao = "dado-real",
-                    VigenciaInicio = quando,
-                    EhSistema = false
-                });
-                break;
-            case nameof(AppDbContext.IrrfInformados):
-                ctx.IrrfInformados.Add(new IrrfInformado
-                {
-                    MembroFamiliaId = 1,
-                    Ano = 2024,
-                    Mes = 6,
-                    Cesta = CestaApuracaoIr.Comum,
-                    Valor = 3.50m
-                });
-                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(conjunto), conjunto, "Conjunto sem inserção de teste.");
         }
@@ -1252,11 +1176,6 @@ public class PartidaArmazenamentoRealTests : IClassFixture<PartidaArmazenamentoR
             nameof(AppDbContext.Metas) => await ctx.Metas.AnyAsync(meta => meta.Nome == "dado-real"),
             nameof(AppDbContext.FechamentosPeriodo) => await ctx.FechamentosPeriodo.AnyAsync(fechamento => fechamento.Mes == 9 && fechamento.Ano == 2026),
             nameof(AppDbContext.LogsEvento) => await ctx.LogsEvento.AnyAsync(log => log.Mensagem == "dado-real"),
-            nameof(AppDbContext.AtivosFinanceiros) => await ctx.AtivosFinanceiros.AnyAsync(ativo => ativo.Ticker == "PETR4"),
-            nameof(AppDbContext.OperacoesAtivo) => await ctx.OperacoesAtivo.AnyAsync(operacao => operacao.Quantidade == 3m && operacao.PrecoUnitario == 7m),
-            nameof(AppDbContext.Proventos) => await ctx.Proventos.AnyAsync(provento => provento.ValorLiquido == 8.5m),
-            nameof(AppDbContext.TitulosRendaFixa) => await ctx.TitulosRendaFixa.AnyAsync(titulo => titulo.Codigo == "CDB9268YCA7"),
-            nameof(AppDbContext.OperacoesRendaFixa) => await ctx.OperacoesRendaFixa.AnyAsync(operacao => operacao.Quantidade == 0.06m && operacao.Valor == 12.34m),
             nameof(AppDbContext.ProdutosCesta) => await ctx.ProdutosCesta.AnyAsync(produto => produto.Nome == "dado-real"),
             nameof(AppDbContext.LocaisCompra) => await ctx.LocaisCompra.AnyAsync(local => local.Nome == "dado-real"),
             nameof(AppDbContext.ComprasCesta) => await ctx.ComprasCesta.AnyAsync(compra => compra.Mes == 8 && compra.Ano == 2026),
@@ -1264,9 +1183,6 @@ public class PartidaArmazenamentoRealTests : IClassFixture<PartidaArmazenamentoR
             nameof(AppDbContext.Cartoes) => await ctx.Cartoes.AnyAsync(cartao => cartao.Nome == "dado-real"),
             nameof(AppDbContext.RecargasCartao) => await ctx.RecargasCartao.AnyAsync(recarga => recarga.Valor == 42.5m),
             nameof(AppDbContext.RegrasCatalogoComprovante) => await ctx.RegrasCatalogoComprovante.AnyAsync(regra => regra.LimiteProdutos == 50),
-            nameof(AppDbContext.RegrasFiscais) => await ctx.RegrasFiscais.AnyAsync(regra => regra.Codigo == "RV.TesteUsuario"),
-            nameof(AppDbContext.CodigosDirpf) => await ctx.CodigosDirpf.AnyAsync(codigo => codigo.Descricao == "dado-real"),
-            nameof(AppDbContext.IrrfInformados) => await ctx.IrrfInformados.AnyAsync(irrf => irrf.Valor == 3.50m),
             _ => false
         };
 

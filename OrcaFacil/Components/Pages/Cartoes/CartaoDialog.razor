@@ -1,27 +1,29 @@
+@inject IStringLocalizer<Textos> T
+
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
-            <MudTextField @ref="_nome" T="string" @bind-Value="Modelo.Nome" Label="Nome do cartão"
-                          Required="true" RequiredError="Informe o nome" MaxLength="80" Class="mb-3"
-                          Placeholder="Ex.: Nubank, Alelo Alimentação" />
+            <MudTextField @ref="_nome" T="string" @bind-Value="Modelo.Nome" Label="@T["Cartao.Nome"]"
+                          Required="true" RequiredError="@T["Cartao.NomeObrigatorio"]" MaxLength="80" Class="mb-3"
+                          Placeholder="@T["Cartao.NomeExemplo"]" />
 
-            <MudTextField T="string" @bind-Value="Modelo.Bandeira" Label="Bandeira"
-                          Required="true" RequiredError="Informe a bandeira" MaxLength="40" Class="mb-3"
-                          Placeholder="Ex.: Mastercard, Visa, Elo, Alelo" />
+            <MudTextField T="string" @bind-Value="Modelo.Bandeira" Label="@T["Cartao.Bandeira"]"
+                          Required="true" RequiredError="@T["Cartao.BandeiraObrigatoria"]" MaxLength="40" Class="mb-3"
+                          Placeholder="@T["Cartao.BandeiraExemplo"]" />
 
-            <MudTextField T="string" @bind-Value="Modelo.UltimosDigitos" Label="4 últimos números"
-                          Required="true" RequiredError="Informe os 4 últimos números" MaxLength="4" Class="mb-3"
-                          Placeholder="Ex.: 1234"
+            <MudTextField T="string" @bind-Value="Modelo.UltimosDigitos" Label="@T["Cartao.Digitos"]"
+                          Required="true" RequiredError="@T["Cartao.DigitosObrigatorios"]" MaxLength="4" Class="mb-3"
+                          Placeholder="@T["Cartao.DigitosExemplo"]"
                           InputMode="InputMode.numeric" UserAttributes="@AtributosDigitos" />
 
-            <MudSelect T="TipoCartao" @bind-Value="Modelo.Tipo" Label="Finalidade" Class="mb-3">
-                <MudSelectItem Value="TipoCartao.Credito">Cartão de Crédito</MudSelectItem>
-                <MudSelectItem Value="TipoCartao.Beneficio">Cartão de Benefício</MudSelectItem>
+            <MudSelect T="TipoCartao" @bind-Value="Modelo.Tipo" Label="@T["Cartao.Finalidade"]" Class="mb-3">
+                <MudSelectItem Value="TipoCartao.Credito">@T["Cartao.Credito"]</MudSelectItem>
+                <MudSelectItem Value="TipoCartao.Beneficio">@T["Cartao.Beneficio"]</MudSelectItem>
             </MudSelect>
 
             @if (Modelo.Tipo == TipoCartao.Beneficio)
             {
-                <MudSelect T="TipoCartaoBeneficio?" @bind-Value="Modelo.TipoBeneficio" Label="Tipo do benefício" Class="mb-3">
+                <MudSelect T="TipoCartaoBeneficio?" @bind-Value="Modelo.TipoBeneficio" Label="@T["Cartao.TipoBeneficio"]" Class="mb-3">
                     @foreach (var tipo in Enum.GetValues<TipoCartaoBeneficio>())
                     {
                         <MudSelectItem T="TipoCartaoBeneficio?" Value="@tipo">@tipo.Rotulo()</MudSelectItem>
@@ -31,7 +33,7 @@
 
             @if (Modelo.Id is not null)
             {
-                <MudCheckBox T="bool" @bind-Value="Modelo.Ativo" Label="Ativo" />
+                <MudCheckBox T="bool" @bind-Value="Modelo.Ativo" Label="@T["Cartao.Ativo"]" />
             }
 
             @if (_erro is not null)
@@ -41,8 +43,8 @@
         </MudForm>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => MudDialog.Cancel())">Cancelar</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">Salvar</MudButton>
+        <MudButton OnClick="@(() => MudDialog.Cancel())">@T["Comum.Cancelar"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">@T["Comum.Salvar"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -77,7 +79,7 @@
         var digitos = Modelo.UltimosDigitos?.Trim() ?? string.Empty;
         if (digitos.Length != 4 || !digitos.All(char.IsAsciiDigit))
         {
-            _erro = "Informe exatamente os 4 últimos números do cartão.";
+            _erro = T["Cartao.DigitosInvalidos"].Value;
             return;
         }
 

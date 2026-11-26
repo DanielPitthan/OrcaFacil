@@ -1,13 +1,15 @@
+@inject IStringLocalizer<Textos> T
+
 <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Color="Color.Inherit" Edge="Edge.Start"
-               aria-label="Voltar" OnClick="OnVoltar" />
+               aria-label="@T["Lanc.Voltar"]" OnClick="OnVoltar" />
 <div class="of-appbar-titulos">
-    <span class="of-appbar-titulo">Fatura do cartão</span>
+    <span class="of-appbar-titulo">@T["Lanc.FaturaCartao"]</span>
     <span class="of-appbar-sub">@Subtitulo</span>
 </div>
-<MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" AriaLabel="Ações da fatura"
+<MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" AriaLabel="@T["Lanc.AcoesFatura"]"
          AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
-    <MudMenuItem Disabled="@(!PodeExcluir)" OnClick="OnExcluir">Excluir</MudMenuItem>
-    <MudMenuItem Disabled="@(!PodeDuplicar)" OnClick="OnDuplicar">Duplicar</MudMenuItem>
+    <MudMenuItem Disabled="@(!PodeExcluir)" OnClick="OnExcluir">@T["Comum.Excluir"]</MudMenuItem>
+    <MudMenuItem Disabled="@(!PodeDuplicar)" OnClick="OnDuplicar">@T["Lanc.Duplicar"]</MudMenuItem>
 </MudMenu>
 
 @code {

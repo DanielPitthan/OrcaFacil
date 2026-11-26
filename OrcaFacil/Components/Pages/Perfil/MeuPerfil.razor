@@ -1,20 +1,21 @@
 @page "/perfil"
 @inject IPerfilContext PerfilContext
 @inject IFotoPerfilService FotoPerfilService
+@inject IStringLocalizer<Textos> T
 @inject ISnackbar Snackbar
 
 <div class="pro-sticky-header">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Meu Perfil</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Menu.Perfil"]</b></MudText>
     </div>
 </div>
 
-<MudPaper Class="pa-4" Elevation="2">
-    <div class="d-flex flex-column align-center mb-4">
+<MudPaper Class="pa-4" Elevation="2" data-tour="perfil-dados">
+    <div class="d-flex flex-column align-center mb-4" data-tour="perfil-foto">
         <MudAvatar Style="width:112px;height:112px;font-size:3rem;" Color="Color.Secondary">
             @if (_fotoDataUrl is not null)
             {
-                <MudImage Src="@_fotoDataUrl" Alt="Foto do perfil" ObjectFit="ObjectFit.Cover" />
+                <MudImage Src="@_fotoDataUrl" Alt="@T["Wizard.Foto"]" ObjectFit="ObjectFit.Cover" />
             }
             else
             {
@@ -25,31 +26,31 @@
         <div class="d-flex flex-wrap justify-center ga-2 mt-3">
             <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                        StartIcon="@Icons.Material.Filled.PhotoCamera" OnClick="TirarSelfieAsync" Disabled="_processandoFoto">
-                Tirar selfie
+                @T["Comum.TirarSelfie"]
             </MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                        StartIcon="@Icons.Material.Filled.PhotoLibrary" OnClick="EscolherDaGaleriaAsync" Disabled="_processandoFoto">
-                Galeria
+                @T["Comum.Galeria"]
             </MudButton>
             @if (_fotoPath is not null)
             {
                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                            StartIcon="@Icons.Material.Filled.RotateRight" OnClick="GirarFotoAsync" Disabled="_processandoFoto">
-                    Girar
+                    @T["Perfil.Girar"]
                 </MudButton>
                 <MudButton Variant="Variant.Text" Color="Color.Error" Size="Size.Small"
                            StartIcon="@Icons.Material.Filled.Delete" OnClick="RemoverFoto">
-                    Remover
+                    @T["Perfil.Remover"]
                 </MudButton>
             }
         </div>
     </div>
 
-    <MudTextField T="string" @bind-Value="_nome" Label="Nome" MaxLength="60" Class="mb-3" />
-    <MudTextField T="string" @bind-Value="_apelido" Label="Apelido (como prefere ser chamado)" MaxLength="40" Class="mb-3" />
+    <MudTextField T="string" @bind-Value="_nome" Label="@T["Perfil.Nome"]" MaxLength="60" Class="mb-3" />
+    <MudTextField T="string" @bind-Value="_apelido" Label="@T["Perfil.Apelido"]" MaxLength="40" Class="mb-3" />
 
     <div class="d-flex justify-end mt-3">
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">Salvar</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync">@T["Comum.Salvar"]</MudButton>
     </div>
 </MudPaper>
 
@@ -87,11 +88,11 @@
             _fotoPath = caminho;
             _fotoDataUrl = FotoPerfilService.ObterDataUrl(caminho);
             await PerfilContext.SalvarAsync(NomeValido(), _apelido, _fotoPath);
-            Snackbar.Add("Foto atualizada", Severity.Success);
+            Snackbar.Add(T["Comum.FotoAtualizada"].Value, Severity.Success);
         }
         catch (Exception ex) when (ex is InvalidOperationException or PermissionException or FeatureNotSupportedException)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
         finally
         {
@@ -111,11 +112,11 @@
             _fotoPath = caminho;
             _fotoDataUrl = FotoPerfilService.ObterDataUrl(caminho);
             await PerfilContext.SalvarAsync(NomeValido(), _apelido, _fotoPath);
-            Snackbar.Add("Foto girada", Severity.Success);
+            Snackbar.Add(T["Perfil.FotoGirada"].Value, Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add(ex.Message, Severity.Warning);
+            Snackbar.Add(Textos.TraduzirExcecao(ex.Message), Severity.Warning);
         }
         finally
         {
@@ -129,20 +130,20 @@
         _fotoPath = null;
         _fotoDataUrl = null;
         await PerfilContext.SalvarAsync(NomeValido(), _apelido, null);
-        Snackbar.Add("Foto removida", Severity.Info);
+        Snackbar.Add(T["Perfil.FotoRemovida"].Value, Severity.Info);
     }
 
     private async Task SalvarAsync()
     {
         if (string.IsNullOrWhiteSpace(_nome))
         {
-            Snackbar.Add("Informe seu nome", Severity.Warning);
+            Snackbar.Add(T["Perfil.InformeNome"].Value, Severity.Warning);
             return;
         }
 
         await PerfilContext.SalvarAsync(_nome, _apelido, _fotoPath);
-        Snackbar.Add("Perfil salvo", Severity.Success);
+        Snackbar.Add(T["Perfil.Salvo"].Value, Severity.Success);
     }
 
-    private string NomeValido() => string.IsNullOrWhiteSpace(_nome) ? PerfilContext.Atual?.Nome ?? "Usuário" : _nome;
+    private string NomeValido() => string.IsNullOrWhiteSpace(_nome) ? PerfilContext.Atual?.Nome ?? T["Perfil.UsuarioPadrao"].Value : _nome;
 }

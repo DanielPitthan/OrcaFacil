@@ -41,8 +41,8 @@ public class PreviaComprovanteTelaTests
         Assert.Contains("PrimarioDesabilitado", dialog, StringComparison.Ordinal);
         Assert.Contains("EmErro=\"EmErro\"", dialog, StringComparison.Ordinal);
         Assert.Contains("MostrarAdicionar=\"@Previa.PodeCadastrarTudo\"", dialog, StringComparison.Ordinal);
-        Assert.Contains("TextoAdicionar=\"Cadastrar tudo\"", dialog, StringComparison.Ordinal);
-        Assert.Contains(">Cadastrar</MudButton>", dialog, StringComparison.Ordinal);
+        Assert.Contains("TextoAdicionar=\"@T[\"Cesta.CadastrarTudo\"]\"", dialog, StringComparison.Ordinal);
+        Assert.Contains(">@T[\"Cesta.Cadastrar\"]</MudButton>", dialog, StringComparison.Ordinal);
         Assert.Contains("ProdutoCestaDialog", dialog, StringComparison.Ordinal);
         Assert.Contains("IniciarCadastro", dialog, StringComparison.Ordinal);
         Assert.Contains("CancelarCadastro", dialog, StringComparison.Ordinal);
@@ -51,7 +51,7 @@ public class PreviaComprovanteTelaTests
             dialog);
         Assert.DoesNotContain("SalvarCompraAsync", dialog, StringComparison.Ordinal);
 
-        Assert.Contains("SalvarCompraAsync(\"Nova compra\", modelo)", pagina, StringComparison.Ordinal);
+        Assert.Contains("SalvarCompraAsync(T[\"Cesta.NovaCompra\"].Value, modelo)", pagina, StringComparison.Ordinal);
         Assert.DoesNotContain("SalvarProduto", dialog, StringComparison.Ordinal);
 
         Assert.Contains("[Parameter] public Func<TItem, bool>? EmErro", lista, StringComparison.Ordinal);

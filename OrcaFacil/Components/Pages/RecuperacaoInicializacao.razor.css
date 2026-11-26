@@ -1,3 +1,191 @@
+/* Abertura alinhada à interface: o mesmo fundo, superfície e azul acinzentado
+   usados no dashboard. Sem color:#ffffff (teste de contraste). */
+
+.of-splash {
+    --splash-bg: light-dark(#EFF3F7, #12151B);
+    --splash-surface: light-dark(#FFFFFF, #1B1F27);
+    --splash-ink: light-dark(#1E2A33, #E8EAF0);
+    --splash-muted: light-dark(#5A6B78, #C9D1DD);
+    --splash-primary: light-dark(#426785, #6EA8FE);
+    --splash-primary-soft: light-dark(#659ECD, #659ECD);
+    --splash-sage: #A2B94F;
+    --splash-track: light-dark(rgba(66, 103, 133, 0.14), rgba(232, 234, 240, 0.12));
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+    background:
+        radial-gradient(circle at 50% 32%, rgba(101, 158, 205, 0.18), transparent 34%),
+        var(--of-background, var(--splash-bg));
+    color: var(--splash-ink);
+    text-align: center;
+    font-family: Manrope, "Segoe UI", sans-serif;
+}
+
+.of-splash-ceu {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.of-splash-orbe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.of-splash-orbe-a {
+    width: min(72vw, 420px);
+    height: min(72vw, 420px);
+    left: -18%;
+    top: 8%;
+    background: radial-gradient(circle at 35% 35%, rgba(101, 158, 205, 0.2), transparent 68%);
+    animation: of-splash-flutuar 12s ease-in-out infinite;
+}
+
+.of-splash-orbe-b {
+    width: min(64vw, 360px);
+    height: min(64vw, 360px);
+    right: -14%;
+    bottom: 6%;
+    background: radial-gradient(circle at 60% 40%, rgba(162, 185, 79, 0.13), transparent 70%);
+    animation: of-splash-flutuar 15s ease-in-out infinite reverse;
+}
+
+.of-splash-horizonte {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: 18%;
+    height: 42%;
+    background: linear-gradient(180deg, transparent, rgba(101, 158, 205, 0.07) 40%, rgba(101, 158, 205, 0.12));
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.of-splash-centro {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 28rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: of-splash-entrar 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.of-splash-anel {
+    width: 7.5rem;
+    height: 7.5rem;
+    margin-bottom: 1.35rem;
+    padding: 14px;
+    border-radius: 28px;
+    box-sizing: border-box;
+    background: var(--of-surface, var(--splash-surface));
+    box-shadow: 0 14px 38px rgba(30, 42, 51, 0.14);
+    border: 1px solid rgba(101, 158, 205, 0.2);
+}
+
+.of-splash-anel svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.of-splash-anel-trilha,
+.of-splash-anel-arco,
+.of-splash-anel-arco-b {
+    fill: none;
+    stroke-width: 7;
+}
+
+.of-splash-anel-trilha {
+    stroke: var(--splash-track);
+}
+
+.of-splash-anel-arco {
+    stroke: var(--splash-primary-soft);
+    stroke-linecap: round;
+    stroke-dasharray: 90 200;
+    animation: of-splash-giro 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.of-splash-anel-arco-b {
+    stroke: var(--splash-sage);
+    stroke-linecap: round;
+    stroke-dasharray: 42 248;
+    stroke-dashoffset: 70;
+    animation: of-splash-giro 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite reverse;
+}
+
+.of-splash-anel-nucleo {
+    fill: var(--splash-primary);
+    transform-origin: 60px 60px;
+    transform: rotate(90deg);
+    animation: of-splash-pulso 2.8s ease-in-out infinite;
+}
+
+.of-splash-nome {
+    margin: 0;
+    font-family: Manrope, "Segoe UI", sans-serif;
+    font-size: clamp(1.9rem, 6vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: var(--splash-ink);
+}
+
+.of-splash-slogan {
+    margin: 0.65rem 0 0;
+    font-family: Manrope, "Segoe UI", sans-serif;
+    font-style: normal;
+    font-size: clamp(0.95rem, 3.2vw, 1.08rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--splash-muted);
+}
+
+.of-splash-status {
+    margin: 1.55rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--splash-primary);
+}
+
+.of-splash-detalhe {
+    margin: 0.55rem 0 0;
+    max-width: 22rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--splash-muted);
+}
+
+.of-splash-barra {
+    width: min(100%, 11rem);
+    height: 3px;
+    margin-top: 1.5rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--splash-track);
+}
+
+.of-splash-barra span {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--splash-primary-soft), var(--splash-sage));
+    animation: of-splash-barra 1.6s ease-in-out infinite;
+}
+
 .of-boot {
     --boot-bg: light-dark(#EFF3F7, #12151B);
     --boot-surface: light-dark(#ffffff, #1B1F27);
@@ -14,24 +202,29 @@
     align-items: center;
     justify-content: center;
     padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
-    background: var(--of-background, var(--boot-bg));
+    background:
+        radial-gradient(90% 60% at 50% 0%, rgba(101, 158, 205, 0.18), transparent 55%),
+        var(--of-background, var(--boot-bg));
     color: var(--of-text, var(--boot-text));
+    font-family: Manrope, "Segoe UI", sans-serif;
 }
 
 .of-boot-card {
     width: min(100%, 440px);
-    padding: 24px;
-    border-radius: 16px;
+    padding: 28px 24px;
+    border-radius: 20px;
     background: var(--of-surface, var(--boot-surface));
     color: inherit;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 18px 48px rgba(7, 20, 29, 0.16);
+    border: 1px solid rgba(101, 158, 205, 0.18);
 }
 
 .of-boot-marca {
-    margin: 0 0 12px;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    margin: 0 0 14px;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--boot-marca);
 }
 
@@ -47,7 +240,7 @@
 }
 
 .of-boot-passo {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .of-boot-detalhe {
@@ -119,4 +312,45 @@
 :global(html.of-tema-escuro) .of-boot button {
     background: #6EA8FE;
     color: #0B1220;
+}
+
+@keyframes of-splash-entrar {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes of-splash-flutuar {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(18px, -22px, 0); }
+}
+
+@keyframes of-splash-giro {
+    to { stroke-dashoffset: -290; }
+}
+
+@keyframes of-splash-pulso {
+    0%, 100% { opacity: 0.88; transform: rotate(90deg) scale(1); }
+    50% { opacity: 1; transform: rotate(90deg) scale(1.06); }
+}
+
+@keyframes of-splash-barra {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(280%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .of-splash-centro,
+    .of-splash-orbe,
+    .of-splash-anel-arco,
+    .of-splash-anel-arco-b,
+    .of-splash-anel-nucleo,
+    .of-splash-barra span {
+        animation: none;
+    }
 }

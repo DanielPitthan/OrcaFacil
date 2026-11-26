@@ -59,11 +59,10 @@ public class ExportadorPlanilhaTests
             .ToArray();
         Assert.Equal(abas, ExportadorPlanilha.NomesDeAba.Order(StringComparer.Ordinal).ToArray());
         Assert.Contains(nameof(AppDbContext.LogsEvento), excluidos);
-        Assert.Contains(nameof(AppDbContext.AtivosFinanceiros), incluidos);
-        Assert.Contains(nameof(AppDbContext.OperacoesAtivo), incluidos);
-        Assert.Contains(nameof(AppDbContext.TitulosRendaFixa), incluidos);
-        Assert.Contains(nameof(AppDbContext.OperacoesRendaFixa), incluidos);
-        Assert.Equal(19, ExportadorPlanilha.NomesDeAba.Count);
+        Assert.Contains(nameof(AppDbContext.RegrasCatalogoComprovante), excluidos);
+        Assert.Contains(nameof(AppDbContext.MembrosFamilia), incluidos);
+        Assert.Contains(nameof(AppDbContext.Transacoes), incluidos);
+        Assert.Equal(14, ExportadorPlanilha.NomesDeAba.Count);
     }
 
     [Fact]
@@ -121,8 +120,8 @@ public class ExportadorPlanilhaTests
         using var pasta = new XLWorkbook(new MemoryStream(bytes));
         Assert.Equal(ExportadorPlanilha.NomesDeAba, pasta.Worksheets.Select(a => a.Name).ToArray());
         Assert.DoesNotContain(pasta.Worksheets, a => a.Name.Equals("History", StringComparison.OrdinalIgnoreCase));
-        Assert.Equal(PlanilhaPtBr.LarguraColuna, pasta.Worksheet("Ativos").Column(1).Width);
-        Assert.Equal(PlanilhaPtBr.LarguraColuna, pasta.Worksheet("Operações").Column(1).Width);
+        Assert.Equal(PlanilhaPtBr.LarguraColuna, pasta.Worksheet("Perfis").Column(1).Width);
+        Assert.Equal(PlanilhaPtBr.LarguraColuna, pasta.Worksheet("Lançamentos").Column(1).Width);
 
         foreach (var aba in pasta.Worksheets)
         {
@@ -195,65 +194,6 @@ public class ExportadorPlanilhaTests
         Assert.Equal(PlanilhaPtBr.Nao, metas.Cell(2, 6).GetText());
         Assert.Equal("Daniel (Dani)", metas.Cell(2, 7).GetText());
         Numero(metas.Cell(2, 8), 25m);
-
-        var ativos = pasta.Worksheet("Ativos");
-        Cabecalho(ativos, "Ticker", "Nome", "Tipo", "Ativo", "Criado em");
-        Assert.Equal("PETR4", ativos.Cell(2, 1).GetText());
-        Assert.Equal("Petrobras", ativos.Cell(2, 2).GetText());
-        Assert.Equal("Ação", ativos.Cell(2, 3).GetText());
-        Assert.Equal(PlanilhaPtBr.Sim, ativos.Cell(2, 4).GetText());
-
-        var operacoes = pasta.Worksheet("Operações");
-        Cabecalho(operacoes,
-            "Ticker", "Nome do ativo", "Perfil", "Operação", "Data", "Quantidade",
-            "Preço unitário", "Custos", "Corretora", "Criado em", "Atualizado em");
-        Assert.Equal("PETR4", operacoes.Cell(2, 1).GetText());
-        Assert.Equal("Petrobras", operacoes.Cell(2, 2).GetText());
-        Assert.Equal("Daniel (Dani)", operacoes.Cell(2, 3).GetText());
-        Assert.Equal("Compra", operacoes.Cell(2, 4).GetText());
-        Data(operacoes.Cell(2, 5), new DateTime(2026, 10, 2));
-        Numero(operacoes.Cell(2, 6), 10m);
-        Moeda(operacoes.Cell(2, 7), 36.50m);
-        Moeda(operacoes.Cell(2, 8), 1.25m);
-        Assert.Equal("Clara", operacoes.Cell(2, 9).GetText());
-
-        var proventos = pasta.Worksheet("Proventos");
-        Cabecalho(proventos,
-            "Ticker", "Nome do ativo", "Perfil", "Tipo", "Data do pagamento",
-            "Valor líquido", "Origem", "Criado em", "Atualizado em");
-        Assert.Equal("PETR4", proventos.Cell(2, 1).GetText());
-        Assert.Equal("Petrobras", proventos.Cell(2, 2).GetText());
-        Assert.Equal("Daniel (Dani)", proventos.Cell(2, 3).GetText());
-        Assert.Equal("Rendimento", proventos.Cell(2, 4).GetText());
-        Data(proventos.Cell(2, 5), new DateTime(2026, 3, 15));
-        Moeda(proventos.Cell(2, 6), 18.40m);
-        Assert.Equal("Extrato B3", proventos.Cell(2, 7).GetText());
-
-        var rendaFixa = pasta.Worksheet("Renda fixa");
-        Cabecalho(rendaFixa, "Tipo", "Código", "Nome", "Emissor", "Ano de vencimento", "Corretora", "Ativo", "Criado em");
-        Assert.Equal("CDB", rendaFixa.Cell(2, 1).GetText());
-        Assert.Equal("CDB9268YCA7", rendaFixa.Cell(2, 2).GetText());
-        Assert.Equal("CDB Banco X", rendaFixa.Cell(2, 3).GetText());
-        Assert.Equal("Banco X", rendaFixa.Cell(2, 4).GetText());
-        Numero(rendaFixa.Cell(2, 5), 2029m);
-        Assert.Equal("XP", rendaFixa.Cell(2, 6).GetText());
-        Assert.Equal(PlanilhaPtBr.Sim, rendaFixa.Cell(2, 7).GetText());
-        Assert.Equal(PlanilhaPtBr.LarguraColuna, rendaFixa.Column(1).Width);
-
-        var operacoesRendaFixa = pasta.Worksheet("Operações de renda fixa");
-        Cabecalho(operacoesRendaFixa,
-            "Código", "Nome do título", "Operação", "Data", "Quantidade", "Preço unitário",
-            "Valor", "Custos", "IR retido", "Origem", "Criado em", "Atualizado em");
-        Assert.Equal("CDB9268YCA7", operacoesRendaFixa.Cell(2, 1).GetText());
-        Assert.Equal("CDB Banco X", operacoesRendaFixa.Cell(2, 2).GetText());
-        Assert.Equal("Aplicação", operacoesRendaFixa.Cell(2, 3).GetText());
-        Data(operacoesRendaFixa.Cell(2, 4), new DateTime(2026, 4, 10));
-        Numero(operacoesRendaFixa.Cell(2, 5), 0.25m);
-        Numero(operacoesRendaFixa.Cell(2, 6), 101.125m);
-        Moeda(operacoesRendaFixa.Cell(2, 7), 25.28m);
-        Moeda(operacoesRendaFixa.Cell(2, 8), 0.10m);
-        Moeda(operacoesRendaFixa.Cell(2, 9), 1.37m);
-        Assert.Equal("Manual", operacoesRendaFixa.Cell(2, 10).GetText());
 
         var compras = pasta.Worksheet("Compras da cesta");
         Cabecalho(compras,
@@ -864,10 +804,6 @@ public class ExportadorPlanilhaTests
             Assert.False(string.IsNullOrWhiteSpace(ExportadorPlanilha.TextoRecorrencia(recorrencia)));
         foreach (var natureza in Enum.GetValues<NaturezaItemLancamento>())
             Assert.False(string.IsNullOrWhiteSpace(ExportadorPlanilha.TextoNatureza(natureza)));
-        foreach (var ativo in Enum.GetValues<TipoAtivo>())
-            Assert.False(string.IsNullOrWhiteSpace(ExportadorPlanilha.TextoAtivo(ativo)));
-        foreach (var operacao in Enum.GetValues<TipoOperacao>())
-            Assert.False(string.IsNullOrWhiteSpace(ExportadorPlanilha.TextoOperacao(operacao)));
         foreach (var cartao in Enum.GetValues<TipoCartao>())
             Assert.False(string.IsNullOrWhiteSpace(ExportadorPlanilha.TextoCartao(cartao)));
         foreach (var beneficio in Enum.GetValues<TipoCartaoBeneficio>())
@@ -882,8 +818,6 @@ public class ExportadorPlanilhaTests
         Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoTipo((TipoTransacao)99));
         Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoRecorrencia((TipoRecorrencia)99));
         Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoNatureza((NaturezaItemLancamento)99));
-        Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoAtivo((TipoAtivo)99));
-        Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoOperacao((TipoOperacao)99));
         Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoCartao((TipoCartao)99));
         Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoBeneficio((TipoCartaoBeneficio)99));
         Assert.Throws<InvalidOperationException>(() => ExportadorPlanilha.TextoTema((TemaPreferido)99));
@@ -994,25 +928,6 @@ public class ExportadorPlanilhaTests
             Transacao = filha,
             Categoria = categoria
         };
-        var ativo = new AtivoFinanceiro
-        {
-            Ticker = "PETR4",
-            Nome = "Petrobras",
-            Tipo = TipoAtivo.Acao,
-            Ativo = true,
-            CriadoEm = criado
-        };
-        var titulo = new TituloRendaFixa
-        {
-            Tipo = TipoTituloRendaFixa.CDB,
-            Codigo = "CDB9268YCA7",
-            Nome = "CDB Banco X",
-            Emissor = "Banco X",
-            AnoVencimento = 2029,
-            Corretora = "XP",
-            Ativo = true,
-            CriadoEm = criado
-        };
         var produto = new ProdutoCesta { Nome = "Arroz", Categoria = categoria, Ativo = true, CriadoEm = criado };
         var local = new LocalCompra { Nome = "Mercado Central", Ativo = true, CriadoEm = criado };
         var compra = new CompraCesta
@@ -1033,47 +948,7 @@ public class ExportadorPlanilhaTests
         };
 
         contexto.AddRange(
-            perfil, categoria, credito, beneficio, origem, filha, item, ativo, titulo, produto, local, compra,
-            new OperacaoAtivo
-            {
-                Ativo = ativo,
-                MembroFamilia = perfil,
-                Tipo = TipoOperacao.Compra,
-                Data = new DateTime(2026, 10, 2),
-                Quantidade = 10m,
-                PrecoUnitario = 36.50m,
-                Custos = 1.25m,
-                Corretora = "Clara",
-                CriadoEm = criado,
-                AtualizadoEm = criado
-            },
-            new Provento
-            {
-                Ativo = ativo,
-                MembroFamilia = perfil,
-                Tipo = TipoProvento.Rendimento,
-                DataPagamento = new DateTime(2026, 3, 15),
-                ValorLiquido = 18.40m,
-                Origem = OrigemProvento.ExtratoB3,
-                HashImportacao = SentinelaHash,
-                CriadoEm = criado,
-                AtualizadoEm = criado
-            },
-            new OperacaoRendaFixa
-            {
-                Titulo = titulo,
-                Data = new DateTime(2026, 4, 10),
-                Tipo = TipoOperacaoRendaFixa.Aplicacao,
-                Quantidade = 0.25m,
-                PrecoUnitario = 101.125m,
-                Valor = 25.28m,
-                Custos = 0.10m,
-                IrRetido = 1.37m,
-                Origem = OrigemOperacaoRendaFixa.Manual,
-                HashImportacao = SentinelaHash,
-                CriadoEm = criado,
-                AtualizadoEm = criado
-            },
+            perfil, categoria, credito, beneficio, origem, filha, item, produto, local, compra,
             new CompraCestaItem { CompraCesta = compra, Produto = produto, Preco = 40m, Ordem = 1 },
             new Orcamento
             {

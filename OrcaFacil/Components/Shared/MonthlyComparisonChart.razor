@@ -1,7 +1,9 @@
-<section class="of-comparacao @(DestacarUltimo ? "of-comparacao-atual" : null)" aria-label="@RotuloAcessivel">
+@inject IStringLocalizer<Textos> T
+
+<section class="of-comparacao @(DestacarUltimo ? "of-comparacao-atual" : null)" aria-label="@(RotuloAcessivel ?? T["Comp.ReceitasEDespesas"])">
     @if (Meses.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Outlined.BarChart" Mensagem="Sem lançamentos nestes meses" />
+        <EmptyState Icon="@Icons.Material.Outlined.BarChart" Mensagem="@T["Comp.SemLancamentosNestesMeses"]" />
     }
     else
     {
@@ -10,8 +12,8 @@
                       ChartOptions="@_opcoes" Width="100%" Height="220px" MatchBoundsToSize="true" />
         </div>
         <div class="of-legenda">
-            <span class="of-legenda-item"><span class="of-legenda-ponto of-ponto-receita" aria-hidden="true"></span>Receitas</span>
-            <span class="of-legenda-item"><span class="of-legenda-ponto of-ponto-despesa" aria-hidden="true"></span>Despesas</span>
+            <span class="of-legenda-item"><span class="of-legenda-ponto of-ponto-receita" aria-hidden="true"></span>@T["Comp.Receitas"]</span>
+            <span class="of-legenda-item"><span class="of-legenda-ponto of-ponto-despesa" aria-hidden="true"></span>@T["Comp.Despesas"]</span>
         </div>
     }
     @if (!string.IsNullOrEmpty(NotaLacuna))
@@ -25,7 +27,8 @@
     [Parameter] public bool DestacarUltimo { get; set; }
     [Parameter] public string? NotaLacuna { get; set; }
     [Parameter] public int PassoEixoY { get; set; } = 1;
-    [Parameter] public string RotuloAcessivel { get; set; } = "Receitas e despesas";
+    [Parameter] public bool OcultarValores { get; set; }
+    [Parameter] public string? RotuloAcessivel { get; set; }
 
     private List<ChartSeries<double>> _series = [];
     private string[] _rotulos = [];
@@ -36,8 +39,8 @@
         _rotulos = Meses.Select(m => m.Rotulo).ToArray();
         _series =
         [
-            new() { Name = "Receitas", Data = Meses.Select(m => (double)m.Receitas).ToArray() },
-            new() { Name = "Despesas", Data = Meses.Select(m => (double)m.Despesas).ToArray() }
+            new() { Name = T["Comp.Receitas"].Value, Data = Meses.Select(m => (double)m.Receitas).ToArray() },
+            new() { Name = T["Comp.Despesas"].Value, Data = Meses.Select(m => (double)m.Despesas).ToArray() }
         ];
         _opcoes = new BarChartOptions
         {
@@ -46,7 +49,9 @@
             XAxisLines = false,
             MaxNumYAxisTicks = 5,
             YAxisTicks = Math.Max(1, PassoEixoY),
-            YAxisToStringFunc = valor => PainelInicio.FormatarMarca((decimal)valor, System.Globalization.CultureInfo.CurrentCulture),
+            YAxisToStringFunc = valor => OcultarValores
+                ? "••"
+                : PainelInicio.FormatarMarca((decimal)valor, System.Globalization.CultureInfo.CurrentCulture),
             ChartPalette = ["var(--of-success)", "var(--of-primary)"]
         };
     }

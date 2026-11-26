@@ -4,27 +4,28 @@
 @inject ICategoriaService CategoriaService
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<Textos> T
 
-<div class="pro-sticky-header">
+<div class="pro-sticky-header" data-tour="orcamento-mes">
     <div class="d-flex justify-space-between align-center">
-        <MudText Typo="Typo.subtitle1"><b>Orçamento Mensal</b></MudText>
+        <MudText Typo="Typo.subtitle1"><b>@T["Menu.Orcamento"]</b></MudText>
         <div class="d-flex align-center">
-            <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" Size="Size.Small" OnClick="@(() => MudarMes(-1))" aria-label="Mês anterior" />
-            <MudText Typo="Typo.body1" Style="min-width:120px;text-align:center;">@_mesReferencia.ToString("MMMM/yyyy")</MudText>
-            <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" OnClick="@(() => MudarMes(1))" aria-label="Próximo mês" />
+            <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" Size="Size.Small" OnClick="@(() => MudarMes(-1))" aria-label="@T["Orcam.MesAnterior"]" />
+            <MudText Typo="Typo.body1" Style="min-width:120px;text-align:center;">@_mesReferencia.ToString("MMMM/yyyy", Idiomas.CulturaAtual)</MudText>
+            <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" OnClick="@(() => MudarMes(1))" aria-label="@T["Orcam.ProximoMes"]" />
         </div>
     </div>
 </div>
 
-<div class="pro-fab-spacer">
+<div class="pro-fab-spacer" data-tour="orcamento-lista">
     @if (_carregando)
     {
         <MudProgressCircular Indeterminate="true" />
     }
     else if (_itens.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Filled.PieChart" Mensagem="Nenhum orçamento definido para este mês"
-                    Subtitulo="Use o botão + para definir um limite" />
+        <EmptyState Icon="@Icons.Material.Filled.PieChart" Mensagem="@T["Orcam.Vazio"]"
+                    Subtitulo="@T["Orcam.VazioDica"]" />
     }
     else
     {
@@ -40,7 +41,7 @@
                         }
                         else
                         {
-                            <MudText Typo="Typo.body2" Class="mb-2">Gasto: @item.ValorGasto.ToString("C") · Sem limite definido</MudText>
+                            <MudText Typo="Typo.body2" Class="mb-2">@T["Orcam.GastoSemLimite", item.ValorGasto.ToString("C")]</MudText>
                         }
 
                         <MudText Typo="Typo.caption" Class="mt-2" Color="@CorComparativo(item)">
@@ -51,12 +52,12 @@
                         {
                             <MudText Typo="Typo.caption" Class="mt-1"
                                      Color="@(item.MetaReducaoAtingida == true ? Color.Success : Color.Warning)">
-                                Meta reduzir @TextoMetaReducao.Percentual(item.MetaReducaoPercentual.Value)%
+                                @T["Orcam.MetaReduzir", TextoMetaReducao.Percentual(item.MetaReducaoPercentual.Value)]
                                 @if (item.MetaReducaoValorAlvo is not null)
                                 {
-                                    <text> (teto @item.MetaReducaoValorAlvo.Value.ToString("C"))</text>
+                                    <text> @T["Orcam.MetaTeto", item.MetaReducaoValorAlvo.Value.ToString("C")]</text>
                                 }
-                                — @(item.MetaReducaoAtingida == true ? "no caminho" : "acima da meta")
+                                — @(item.MetaReducaoAtingida == true ? T["Orcam.NoCaminho"].Value : T["Orcam.AcimaDaMeta"].Value)
                             </MudText>
                         }
                     </MudPaper>
@@ -66,9 +67,9 @@
     }
 </div>
 
-<FabMenu>
-    <FabMenuItem Text="Definir limite" Icon="@Icons.Material.Filled.Add" Color="Color.Primary" Click="NovoAsync" />
-    <FabMenuItem Text="Trazer mês anterior" Icon="@Icons.Material.Filled.ContentCopy" Color="Color.Secondary" Disabled="!_temOrcamentosParaTrazer"
+<FabMenu Tour="orcamento-acoes">
+    <FabMenuItem Text="@T["Orcam.DefinirLimite"]" Icon="@Icons.Material.Filled.Add" Color="Color.Primary" Click="NovoAsync" />
+    <FabMenuItem Text="@T["Orcam.TrazerMesAnterior"]" Icon="@Icons.Material.Filled.ContentCopy" Color="Color.Secondary" Disabled="!_temOrcamentosParaTrazer"
                  Click="TrazerOrcamentosAsync" />
 </FabMenu>
 
@@ -104,9 +105,9 @@
     {
         var quantidade = await OrcamentoService.TrazerDoMesAnteriorAsync(_mesReferencia.Month, _mesReferencia.Year);
         Snackbar.Add(
-            quantidade == 0 ? "Nenhum orçamento novo para trazer" :
-            quantidade == 1 ? "1 orçamento trazido do mês anterior" :
-            $"{quantidade} orçamentos trazidos do mês anterior",
+            quantidade == 0 ? T["Orcam.TrazerNenhum"].Value :
+            quantidade == 1 ? T["Orcam.TrazerUm"].Value :
+            T["Orcam.TrazerVarios", quantidade].Value,
             quantidade > 0 ? Severity.Success : Severity.Info);
         await CarregarAsync();
     }
@@ -132,7 +133,7 @@
             { x => x.Itens, _itens },
             { x => x.Editando, editando }
         };
-        var dialog = await DialogService.ShowAsync<OrcamentoForm>(editando ? "Editar limite" : "Definir limite", parametros,
+        var dialog = await DialogService.ShowAsync<OrcamentoForm>(editando ? T["Orcam.EditarLimite"].Value : T["Orcam.DefinirLimite"].Value, parametros,
             new DialogOptions { MaxWidth = MaxWidth.ExtraSmall, FullWidth = true });
         var resultado = await dialog.Result;
 
@@ -140,7 +141,7 @@
             return;
 
         await OrcamentoService.DefinirLimiteAsync(salvo);
-        Snackbar.Add(editando ? "Limite atualizado" : "Limite salvo", Severity.Success);
+        Snackbar.Add(editando ? T["Orcam.LimiteAtualizado"].Value : T["Orcam.LimiteSalvo"].Value, Severity.Success);
         await CarregarAsync();
     }
 
@@ -155,23 +156,23 @@
         return Color.Secondary;
     }
 
-    private static string TextoComparativo(OrcamentoItemDto item)
+    private string TextoComparativo(OrcamentoItemDto item)
     {
         if (item.ValorGastoMesAnterior <= 0 && item.ValorGasto <= 0)
-            return "Sem gasto neste mês nem no anterior";
+            return T["Orcam.SemGastoMeses"].Value;
 
         if (item.ValorGastoMesAnterior <= 0)
-            return $"Sem base no mês anterior · gasto atual {item.ValorGasto.ToString("C")}";
+            return T["Orcam.SemBaseAnterior", item.ValorGasto.ToString("C")].Value;
 
         var absDiff = Math.Abs(item.DiferencaVsMesAnterior).ToString("C");
         var pct = item.VariacaoPercentualVsMesAnterior?.ToString("0.#") ?? "0";
 
         if (item.Economizando)
-            return $"Economizando {absDiff} ({pct}%) vs mês anterior ({item.ValorGastoMesAnterior.ToString("C")})";
+            return T["Orcam.Economizando", absDiff, pct, item.ValorGastoMesAnterior.ToString("C")].Value;
 
         if (item.GastandoMais)
-            return $"Gastando {absDiff} a mais ({pct}%) vs mês anterior ({item.ValorGastoMesAnterior.ToString("C")})";
+            return T["Orcam.GastandoMais", absDiff, pct, item.ValorGastoMesAnterior.ToString("C")].Value;
 
-        return $"Mesmo patamar do mês anterior ({item.ValorGastoMesAnterior.ToString("C")})";
+        return T["Orcam.MesmoPatamar", item.ValorGastoMesAnterior.ToString("C")].Value;
     }
 }

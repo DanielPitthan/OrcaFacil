@@ -5,9 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
-using OrcaFacil.Core.Ativos;
 using OrcaFacil.Core.Data;
-using OrcaFacil.Core.Dirpf;
 using OrcaFacil.Core.Entities;
 
 namespace OrcaFacil.Tests.Data;
@@ -37,6 +35,7 @@ public class MigracaoUpgradeTests
     private const string DirpfLciLca = "20261022145822_AddCodigosDirpfLciLca";
     private const string IndiceNomeCategoriaAtiva = "20261030143359_IndiceNomeCategoriaAtiva";
     private const string EtfRendaFixa = "20261030151500_AddCodigoEtfRendaFixaDirpf";
+    private const string RemoverAtivos = "20261120131749_RemoverAtivos";
 
     [Fact]
     public async Task BancoAntigo_MigraAteOAtual_PreservaDadosEAplicaDefaults()
@@ -148,26 +147,16 @@ public class MigracaoUpgradeTests
             Assert.Equal("Hortifruti", item.Descritivo);
             Assert.False(item.EhEstorno);
             Assert.Null(item.HashImportacao);
-            Assert.Null(transacao.OperacaoRendaFixaId);
-            Assert.Null(transacao.OperacaoAtivoId);
-            Assert.Null(transacao.ProventoId);
-            Assert.Empty(ctx.Proventos);
-            Assert.Empty(ctx.TitulosRendaFixa);
-            Assert.Empty(ctx.OperacoesRendaFixa);
-            Assert.Equal(CatalogoRegrasFiscais.Linhas().Count, await ctx.RegrasFiscais.CountAsync());
-            Assert.Contains(await ctx.RegrasFiscais.ToListAsync(), regra => regra.Codigo == "RV.CustosReduzemResultado" && regra.EhSistema);
-            Assert.Contains(await ctx.RegrasFiscais.ToListAsync(), regra => regra.Codigo == "RV.Darf.Codigo" && regra.Valor == 6015m && regra.EhSistema);
-            Assert.Equal(CatalogoCodigosDirpf.Linhas().Count, await ctx.CodigosDirpf.CountAsync());
-            Assert.Contains(await ctx.CodigosDirpf.ToListAsync(), codigo => codigo.Codigo == "01" && codigo.EhSistema);
-            Assert.Contains(await ctx.CodigosDirpf.ToListAsync(), codigo => codigo.Codigo == "02" && codigo.Variante == "Fiagro" && codigo.EhSistema);
-            Assert.Contains(await ctx.CodigosDirpf.ToListAsync(), codigo => codigo.Codigo == "06" && codigo.Descricao == "ETF - Entidade de investimento" && codigo.EhSistema);
-            Assert.Contains(await ctx.CodigosDirpf.ToListAsync(), codigo => codigo.Codigo == "20" && codigo.Variante == "GanhoIsento" && codigo.EhSistema);
-            Assert.Contains(await ctx.CodigosDirpf.ToListAsync(), codigo => codigo.Codigo == "10" && codigo.Variante == "Jcp" && codigo.EhSistema);
-            Assert.Contains(await ctx.RegrasFiscais.ToListAsync(), regra => regra.Codigo == "RF.IrRegressivo.Automatico" && regra.Valor == 0m && regra.EhSistema);
 
-            Assert.Equal(EtfRendaFixa, (await ctx.Database.GetAppliedMigrationsAsync()).Last());
-            Assert.Contains(await ctx.CodigosDirpf.ToListAsync(), codigo =>
-                codigo.Grupo == "07" && codigo.Codigo == "08" && codigo.Variante == "EtfRendaFixa" && codigo.EhSistema);
+            Assert.Equal(RemoverAtivos, (await ctx.Database.GetAppliedMigrationsAsync()).Last());
+            Assert.DoesNotContain("AtivosFinanceiros", await TabelasAsync(ctx));
+            Assert.DoesNotContain("OperacoesAtivo", await TabelasAsync(ctx));
+            Assert.DoesNotContain("Proventos", await TabelasAsync(ctx));
+            Assert.DoesNotContain("RegrasFiscais", await TabelasAsync(ctx));
+            Assert.DoesNotContain("CodigosDirpf", await TabelasAsync(ctx));
+            Assert.DoesNotContain("OperacaoAtivoId", await ColunasAsync(ctx, "Transacoes"));
+            Assert.DoesNotContain("OperacaoRendaFixaId", await ColunasAsync(ctx, "Transacoes"));
+            Assert.DoesNotContain("ProventoId", await ColunasAsync(ctx, "Transacoes"));
             Assert.True(File.Exists(banco.Caminho));
             Assert.True(new FileInfo(banco.Caminho).Length > 0);
         }
@@ -186,12 +175,13 @@ public class MigracaoUpgradeTests
         Assert.Contains(IndiceHashImportacao, ids);
         Assert.Contains(RendaFixa, ids);
         Assert.Contains(RegraCatalogo, ids);
-        Assert.Equal(DataPregao, ids[^6]);
-        Assert.Equal(IrrfInformado, ids[^5]);
-        Assert.Equal(DirpfRendaFixaJcp, ids[^4]);
-        Assert.Equal(DirpfLciLca, ids[^3]);
-        Assert.Equal(IndiceNomeCategoriaAtiva, ids[^2]);
-        Assert.Equal(EtfRendaFixa, ids[^1]);
+        Assert.Equal(DataPregao, ids[^7]);
+        Assert.Equal(IrrfInformado, ids[^6]);
+        Assert.Equal(DirpfRendaFixaJcp, ids[^5]);
+        Assert.Equal(DirpfLciLca, ids[^4]);
+        Assert.Equal(IndiceNomeCategoriaAtiva, ids[^3]);
+        Assert.Equal(EtfRendaFixa, ids[^2]);
+        Assert.Equal(RemoverAtivos, ids[^1]);
 
         for (var i = 1; i < ids.Count; i++)
         {
@@ -274,6 +264,23 @@ public class MigracaoUpgradeTests
         comando.CommandText = sql;
         var valor = await comando.ExecuteScalarAsync();
         return Convert.ToInt64(valor);
+    }
+
+    private static async Task<List<string>> TabelasAsync(AppDbContext ctx)
+    {
+        var conexao = ctx.Database.GetDbConnection();
+        if (conexao.State != ConnectionState.Open)
+            await conexao.OpenAsync();
+
+        await using var comando = conexao.CreateCommand();
+        comando.CommandText = "SELECT name FROM sqlite_master WHERE type = 'table'";
+
+        var tabelas = new List<string>();
+        await using var leitor = await comando.ExecuteReaderAsync();
+        while (await leitor.ReadAsync())
+            tabelas.Add(leitor.GetString(0));
+
+        return tabelas;
     }
 
     private static async Task<List<string>> ColunasAsync(AppDbContext ctx, string tabela)

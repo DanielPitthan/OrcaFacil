@@ -146,7 +146,7 @@ public class CartaoCadastroService
         if (string.IsNullOrWhiteSpace(texto))
             throw new InvalidOperationException(mensagemVazio);
         if (texto.Length > limite)
-            throw new InvalidOperationException($"O texto pode ter no máximo {limite} caracteres.");
+            throw new InvalidOperationException(Idioma.Textos.Obter("Erro.TextoMaximo", limite));
         return texto;
     }
 

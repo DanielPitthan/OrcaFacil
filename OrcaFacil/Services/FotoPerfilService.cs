@@ -4,6 +4,7 @@ using Microsoft.Maui.Graphics;
 using Microsoft.Maui.Graphics.Platform;
 using GraphicsImage = global::Microsoft.Maui.Graphics.IImage;
 using OrcaFacil.Core.Armazenamento;
+using OrcaFacil.Core.Idioma;
 using OrcaFacil.Core.Llm;
 using OrcaFacil.Services.Interfaces;
 #if ANDROID
@@ -30,7 +31,7 @@ public class FotoPerfilService : IFotoPerfilService
         FileResult? arquivo = null;
         try
         {
-            arquivo = await CapturarFotoAsync("Tirar selfie");
+            arquivo = await CapturarFotoAsync(Textos.Obter("Foto.TituloSelfie"));
             return arquivo is null ? null : await SalvarAsync(arquivo);
         }
         finally
@@ -44,7 +45,7 @@ public class FotoPerfilService : IFotoPerfilService
         FileResult? arquivo = null;
         try
         {
-            arquivo = await EscolherFotoAsync("Escolher foto");
+            arquivo = await EscolherFotoAsync(Textos.Obter("Foto.TituloGaleria"));
             return arquivo is null ? null : await SalvarAsync(arquivo);
         }
         finally
@@ -62,8 +63,8 @@ public class FotoPerfilService : IFotoPerfilService
         try
         {
             arquivo = daCamera
-                ? await CapturarFotoAsync("Ler comprovante")
-                : await EscolherFotoAsync("Escolher comprovante");
+                ? await CapturarFotoAsync(Textos.Obter("Foto.TituloLerComprovante"))
+                : await EscolherFotoAsync(Textos.Obter("Foto.TituloEscolherComprovante"));
             if (arquivo is null || cancellationToken.IsCancellationRequested)
                 return FotoComprovantePronta.SemFoto();
 
@@ -126,13 +127,13 @@ public class FotoPerfilService : IFotoPerfilService
     {
         var fisico = ResolverArquivo(caminho);
         if (fisico is null)
-            throw new InvalidOperationException("Foto não encontrada.");
+            throw new InvalidOperationException(Textos.Obter("Foto.NaoEncontrada"));
 
         GraphicsImage imagem;
         await using (var entrada = File.OpenRead(fisico))
         {
             imagem = PlatformImage.FromStream(entrada)
-                ?? throw new InvalidOperationException("Não foi possível ler a foto.");
+                ?? throw new InvalidOperationException(Textos.Obter("Foto.Ilegivel"));
         }
 
         var descarte = new Descarte();
@@ -160,10 +161,10 @@ public class FotoPerfilService : IFotoPerfilService
     private async Task<FileResult?> CapturarFotoAsync(string titulo)
     {
         if (!MediaPicker.Default.IsCaptureSupported)
-            throw new InvalidOperationException("Este dispositivo não suporta captura de fotos.");
+            throw new InvalidOperationException(Textos.Obter("Foto.SemCaptura"));
 
         if (await Permissions.RequestAsync<Permissions.Camera>() != PermissionStatus.Granted)
-            throw new InvalidOperationException("Permissão de câmera negada.");
+            throw new InvalidOperationException(Textos.Obter("Foto.CameraNegada"));
 
         return await MediaPicker.Default.CapturePhotoAsync(new MediaPickerOptions { Title = titulo });
     }
@@ -316,7 +317,7 @@ public class FotoPerfilService : IFotoPerfilService
         cancellationToken.ThrowIfCancellationRequested();
         using var memoria = new MemoryStream(origem, writable: false);
         var imagem = PlatformImage.FromStream(memoria)
-            ?? throw new InvalidOperationException("Não foi possível ler a foto.");
+            ?? throw new InvalidOperationException(Textos.Obter("Foto.Ilegivel"));
 
         var descarte = new Descarte();
         GraphicsImage? reduzida = null;
@@ -471,7 +472,7 @@ public class FotoPerfilService : IFotoPerfilService
     {
         var inteiro = (int)Math.Round(valor, MidpointRounding.AwayFromZero);
         if (inteiro < 1)
-            throw new InvalidOperationException("Não foi possível ler a foto.");
+            throw new InvalidOperationException(Textos.Obter("Foto.Ilegivel"));
 
         return inteiro;
     }
@@ -509,7 +510,7 @@ public class FotoPerfilService : IFotoPerfilService
     private sealed class FotoAcimaDoTetoException : InvalidOperationException
     {
         public FotoAcimaDoTetoException()
-            : base($"A foto passa de {PreparoFotoComprovante.TetoBytesAntesDoDecode / (1024 * 1024)} MB. Escolha outra.")
+            : base(Textos.Obter("Foto.AcimaDoTeto", PreparoFotoComprovante.TetoBytesAntesDoDecode / (1024 * 1024)))
         {
         }
     }

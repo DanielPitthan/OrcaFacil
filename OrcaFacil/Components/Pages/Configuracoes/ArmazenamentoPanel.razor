@@ -14,35 +14,36 @@
 @inject IAreaTemporariaEspelho AreaTemporaria
 @inject IProvedorSenhaEspelho ProvedorSenha
 @inject VersaoSchemaAplicacao VersaoSchema
+@inject IStringLocalizer<Textos> T
 
 <div class="of-espelho">
-    <FormSection Titulo="Espelho">
-        <FormRow Icone="@Icons.Material.Outlined.Folder" Rotulo="Pasta" Valor="@_pastaValor" />
+    <FormSection Titulo="@T["Armaz.Espelho"]">
+        <FormRow Icone="@Icons.Material.Outlined.Folder" Rotulo="@T["Armaz.Pasta"]" Valor="@_pastaValor" />
         <div class="of-secao-bloco">
             <p class="of-espelho-apoio">@_pastaDetalhe</p>
             <div class="of-espelho-acoes">
                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="EscolherPastaAsync"
                            Disabled="@(_ocupado || _limpando)">
-                    Escolher pasta
+                    @T["Armaz.EscolherPasta"]
                 </MudButton>
             </div>
         </div>
-        <FormRow Icone="@Icons.Material.Outlined.Lock" Rotulo="Senha">
+        <FormRow Icone="@Icons.Material.Outlined.Lock" Rotulo="@T["Armaz.Senha"]">
             <MudTextField T="string" @bind-Value="_senha" InputType="InputType.Password" Immediate="true"
-                          Variant="Variant.Text" Margin="Margin.Dense" Placeholder="Senha do espelho"
+                          Variant="Variant.Text" Margin="Margin.Dense" Placeholder="@T["Armaz.SenhaPlaceholder"]"
                           Disabled="@(_ocupado || _limpando)" UserAttributes="@AtributosSenha" />
         </FormRow>
-        <FormRow Icone="@Icons.Material.Outlined.Lock" Rotulo="Confirmar senha">
+        <FormRow Icone="@Icons.Material.Outlined.Lock" Rotulo="@T["Armaz.ConfirmarSenha"]">
             <MudTextField T="string" @bind-Value="_confirmacao" InputType="InputType.Password" Immediate="true"
-                          Variant="Variant.Text" Margin="Margin.Dense" Placeholder="Repita a senha"
+                          Variant="Variant.Text" Margin="Margin.Dense" Placeholder="@T["Armaz.ConfirmarPlaceholder"]"
                           Disabled="@(_ocupado || _limpando)" UserAttributes="@AtributosConfirmacao" />
         </FormRow>
         <div class="of-secao-bloco">
             <p class="of-espelho-apoio">@RegraSenhaEspelho.Requisitos</p>
-            <p class="of-espelho-apoio">A senha vale para a pasta escolhida, fica só nesta sessão e se perde ao fechar o app.</p>
+            <p class="of-espelho-apoio">@T["Armaz.SenhaDetalhe"]</p>
             @if (_senhaInformada)
             {
-                <p class="of-espelho-apoio">Senha definida nesta sessão.</p>
+                <p class="of-espelho-apoio">@T["Armaz.SenhaDefinida"]</p>
             }
         </div>
     </FormSection>
@@ -52,15 +53,15 @@
     <div class="of-espelho-acoes">
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="BackupAgoraAsync"
                    Disabled="@(_ocupado || _limpando)">
-            @(_fazendoBackup ? "Fazendo backup…" : "Fazer backup agora")
+            @(_fazendoBackup ? T["Armaz.BackupFazendo"] : T["Armaz.BackupAgora"])
         </MudButton>
     </div>
 </div>
 
 <MudPaper Class="pa-4 mb-4" Elevation="2">
     <div class="d-flex justify-space-between align-center mb-2">
-        <MudText Typo="Typo.subtitle1">Espaço ocupado</MudText>
-        <MudIconButton Icon="@Icons.Material.Filled.Refresh" Size="Size.Small" OnClick="CarregarAsync" aria-label="Atualizar" />
+        <MudText Typo="Typo.subtitle1">@T["Armaz.EspacoOcupado"]</MudText>
+        <MudIconButton Icon="@Icons.Material.Filled.Refresh" Size="Size.Small" OnClick="CarregarAsync" aria-label="@T["Armaz.Atualizar"]" />
     </div>
 
     @if (_resumo is null)
@@ -81,7 +82,7 @@
         }
 
         <MudDivider Class="my-3" />
-        <MudText Typo="Typo.subtitle2" Class="mb-1">Registros</MudText>
+        <MudText Typo="Typo.subtitle2" Class="mb-1">@T["Armaz.Registros"]</MudText>
         <MudSimpleTable Dense="true" Elevation="0">
             <tbody>
                 @foreach (var (tabela, quantidade) in _resumo.Registros)
@@ -97,33 +98,33 @@
 </MudPaper>
 
 <MudPaper Class="pa-4" Elevation="2" Style="border-left: 4px solid var(--mud-palette-error);">
-    <MudText Typo="Typo.subtitle1" Class="mb-1">Limpar base de dados</MudText>
+    <MudText Typo="Typo.subtitle1" Class="mb-1">@T["Armaz.LimparTitulo"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-        Escolha quais dados apagar. A operação não pode ser desfeita.
+        @T["Armaz.LimparDetalhe"]
     </MudText>
     <MudButton Variant="Variant.Filled" Color="Color.Error" StartIcon="@Icons.Material.Filled.DeleteForever"
                OnClick="AbrirLimpezaAsync" Disabled="@(_limpando || _ocupado)">
-        Limpar dados
+        @T["Armaz.LimparBotao"]
     </MudButton>
 </MudPaper>
 
 @code {
-    private static readonly Dictionary<string, object?> AtributosSenha = new()
+    private Dictionary<string, object?> AtributosSenha => new()
     {
         ["autocomplete"] = "new-password",
         ["autocapitalize"] = "off",
         ["spellcheck"] = "false",
-        ["aria-label"] = "Senha do espelho",
+        ["aria-label"] = T["Armaz.SenhaPlaceholder"].Value,
         ["data-lpignore"] = "true",
         ["data-1p-ignore"] = "true"
     };
 
-    private static readonly Dictionary<string, object?> AtributosConfirmacao = new()
+    private Dictionary<string, object?> AtributosConfirmacao => new()
     {
         ["autocomplete"] = "new-password",
         ["autocapitalize"] = "off",
         ["spellcheck"] = "false",
-        ["aria-label"] = "Confirmar senha do espelho",
+        ["aria-label"] = T["Armaz.ConfirmarAria"].Value,
         ["data-lpignore"] = "true",
         ["data-1p-ignore"] = "true"
     };
@@ -135,21 +136,23 @@
     private bool _senhaInformada;
     private string _senha = "";
     private string _confirmacao = "";
-    private string _pastaValor = "Não escolhida";
-    private string _pastaDetalhe = "Nenhuma pasta foi escolhida para o espelho.";
+    private string _pastaValor = "";
+    private string _pastaDetalhe = "";
     private BackupEspelhoAgora? _backup;
 
     private IEnumerable<(string Rotulo, long Bytes, Color Cor)> Segmentos => _resumo is null
         ? Enumerable.Empty<(string, long, Color)>()
         : new[]
         {
-            ("Banco de dados", _resumo.BancoBytes, Color.Primary),
-            ("Logs do sistema", _resumo.LogsBytes, Color.Warning),
-            ("Foto do perfil", _resumo.FotoBytes, Color.Secondary)
+            (T["Armaz.SegBanco"].Value, _resumo.BancoBytes, Color.Primary),
+            (T["Armaz.SegLogs"].Value, _resumo.LogsBytes, Color.Warning),
+            (T["Wizard.Foto"].Value, _resumo.FotoBytes, Color.Secondary)
         };
 
     protected override async Task OnInitializedAsync()
     {
+        _pastaValor = T["Armaz.PastaNaoEscolhida"].Value;
+        _pastaDetalhe = T["Armaz.PastaNaoEscolhidaDetalhe"].Value;
         AtualizarPasta();
         _senhaInformada = SenhaInformada();
         await CarregarAsync();
@@ -193,7 +196,7 @@
         }
         catch (Exception)
         {
-            _pastaValor = "Indisponível";
+            _pastaValor = T["Armaz.PastaIndisponivel"].Value;
             _pastaDetalhe = MensagensPastaEspelho.Para(CodigoFalhaPastaEspelho.Indisponivel);
         }
     }
@@ -223,19 +226,19 @@
 
             AtualizarPasta();
             if (escolha.Sucesso)
-                Snackbar.Add("Pasta escolhida.", Severity.Success);
+                Snackbar.Add(T["Armaz.PastaEscolhida"].Value, Severity.Success);
             else if (escolha.Codigo == CodigoFalhaPastaEspelho.Cancelado)
                 Snackbar.Add(escolha.Mensagem, Severity.Info);
             else
                 Snackbar.Add(escolha.Mensagem, Severity.Error);
 
             if (esqueceu)
-                Snackbar.Add("A senha da pasta anterior foi esquecida. Informe a senha desta pasta.", Severity.Info);
+                Snackbar.Add(T["Armaz.SenhaEsquecida"].Value, Severity.Info);
         }
         catch (Exception)
         {
             AtualizarPasta();
-            Snackbar.Add("Não foi possível escolher a pasta. Nada foi alterado.", Severity.Error);
+            Snackbar.Add(T["Armaz.PastaFalha"].Value, Severity.Error);
         }
         finally
         {
@@ -255,7 +258,7 @@
             var backup = ObterBackup();
             if (backup is null)
             {
-                Snackbar.Add("Não foi possível fazer o backup. Nada foi publicado.", Severity.Error);
+                Snackbar.Add(T["Armaz.BackupFalha"].Value, Severity.Error);
                 return;
             }
 
@@ -263,13 +266,13 @@
             if (resultado.ExigeConfirmacao)
             {
                 var confirmado = await DialogService.ShowMessageBoxAsync(
-                    "Substituir backup",
+                    T["Armaz.SubstituirTitulo"].Value,
                     TextoSubstituicao(resultado),
-                    yesText: "Substituir",
-                    cancelText: "Cancelar");
+                    yesText: T["Armaz.Substituir"].Value,
+                    cancelText: T["Comum.Cancelar"].Value);
                 if (confirmado != true)
                 {
-                    Snackbar.Add("Nada foi publicado.", Severity.Info);
+                    Snackbar.Add(T["Armaz.NadaPublicado"].Value, Severity.Info);
                     return;
                 }
 
@@ -292,7 +295,7 @@
         }
         catch (Exception)
         {
-            Snackbar.Add("Não foi possível fazer o backup. Nada foi publicado.", Severity.Error);
+            Snackbar.Add(T["Armaz.BackupFalha"].Value, Severity.Error);
         }
         finally
         {
@@ -301,13 +304,13 @@
         }
     }
 
-    private static string TextoSubstituicao(ResultadoBackupEspelho resultado)
+    private string TextoSubstituicao(ResultadoBackupEspelho resultado)
     {
         if (resultado.EspelhoExistenteEm is not DateTimeOffset quando)
             return BackupEspelhoAgora.MensagemConfirmacao;
 
         var texto = quando.ToLocalTime().ToString("dd/MM/yyyy HH:mm", CultureInfo.GetCultureInfo("pt-BR"));
-        return $"O espelho desta pasta é de {texto}. {BackupEspelhoAgora.MensagemConfirmacao}";
+        return T["Armaz.EspelhoDeData", texto, BackupEspelhoAgora.MensagemConfirmacao].Value;
     }
 
     private async Task CarregarAsync()
@@ -328,7 +331,7 @@
 
     private async Task AbrirLimpezaAsync()
     {
-        var dialog = await DialogService.ShowAsync<LimpezaDadosDialog>("Limpar dados",
+        var dialog = await DialogService.ShowAsync<LimpezaDadosDialog>(T["Armaz.LimparBotao"].Value,
             new DialogOptions { MaxWidth = MaxWidth.ExtraSmall, FullWidth = true });
         var escolha = await dialog.Result;
 
@@ -356,7 +359,7 @@
         }
         catch (Exception)
         {
-            Snackbar.Add("Falha ao limpar dados.", Severity.Error);
+            Snackbar.Add(T["Armaz.LimpezaFalha"].Value, Severity.Error);
         }
         finally
         {

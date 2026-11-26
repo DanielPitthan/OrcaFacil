@@ -44,9 +44,9 @@ public class NormalizadorComprovanteTests
         Assert.False(linha.Revisar);
         Assert.False(linha.NomeNovo);
         Assert.Null(linha.ProdutoCestaId);
-        Assert.Equal("BISC 12345", linha.DescricaoLida);
-        Assert.Equal("BISC 12345", linha.Nome);
-        Assert.Equal("Não identificado: BISC 12345", linha.Rotulo);
+        Assert.Equal("BISC", linha.DescricaoLida);
+        Assert.Equal("BISC", linha.Nome);
+        Assert.Equal("Não identificado: BISC", linha.Rotulo);
         Assert.False(linha.Nome.StartsWith(NormalizadorComprovante.PrefixoNaoIdentificado));
         Assert.False(linha.ProntaParaGravar);
     }
@@ -118,7 +118,7 @@ public class NormalizadorComprovanteTests
         Assert.False(linha.NomeNovo);
         Assert.Equal(9, linha.ProdutoCestaId);
         Assert.Equal("Sabão Líquido", linha.Nome);
-        Assert.Equal("SAB LIQ 500", linha.DescricaoLida);
+        Assert.Equal("SAB LIQ", linha.DescricaoLida);
         Assert.True(linha.ProntaParaGravar);
 
         const string semProduto = """
@@ -319,7 +319,7 @@ public class NormalizadorComprovanteTests
 
         Assert.Equal(4, resultado.Linhas.Count);
         Assert.Equal(19m, resultado.SomaLinhas);
-        Assert.Contains(resultado.Linhas, linha => linha.NaoIdentificado && linha.DescricaoLida == "BISC 123");
+        Assert.Contains(resultado.Linhas, linha => linha.NaoIdentificado && linha.DescricaoLida == "BISC");
         Assert.Contains(resultado.Linhas, linha => linha.NaoIdentificado && linha.DescricaoLida == "");
         Assert.Contains(resultado.Linhas, linha => linha.NomeNovo && linha.Nome == "Sabão");
         Assert.All(
